@@ -1,1 +1,20 @@
-# app-actividad-fisica
+# Diario de entrenamiento
+
+Aplicación web instalable (PWA) para registrar entrenamientos de **fuerza**, **escaleras** y **running**.
+
+- Semana en curso con metas semanales y racha.
+- Registro de fuerza con series, repeticiones y kilos, y temporizador de descanso.
+- Escaleras por pisos y subidas; running con distancia, tiempo y ritmo calculado.
+- Historial con filtros, búsqueda, edición y borrado con deshacer.
+- Progreso de 12 semanas, récords personales y evolución de cada ejercicio (1RM estimado).
+- Importación del CSV de Strava (`activities.csv`) y de Garmin Connect.
+- Funciona sin conexión. Los datos se guardan solo en el dispositivo; la copia de seguridad (JSON) sirve para pasarlos a otro.
+
+## Instalarla
+
+- **iPhone:** abre la dirección en Safari, toca Compartir y luego «Añadir a pantalla de inicio».
+- **Android / Chrome / Edge:** pulsa «Instalar» en el aviso de la app o en el menú del navegador.
+
+## Publicar cambios
+
+Son archivos estáticos (`index.html`, `sw.js`, `manifest.webmanifest`, `icons/`). Al cambiar algo, sube el número de `V` en `sw.js` para que los dispositivos instalados reciban la versión nueva.
