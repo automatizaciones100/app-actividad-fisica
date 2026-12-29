@@ -185,7 +185,8 @@ input[type=file]{padding:9px 10px}
 .avoid{font-size:15px;color:var(--mut)}.avoid b{color:var(--ink)}
 .cf{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-top:auto;padding-top:4px}
 .sug{font-weight:700;font-size:15px}
-.rut{background:var(--card);border-radius:18px;padding:18px;margin:6px 0 18px;max-width:760px}
+#ruts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin:6px 0 18px}
+.rut{background:var(--card);border-radius:18px;padding:18px}
 .rutl{margin:10px 0 14px;padding-left:22px;columns:2 220px;column-gap:28px}.rutl li{margin-bottom:4px;break-inside:avoid}
 .rut .actions{align-items:flex-end}.rutv{min-width:200px}
 .rmx{background:var(--card);border-radius:18px;padding:18px;margin:0 0 18px;max-width:760px}
@@ -395,15 +396,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     <div class="wrap">
       <h2>Ejercicios con mancuernas</h2>
       <p class="lead">Para hacer en casa con tus mancuernas y el step. Cada ficha muestra la posición de inicio y la final, y con «Añadir a mi sesión» lo anotas en Registrar.</p>
-      <section class="rut" aria-labelledby="rut-h">
-        <h3 id="rut-h">Rutina de brazos y hombros</h3>
-        <p class="mut">6 ejercicios de 12 repeticiones, con 60 segundos de descanso entre series. Empieza por el nivel I.</p>
-        <ol class="rutl" id="rut-l"></ol>
-        <div class="actions">
-          <label class="rutv">Nivel<select id="rut-lv"><option value="3">Nivel I · 3 series</option><option value="4">Nivel II · 4 series</option><option value="5">Nivel III · 5 series</option></select></label>
-          <button type="button" class="btn primary" id="rut-add">Añadir la rutina a mi sesión</button>
-        </div>
-      </section>
+      <div id="ruts"></div>
       <section class="rmx" id="rm" aria-labelledby="rm-h">
         <h3 id="rm-h">Mi RM y peso ideal</h3>
         <p class="mut">Tu RM es el peso máximo que podrías levantar una sola vez en un ejercicio. La app lo calcula a partir de una serie hasta que no puedas hacer una repetición más bien hecha, y te dice con qué peso y cuántas repeticiones trabajar según tu objetivo.</p>
@@ -661,6 +654,19 @@ const LIB=[
   steps:['Inclina el torso hacia delante con la espalda recta y las rodillas algo dobladas.','Pega los brazos al cuerpo con los codos doblados en ángulo recto.','Estira los codos llevando las pesas hacia atrás hasta que el brazo quede recto.','Vuelve despacio a la posición inicial.'],
   errs:['dejar caer el brazo: el codo se queda arriba, pegado al cuerpo','balancear las pesas'],
   tip:'Puedes hacerlo con un brazo cada vez, apoyando la otra mano en el step o en una silla.'},
+ {id:'fondos-step',n:'Fondos en el step o en una silla',al:['Fondos','Fondos de tríceps','Fondos de triceps','Fondos en banco','Fondos en silla','Bench dips'],g:'Brazos',m:'Tríceps, hombros y pecho',sug:{sets:3,r:10,kg:0},st:'3 series de 8 a 12',bw:true,
+  step:[12,71.5,28,22.5],
+  A:{torso:0,arm:[-20,-20],leg:[86,0],anchor:'w',at:[37,71]},
+  B:{torso:0,arm:[-80,0],leg:[120,-6],anchor:'w',at:[37,71],arrow:[86,50,86,68]},
+  steps:['Siéntate en el borde de una silla firme o del step, con las manos a los lados de la cadera y los dedos hacia delante.','Desliza la cadera hacia delante, fuera del asiento, con las rodillas dobladas y los pies apoyados.','Baja doblando los codos hacia atrás hasta que formen un ángulo recto.','Empuja con las manos para subir hasta estirar los brazos.'],
+  errs:['abrir los codos hacia los lados','bajar más allá del ángulo recto si te molestan los hombros','alejar la cadera del asiento'],
+  tip:'El step es bajo y da poco recorrido: una silla firme apoyada en la pared funciona mejor. Para hacerlo más difícil, estira las piernas.'},
+ {id:'flexiones-cerradas',n:'Flexiones con manos juntas',al:['Flexiones cerradas','Flexiones diamante','Flexiones de tríceps','Flexiones de triceps'],g:'Brazos',m:'Tríceps y pecho',sug:{sets:3,r:10,kg:0},st:'3 series de 8 a 12',bw:true,mat:true,vb:'0 40 100 60',cap:['1 · Arriba','2 · Abajo'],
+  A:{torso:51,head:62,arm:[0,0],leg:[-51,-115],foot:[-5,-2],anchor:'k',at:[30,91]},
+  B:{torso:76,head:82,arm:[-100,23],leg:[-76,-125],foot:[-5,-2],anchor:'k',at:[30,91],arrow:[74,54,74,68]},
+  steps:['Apoya las rodillas en el suelo y pon las manos juntas bajo el pecho, más cerca que en una flexión normal.','Mantén el cuerpo recto de las rodillas a la cabeza, con el abdomen firme.','Baja el pecho hacia las manos llevando los codos hacia atrás, pegados al cuerpo.','Empuja el suelo para subir hasta estirar los brazos.'],
+  errs:['abrir los codos hacia los lados','dejar caer o subir la cadera','bajar solo la cabeza'],
+  tip:'Si te cuesta, apoya las manos en el step o en una silla para hacerlo inclinado. Cuando te resulte fácil, estira las piernas y apóyate en las puntas.'},
  {id:'plancha',n:'Plancha',al:['Plank','Plancha abdominal','Plancha frontal'],g:'Abdomen',m:'Abdomen, zona media y hombros',sug:{sets:3,s:30,kg:0},st:'3 series de 20 a 45 segundos',t:true,mat:true,vb:'0 50 100 50',cap:['1 · Con rodillas, más fácil','2 · Completa'],
   A:{torso:80,head:85,arm:[0,90],leg:[-55,-100],foot:[-1,-5],anchor:'e',at:[70,91]},
   B:{torso:80,head:85,arm:[0,90],leg:[-80,-80],foot:[0,4],anchor:'e',at:[70,91]},
@@ -673,7 +679,8 @@ const LIB=[
   steps:['Coge una mancuerna en cada mano, con los brazos estirados a los lados.','Lleva los hombros atrás y abajo y aprieta el abdomen.','Camina erguido con pasos cortos, sin inclinarte hacia ningún lado.'],
   errs:['inclinarse hacia un lado','encoger los hombros','mirar al suelo']}
 ];
-const RUTINAS=[{id:'brazos',n:'Rutina de brazos y hombros',ex:['curl-biceps','curl-martillo','extension-triceps','elevaciones-laterales','vuelos-frontales','patada-triceps'],r:12,rest:60}];
+const RUTINAS=[{id:'brazos',n:'Rutina de brazos y hombros',ex:['curl-biceps','curl-martillo','extension-triceps','elevaciones-laterales','vuelos-frontales','patada-triceps'],r:12,rest:60},
+ {id:'triceps',n:'Rutina de tríceps',ex:['press-frances','extension-triceps','patada-triceps','fondos-step','flexiones-cerradas'],r:12,rest:45,note:'Para la parte de atrás del brazo. Hazla 2 o 3 veces por semana, en días no seguidos. En fondos y flexiones haz las que puedas con buena técnica.'}];
 const LIBIX=new Map();for(const x of LIB)for(const a of[x.n,...(x.al||[])])LIBIX.set(nk(a),x);
 const libOf=v=>LIBIX.get(nk(v));
 const GOALS={
@@ -700,7 +707,7 @@ function recOf(rm){
  if(light.length){const kg=light[light.length-1],r=Math.max(G.reps[1],Math.min(25,maxR(kg)-3));return{G,kg,r,fit:'light',short:`${nf(kg)} kg × ${r}, lento`,txt:`${nf(kg)} kg es ligero para ti aquí: haz ${r} repeticiones lentas, 3 segundos al bajar. Lo ideal serían ${nf(lo)} a ${nf(hi)} kg.`}}
  const kg=heavy[0],r=Math.max(1,maxR(kg)-2);return{G,kg,r,fit:'heavy',short:`${nf(kg)} kg × ${r}`,txt:`${nf(kg)} kg es mucho para tu objetivo aquí: haz unas ${r} repeticiones con buena técnica, o usa ${nf(lo)} a ${nf(hi)} kg.`};
 }
-const recFor=name=>{const L=libOf(name);if(L&&L.t)return null;const R=rmOf(rmKey(name));return R?{...recOf(R.rm),R}:null};
+const recFor=name=>{const L=libOf(name);if(L&&(L.t||L.bw))return null;const R=rmOf(rmKey(name));return R?{...recOf(R.rm),R}:null};
 const LIBG=['Todos',...new Set(LIB.map(x=>x.g))];
 
 /* dibujo: figura de perfil (o de frente) con articulaciones calculadas a partir de ángulos */
@@ -1159,6 +1166,7 @@ $('rm-f').addEventListener('submit',e=>{
  const n=$('rm-n').value.trim(),kg=num($('rm-kg').value),r=Math.round(num($('rm-r').value)||0),d=$('rm-d').value||today(),err=$('rm-err');
  if(!n){err.textContent='Escribe el ejercicio.';return}
  const L=libOf(n);if(L&&L.t){err.textContent='Este ejercicio se mide por tiempo: no tiene RM.';return}
+ if(L&&L.bw){err.textContent='Este ejercicio es con tu peso corporal: no tiene RM con mancuernas.';return}
  if(!(kg>0&&kg<300)){err.textContent='Indica el peso que usaste, en kg.';return}
  if(!(r>=1&&r<=30)){err.textContent='Indica cuántas repeticiones hiciste (de 1 a 30).';return}
  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){err.textContent='Elige una fecha válida.';return}
@@ -1185,7 +1193,7 @@ $('rm-pesos').addEventListener('change',async e=>{await saveSettings({pesos:e.ta
 
 /* ejercicios: fichas y añadir a la sesión */
 let libDone='';
-const exFromLib=(x,sets,reps)=>{const g=x.sug,n=sets||g.sets,R=x.t?null:recFor(x.n),kg=R&&R.kg?R.kg:g.kg,r=R?(R.fit==='ok'?(reps||R.r):R.r):(reps||g.r);return{n:x.n,t:!!x.t,sets:Array.from({length:n},()=>x.t?{r:'',kg:str(g.kg||''),mi:str(Math.floor(g.s/60)||''),se:str(g.s%60)}:{r:str(r),kg:str(kg||''),mi:'',se:''})}};
+const exFromLib=(x,sets,reps)=>{const g=x.sug,n=sets||g.sets,R=x.t?null:recFor(x.n),kg=R&&R.kg?R.kg:g.kg,r=x.bw?g.r:R?(R.fit==='ok'?(reps||R.r):R.r):(reps||g.r);return{n:x.n,t:!!x.t,sets:Array.from({length:n},()=>x.t?{r:'',kg:str(g.kg||''),mi:str(Math.floor(g.s/60)||''),se:str(g.s%60)}:{r:str(r),kg:str(kg||''),mi:'',se:''})}};
 function addToDraft(list){
  if(S.editId&&S.type!=='fuerza'){S.editId=null;S.draft=blank()}
  S.type='fuerza';const D=S.draft;
@@ -1195,15 +1203,20 @@ function addToDraft(list){
 function renderLib(){
  const g=S.lg||'Todos';if(libDone===g)return;libDone=g;
  renderRm();
- const R=RUTINAS[0];$('rut-l').innerHTML=R.ex.map(id=>LIB.find(x=>x.id===id)).filter(Boolean).map(x=>`<li><a href="#ej-${x.id}">${esc(x.n)}</a></li>`).join('');
+ if(!$('ruts').dataset.done){$('ruts').dataset.done=1;$('ruts').innerHTML=RUTINAS.map(R=>`<section class="rut" aria-labelledby="rut-h-${R.id}">
+<h3 id="rut-h-${R.id}">${esc(R.n)}</h3>
+<p class="mut">${R.ex.length} ejercicios de ${R.r} repeticiones, con ${R.rest} segundos de descanso entre series. Empieza por el nivel I.${R.note?' '+esc(R.note):''}</p>
+<ol class="rutl">${R.ex.map(id=>LIB.find(x=>x.id===id)).filter(Boolean).map(x=>`<li><a href="#ej-${x.id}">${esc(x.n)}</a></li>`).join('')}</ol>
+<div class="actions"><label class="rutv">Nivel<select id="rut-lv-${R.id}"><option value="3">Nivel I · 3 series</option><option value="4">Nivel II · 4 series</option><option value="5">Nivel III · 5 series</option></select></label>
+<button type="button" class="btn primary" data-rut="${R.id}">Añadir la rutina a mi sesión</button></div></section>`).join('')}
  $('lib-g').innerHTML=LIBG.map(x=>`<button type="button" class="chip" data-g="${esc(x)}" aria-pressed="${x===g}">${esc(x)}</button>`).join('');
  $('lib').innerHTML=LIB.filter(x=>g==='Todos'||x.g===g).map(x=>`<article class="card" id="ej-${x.id}">
 <div><h3>${esc(x.n)}</h3><span class="mut">${esc(x.m)}</span></div>
 <div class="poses"><figure>${figSVG(x,x.A,x.n+': posición inicial')}<figcaption>${esc(x.cap?x.cap[0]:'1 · Inicio')}</figcaption></figure><figure>${figSVG(x,x.B,x.n+': posición final')}<figcaption>${esc(x.cap?x.cap[1]:'2 · Final')}</figcaption></figure></div>
 <ol class="stp">${x.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
 <p class="avoid"><b>Evita:</b> ${esc(x.errs.join(', '))}.${x.tip?` ${esc(x.tip)}`:''}</p>
-${x.t?'':(()=>{const R=recFor(x.n);return R?`<p class="mine"><b>Tu peso ideal:</b> ${esc(R.txt)}</p>`:'<p class="mine mut">Haz la prueba de RM para saber tu peso ideal.</p>'})()}
-<div class="cf"><span class="sug">${esc(x.st)}</span><span class="row" style="margin:0">${x.t?'':`<button type="button" class="btn sm" data-rm="${x.id}">Registrar mi RM</button>`}<button type="button" class="btn primary sm" data-add="${x.id}">Añadir a mi sesión</button></span></div>
+${x.t||x.bw?'':(()=>{const R=recFor(x.n);return R?`<p class="mine"><b>Tu peso ideal:</b> ${esc(R.txt)}</p>`:'<p class="mine mut">Haz la prueba de RM para saber tu peso ideal.</p>'})()}
+<div class="cf"><span class="sug">${esc(x.st)}</span><span class="row" style="margin:0">${x.t||x.bw?'':`<button type="button" class="btn sm" data-rm="${x.id}">Registrar mi RM</button>`}<button type="button" class="btn primary sm" data-add="${x.id}">Añadir a mi sesión</button></span></div>
 </article>`).join('');
 }
 $('lib-g').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;S.lg=b.dataset.g;renderLib()});
@@ -1215,10 +1228,12 @@ $('lib').addEventListener('click',e=>{
  addToDraft([exFromLib(x)]);
  toast(`${x.n} añadido: ajusta series y kilos a lo que hagas`);
 });
-$('rut-add').addEventListener('click',()=>{
- const R=RUTINAS[0],n=+$('rut-lv').value||3;
+$('ruts').addEventListener('click',e=>{
+ const b=e.target.closest('[data-rut]');if(!b)return;
+ const R=RUTINAS.find(x=>x.id===b.dataset.rut);if(!R)return;
+ const n=+$('rut-lv-'+R.id).value||3;
  addToDraft(R.ex.map(id=>LIB.find(x=>x.id===id)).filter(Boolean).map(x=>exFromLib(x,n,R.r)));
- toast(`Rutina añadida: ${R.ex.length} ejercicios de ${n} × ${R.r}. Usa el descanso de 1:00 entre series`);
+ toast(`${R.n} añadida: ${R.ex.length} ejercicios de ${n} series. Usa el descanso de ${hms(R.rest)} entre series`);
 });
 
 /* eventos */
