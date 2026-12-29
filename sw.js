@@ -1,5 +1,5 @@
 // Guarda la app para que abra sin conexión. Sube el número de V al publicar cambios.
-const V = 'entreno-v6', FONTS = 'entreno-fuentes';
+const V = 'entreno-v7', FONTS = 'entreno-fuentes';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -39,4 +39,13 @@ self.addEventListener('fetch', e => {
       return hit || fresh;
     })));
   }
+});
+
+// Al tocar el aviso de fin de descanso, vuelve a la app.
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    for (const c of list) if ('focus' in c) return c.focus();
+    return self.clients.openWindow('./');
+  }));
 });

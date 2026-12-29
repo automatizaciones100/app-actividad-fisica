@@ -125,6 +125,10 @@ textarea{resize:vertical}
 .timer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 10px;padding:8px 10px;border-radius:14px;background:var(--card);margin-bottom:14px}
 .timer .tl{font-weight:700}
 .timer output{font:700 26px/1 var(--fc)}
+.timer.done{background:var(--acc);color:#1a1404}.timer.done .btn{background:#fff;color:#1a1404;border-color:#fff}
+.talert{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.chk{flex-direction:row;align-items:center;gap:8px;font-weight:500;font-size:15px;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--run)}
 .presets{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:480px}.presets .btn{padding:6px 2px}
 .calc{color:var(--mut);margin:2px 0 16px}
 .calc b{font:700 30px/1.1 var(--fc);color:var(--ink);margin-right:4px}
@@ -757,7 +761,7 @@ function figFront(x,P){
 const figSVG=(x,P,label)=>`<svg viewBox="${x.vb||'0 -16 100 114'}" role="img" aria-label="${esc(label)}">${(x.view==='front'?figFront:figSide)(x,P)}</svg>`;
 
 /* formulario */
-const FUERZA=`<div class="timer"><span class="tl">Descanso</span><output id="rest-out" aria-live="polite">—</output><button type="button" class="btn sm ghost" id="rest-stop">Parar</button><div class="presets">${[30,45,60,90,120,180].map(s=>`<button type="button" class="btn sm" data-rest="${s}">${hms(s)}</button>`).join('')}</div></div>
+const FUERZA=`<div class="timer"><span class="tl">Descanso</span><output id="rest-out" aria-live="polite">—</output><button type="button" class="btn sm ghost" id="rest-stop">Parar</button><div class="presets">${[30,45,60,90,120,180].map(s=>`<button type="button" class="btn sm" data-rest="${s}">${hms(s)}</button>`).join('')}</div><div class="talert"><button type="button" class="btn sm ghost" id="rest-test">Probar sonido</button><label class="chk" id="rest-nl"><input type="checkbox" id="rest-notif"> Avisarme también con una notificación</label><span class="mut" id="rest-nh" hidden></span></div></div>
 <div id="ex-list"></div>
 <div class="row"><button type="button" class="btn" data-act="ex-add">Añadir ejercicio</button><button type="button" class="btn ghost" data-act="ex-copy">Copiar ejercicios de la última sesión</button><a class="btn ghost" href="#ejercicios">Ver ejercicios con mancuernas</a></div>
 <p class="calc" id="calc"></p>`;
@@ -784,7 +788,7 @@ function renderForm(){
  const t=S.type,d=S.draft;
  for(const b of document.querySelectorAll('.types button')){const on=b.dataset.t===t;b.setAttribute('aria-checked',on);b.disabled=!!S.editId&&!on}
  $('f-spec').innerHTML=t==='fuerza'?FUERZA:t==='escaleras'?ESC:RUN;
- if(t==='fuerza')renderEx();
+ if(t==='fuerza'){renderEx();notifUI()}
  for(const el of document.querySelectorAll('#form [data-k]'))el.value=d[el.dataset.k]??'';
  for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===d.sm);
  if(t==='escaleras')escMode();
@@ -821,20 +825,58 @@ function calc(){
 }
 
 /* temporizador de descanso */
-let restEnd=0,restI=null,actx=null;
-function beep(){
- try{if(actx){const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;o.frequency.value=880;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.65)}}catch{}
- try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch{}
+const LSNOT='diario-entreno-aviso';
+let restEnd=0,restI=null,actx=null,wake=null,restDone=true,lastBlip=0,flashT=0;
+function audio(){
+ try{if(navigator.audioSession)navigator.audioSession.type='transient'}catch{}
+ try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume()}catch{}
+}
+function tone(f,t0,d,v){const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+d+.05)}
+function chime(){
+ try{if(actx){const t=actx.currentTime+.03;[[880,0],[1175,.17],[1568,.34],[880,.85],[1175,1.02],[1568,1.19],[880,1.7],[1175,1.87],[1568,2.04]].forEach(([f,d])=>tone(f,t+d,.24,.7))}}catch{}
+ try{navigator.vibrate&&navigator.vibrate([300,150,300,150,500])}catch{}
+}
+function blip(){try{if(actx)tone(660,actx.currentTime+.01,.09,.3)}catch{}}
+async function keepAwake(){try{if('wakeLock' in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null})}}catch{}}
+function letSleep(){try{if(wake)wake.release()}catch{}wake=null}
+const canNotify=()=>'Notification' in window&&'serviceWorker' in navigator&&location.protocol!=='file:';
+function notify(){
+ if(!canNotify()||Notification.permission!=='granted'||!lsRead(LSNOT)||document.visibilityState==='visible')return;
+ navigator.serviceWorker.ready.then(r=>r.showNotification('Descanso terminado',{body:'A por la siguiente serie.',tag:'descanso',renotify:true,icon:'icons/icon-192.png',badge:'icons/icon-192.png',vibrate:[300,150,300]})).catch(()=>{});
+}
+function flash(on){const t=document.querySelector('.timer');if(t)t.classList.toggle('done',!!on);clearTimeout(flashT);if(on)flashT=setTimeout(()=>flash(false),6000)}
+function finishRest(){
+ clearInterval(restI);restI=null;const o=$('rest-out');if(o)o.textContent='Listo';
+ if(restDone)return;restDone=true;chime();flash(true);notify();letSleep();
 }
 function tick(){
  const o=$('rest-out');if(!restI){if(o&&restEnd&&Date.now()>=restEnd)o.textContent='Listo';return}
  const left=Math.max(0,Math.ceil((restEnd-Date.now())/1000));
  if(o)o.textContent=hms(left);
- if(left<=0){clearInterval(restI);restI=null;if(o)o.textContent='Listo';beep()}
+ if(left>0&&left<=3&&left!==lastBlip){lastBlip=left;blip()}
+ if(left<=0)finishRest();
 }
 function startRest(sec){
- try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch{}
- restEnd=Date.now()+sec*1000;clearInterval(restI);restI=setInterval(tick,250);tick();
+ audio();flash(false);
+ restEnd=Date.now()+sec*1000;restDone=false;lastBlip=0;clearInterval(restI);restI=setInterval(tick,250);keepAwake();tick();
+}
+function stopRest(){clearInterval(restI);restI=null;restEnd=0;restDone=true;letSleep();flash(false);const o=$('rest-out');if(o)o.textContent='—'}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&restI){tick();if(restI)keepAwake()}});
+function notifUI(){
+ const box=$('rest-notif');if(!box)return;
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const inst=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+ const ok=canNotify()&&(!ios||inst);
+ $('rest-nl').hidden=!ok;$('rest-nh').hidden=ok;
+ if(!ok)$('rest-nh').textContent=ios?'Para recibir notificaciones, abre la app desde su icono en la pantalla de inicio.':'';
+ box.checked=ok&&Notification.permission==='granted'&&!!lsRead(LSNOT);
+}
+async function setNotif(on){
+ const box=$('rest-notif');
+ if(!on){lsWrite(LSNOT,false);return}
+ let p='denied';try{p=await Notification.requestPermission()}catch{}
+ if(p==='granted'){lsWrite(LSNOT,true);toast('Te avisaré con una notificación si sales de la app')}
+ else{if(box)box.checked=false;lsWrite(LSNOT,false);toast('Las notificaciones no están permitidas: actívalas en los ajustes del teléfono para esta app')}
 }
 
 /* semana (cabecera) */
@@ -1192,7 +1234,8 @@ form.addEventListener('input',e=>{
 form.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.rest){startRest(+b.dataset.rest);return}
- if(b.id==='rest-stop'){clearInterval(restI);restI=null;restEnd=0;$('rest-out').textContent='—';return}
+ if(b.id==='rest-stop'){stopRest();return}
+ if(b.id==='rest-test'){audio();chime();return}
  if(b.dataset.mode){S.draft.sm=b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',x===b);escMode();calc();saveDraft();return}
  const a=b.dataset.act;if(!a)return;
  const D=S.draft,fs=b.closest('.ex'),i=fs?+fs.dataset.i:-1;
@@ -1205,7 +1248,8 @@ form.addEventListener('click',e=>{
  calc();saveDraft();
 });
 form.addEventListener('change',e=>{
- const t=e.target;if(t.dataset.f!=='n')return;
+ const t=e.target;if(t.id==='rest-notif'){setNotif(t.checked);return}
+ if(t.dataset.f!=='n')return;
  const box=t.closest('.ex'),ex=S.draft.ex[+box.dataset.i];if(!ex)return;
  const L=libOf(t.value),toT=!ex.t&&(TIMED.test(t.value)||L&&L.t)&&ex.sets.every(x=>!x.r&&!x.kg);
  if(toT)ex.t=true;
