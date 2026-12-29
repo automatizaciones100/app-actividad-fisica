@@ -4,6 +4,7 @@ Aplicación web instalable (PWA) para registrar entrenamientos de **fuerza**, **
 
 - Semana en curso con metas semanales y racha.
 - Registro de fuerza con series, repeticiones y kilos, ejercicios por tiempo (caminata del granjero, plancha…) y temporizador de descanso.
+- Modo entreno: se marca cada repetición y cada serie mientras se entrena, con descanso automático y duración calculada.
 - Escaleras por pisos y subidas, máquina escaladora o cinta inclinada (calcula metros subidos y pisos con velocidad, inclinación y minutos).
 - Running con distancia, tiempo y ritmo calculado.
 - Fichas de ejercicios con mancuernas y step, con dibujos de la posición inicial y final, pasos y errores comunes, y rutinas de brazos y hombros y de tríceps por niveles.
