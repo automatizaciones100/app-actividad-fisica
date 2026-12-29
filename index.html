@@ -220,7 +220,7 @@ input[type=file]{padding:9px 10px}
 .halo{fill:none;stroke:var(--card);stroke-linecap:round;stroke-linejoin:round}
 .far{opacity:.35}.hd{fill:var(--ink)}.torso{fill:var(--ink);stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
 .db{fill:var(--run)}.flo{stroke:var(--line);stroke-width:1.5}.stepb{fill:light-dark(#cfcac2,#4a4744)}.mat{fill:light-dark(#d9d4cc,#3a3836)}
-.arw{fill:none;stroke:var(--sta);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:3 3}.arh{fill:var(--sta)}.pad{fill:light-dark(#8a857e,#77726c)}
+.arw{fill:none;stroke:var(--sta);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:3 3}.arh{fill:var(--sta)}.pad{fill:light-dark(#8a857e,#77726c)}.strap{stroke:var(--sta);stroke-width:2;stroke-linecap:round}.anc{fill:var(--mut)}
 
 /* progreso */
 .pg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:start}
@@ -418,7 +418,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   <section id="v-ejercicios" class="view" hidden>
     <div class="wrap">
       <h2>Ejercicios</h2>
-      <p class="lead">Para casa con tus mancuernas y el step, y para las máquinas del gimnasio. Cada ficha muestra la posición de inicio y la final, y con «Añadir a mi sesión» lo anotas en Registrar.</p>
+      <p class="lead">Para casa con tus mancuernas, el step y el TRX, y para las máquinas del gimnasio. Cada ficha muestra la posición de inicio y la final, y con «Añadir a mi sesión» lo anotas en Registrar.</p>
       <div id="ruts"></div>
       <section class="rmx" id="rm" aria-labelledby="rm-h">
         <h3 id="rm-h">Mi RM y peso ideal</h3>
@@ -708,6 +708,42 @@ const LIB=[
   A:{spread:1,pads:'in'},B:{spread:0,pads:'in',arrows:[[22,79,36,79],[78,79,64,79]]},
   steps:['Ajusta las almohadillas por dentro de las rodillas, con las piernas abiertas hasta un punto cómodo, sin forzar.','Siéntate con la espalda apoyada en el respaldo y agarra las asas.','Junta las piernas apretando hasta que las almohadillas casi se toquen.','Abre despacio hasta la posición inicial, controlando el peso.'],
   errs:['empezar con las piernas demasiado abiertas','dar un golpe al juntar las piernas','despegar la espalda del respaldo']},
+ {id:'trx-sentadilla',n:'Sentadilla con TRX',al:['Sentadilla TRX','Sentadilla asistida'],g:'TRX',m:'Cuádriceps y glúteos',sug:{sets:3,r:12,kg:0},st:'3 series de 12 a 15',bw:true,anc:[96,-14],A:{torso:-8,arm:[120,120],leg:[8,8],at:[50,91]},B:{torso:25,head:15,arm:[105,105],leg:[80,-25],at:[56,91],arrow:[22,48,22,68]},
+  steps:['De cara al anclaje, agarra las asas con los brazos estirados y los pies a la anchura de la cadera.','Baja llevando la cadera atrás, como si te sentaras, usando el TRX solo como apoyo.','Llega hasta donde puedas con la espalda recta.','Sube empujando el suelo con todo el pie.'],
+  errs:['tirar con los brazos para subir','levantar los talones'],
+  tip:'Cuando te resulte fácil, suelta un poco las asas o hazla a una pierna.'},
+ {id:'trx-remo',n:'Remo en TRX',al:['Remo TRX','TRX row'],g:'TRX',m:'Espalda, bíceps y abdomen',sug:{sets:3,r:12,kg:0},st:'3 series de 10 a 12',bw:true,anc:[96,-14],A:{torso:-30,head:-25,arm:[124,124],leg:[30,30],at:[62,91]},B:{torso:-16,head:-10,arm:[-60,115],leg:[16,16],at:[62,91],arrow:[22,30,34,22]},
+  steps:['De cara al anclaje, agarra las asas con los brazos estirados y camina hacia delante hasta que tu cuerpo quede inclinado hacia atrás.','Mantén el cuerpo recto de los talones a la cabeza, con abdomen y glúteos firmes.','Tira llevando el pecho hacia las manos y los codos hacia atrás, cerca del cuerpo.','Baja despacio hasta estirar los brazos.'],
+  errs:['dejar caer la cadera','encoger los hombros'],
+  tip:'Cuanto más cerca del anclaje pongas los pies, más inclinado quedas y más cuesta.'},
+ {id:'trx-press',n:'Press de pecho en TRX',al:['Press de pecho TRX','TRX chest press'],g:'TRX',m:'Pecho, tríceps, hombros y abdomen',sug:{sets:3,r:12,kg:0},st:'3 series de 10 a 12',bw:true,anc:[4,-14],A:{torso:30,head:35,arm:[100,100],leg:[-30,-30],at:[26,91]},B:{torso:44,head:50,arm:[-140,60],leg:[-44,-44],at:[26,91],arrow:[86,40,90,52]},
+  steps:['De espaldas al anclaje, agarra las asas con los brazos estirados al frente, a la altura del pecho.','Lleva los pies hacia atrás y deja caer el cuerpo hacia delante, recto como una tabla.','Baja doblando los codos hasta que las manos queden junto al pecho.','Empuja para volver a estirar los brazos.'],
+  errs:['dejar que la cadera se hunda','abrir los codos en cruz'],
+  tip:'Cuanto más atrás pongas los pies, más inclinado quedas y más cuesta.'},
+ {id:'trx-y',n:'Vuelos en Y en TRX',al:['Vuelos en Y','Y fly','TRX Y'],g:'TRX',m:'Parte de atrás de los hombros y espalda alta',sug:{sets:3,r:10,kg:0},st:'3 series de 10 a 12',bw:true,anc:[96,-14],A:{torso:-30,head:-25,arm:[124,124],leg:[30,30],at:[62,91]},B:{torso:-10,head:-5,arm:[168,168],leg:[10,10],at:[62,91],arrow:[78,30,74,8]},
+  steps:['De cara al anclaje, con los brazos estirados y el cuerpo inclinado hacia atrás.','Sube los brazos estirados hacia arriba y hacia fuera, formando una Y.','Sube el cuerpo hasta quedar casi vertical, apretando entre los omóplatos.','Baja despacio a la posición inicial.'],
+  errs:['doblar los codos','arquear la espalda'],
+  tip:'Empieza con poca inclinación: es más difícil de lo que parece.'},
+ {id:'trx-triceps',n:'Extensión de tríceps en TRX',al:['Tríceps en TRX','Extension de triceps TRX'],g:'TRX',m:'Tríceps',sug:{sets:3,r:12,kg:0},st:'3 series de 10 a 12',bw:true,anc:[4,-14],A:{torso:30,head:35,arm:[140,140],leg:[-30,-30],at:[26,91]},B:{torso:38,head:42,arm:[140,-110],leg:[-38,-38],at:[26,91],arrow:[92,18,88,30]},
+  steps:['De espaldas al anclaje, con los brazos estirados al frente y por encima de la cabeza, y el cuerpo inclinado hacia delante.','Dobla solo los codos para llevar las manos hacia la frente.','Mantén los codos apuntando al frente y el cuerpo recto.','Estira los brazos para volver.'],
+  errs:['abrir los codos hacia los lados','doblar la cadera'],
+  tip:'Para las «alas de murciélago» es de los mejores. Cuanto más inclinado, más cuesta.'},
+ {id:'trx-curl',n:'Curl de bíceps en TRX',al:['Curl TRX','Bíceps en TRX'],g:'TRX',m:'Bíceps',sug:{sets:3,r:12,kg:0},st:'3 series de 10 a 12',bw:true,anc:[96,-14],A:{torso:-30,head:-25,arm:[124,124],leg:[30,30],at:[62,91]},B:{torso:-22,head:-15,arm:[118,-80],leg:[22,22],at:[62,91],arrow:[70,4,58,10]},
+  steps:['De cara al anclaje, agarra las asas con las palmas hacia arriba y los brazos estirados.','Inclina el cuerpo hacia atrás, recto.','Dobla los codos para llevar las manos hacia la frente, con los codos a la altura de los hombros.','Baja despacio hasta estirar los brazos.'],
+  errs:['bajar los codos al tirar','dejar caer la cadera'],
+  tip:'Cuanto más cerca del anclaje pongas los pies, más cuesta.'},
+ {id:'trx-zancada',n:'Zancada con pie en TRX',al:['Zancada TRX','Zancada suspendida','Sentadilla búlgara en TRX'],g:'TRX',m:'Glúteos, cuádriceps y equilibrio',sug:{sets:3,r:10,kg:0},st:'3 series de 10 con cada pierna',bw:true,anc:[6,-14],tie:['a2'],A:{torso:2,arm:[10,-10],leg:[0,0],leg2:[-25,10],foot2:[-5,-2],at:[60,91]},B:{torso:8,arm:[10,-10],leg:[80,0],leg2:[-55,-60],foot2:[-5,-2],at:[66,91],arrow:[86,52,86,70]},
+  steps:['De espaldas al anclaje, con las cintas a media pantorrilla, pon el empeine de un pie en la cuna del TRX.','Da un paso al frente con la otra pierna hasta quedar en equilibrio.','Baja doblando la rodilla de delante mientras el pie de atrás se va hacia atrás.','Sube empujando con el talón de delante.'],
+  errs:['que la rodilla de delante se vaya hacia dentro','inclinar mucho el torso'],
+  tip:'Al principio apoya una mano en la pared si pierdes el equilibrio.'},
+ {id:'trx-femoral',n:'Curl femoral en TRX',al:['Femoral TRX','Curl de isquios en TRX','Hamstring curl'],g:'TRX',m:'Isquiotibiales y glúteos',sug:{sets:3,r:10,kg:0},st:'3 series de 10 a 12',bw:true,anc:[90,-14],tie:['a'],mat:true,A:{torso:-104,head:-85,arm:[50,50],leg:[78,78],foot:[0,-6],anchor:'n',at:[22,88.5]},B:{torso:-120,head:-85,arm:[50,50],leg:[130,10],foot:[0,-6],anchor:'n',at:[22,88.5],arrow:[86,66,74,72]},
+  steps:['Túmbate boca arriba con los talones en las cunas, justo debajo del anclaje.','Sube la cadera hasta formar una línea recta de hombros a talones.','Dobla las rodillas llevando los talones hacia los glúteos, sin bajar la cadera.','Estira las piernas despacio y repite.'],
+  errs:['bajar la cadera durante el ejercicio','hacerlo con impulso'],
+  tip:'Si te cuesta, haz solo el puente con los talones en el TRX y añade el curl más adelante.'},
+ {id:'trx-rodillas',n:'Rodillas al pecho en TRX',al:['Crunch en TRX','Rodillas al pecho','Knee tuck'],g:'TRX',m:'Abdomen y zona media',sug:{sets:3,r:10,kg:0},st:'3 series de 10 a 12',bw:true,anc:[10,-14],tie:['a'],mat:true,vb:'0 20 100 80',A:{torso:76,head:84,arm:[0,0],leg:[-104,-104],foot:[-5,0],anchor:'w',at:[82,91]},B:{torso:60,head:72,arm:[0,0],leg:[150,-20],foot:[-5,0],anchor:'w',at:[82,91],arrow:[28,56,46,58]},
+  steps:['Ponte en plancha sobre las manos, con los pies en las cunas del TRX.','Hombros encima de las manos y cuerpo recto.','Lleva las rodillas hacia el pecho.','Vuelve a estirar las piernas sin dejar caer la cadera.'],
+  errs:['hundir la zona lumbar','subir mucho la cadera'],
+  tip:'Si es mucho al principio, aguanta la plancha con los pies en el TRX durante 20 a 30 segundos.'},
  {id:'caminata-granjero',n:'Caminata del granjero',al:['Farmer walk','Paseo del granjero'],g:'Cuerpo completo',m:'Agarre, abdomen y espalda alta',sug:{sets:3,s:45,kg:5},st:'3 series de 30 a 60 segundos',t:true,
   A:{torso:0,arm:[0,0],leg:[0,0],db:'end'},
   B:{torso:2,arm:[0,0],leg:[22,5],leg2:[-18,-8],at:[60,91],db:'end',arrow:[74,40,90,40]},
@@ -717,6 +753,7 @@ const LIB=[
 const RUTINAS=[{id:'brazos',n:'Rutina de brazos y hombros',ex:['curl-biceps','curl-martillo','extension-triceps','elevaciones-laterales','vuelos-frontales','patada-triceps'],r:12,rest:60},
  {id:'piernas',n:'Rutina de piernas y glúteos',ex:['sentadilla-goblet','peso-muerto-rumano','zancada-atras','subida-step','puente-gluteo','elevacion-talones'],r:12,rx:{'zancada-atras':10,'subida-step':10,'elevacion-talones':15},per:{'zancada-atras':'por pierna','subida-step':'por pierna'},rest:60,note:'Hazla 2 veces por semana, en días no seguidos. En la zancada y la subida al step, haz las repeticiones con cada pierna.'},
  {id:'gym-piernas',n:'Rutina de piernas en el gimnasio',ex:['abductores-maquina','aductores-maquina','sentadilla-goblet','peso-muerto-rumano','zancada-atras','puente-gluteo'],r:12,rx:{'abductores-maquina':15,'aductores-maquina':15,'zancada-atras':10},per:{'zancada-atras':'por pierna'},rest:60,note:'Con las máquinas de abductores y aductores y las mancuernas del gimnasio. Empieza las máquinas con poco peso y ajústalo con la prueba de RM.'},
+ {id:'trx',n:'Rutina de TRX de cuerpo completo',ex:['trx-sentadilla','trx-remo','trx-press','trx-zancada','trx-triceps','trx-femoral','trx-rodillas'],r:12,rx:{'trx-zancada':10,'trx-femoral':10,'trx-rodillas':10},per:{'trx-zancada':'por pierna'},rest:45,note:'Ancla el TRX en un punto firme y mantén las cintas tensas. Ajusta la dificultad con la inclinación del cuerpo. Hazla 2 veces por semana, alternando con tus rutinas de mancuernas.'},
  {id:'triceps',n:'Rutina de tríceps',ex:['press-frances','extension-triceps','patada-triceps','fondos-step','flexiones-cerradas'],r:12,rest:45,note:'Para la parte de atrás del brazo. Hazla 2 o 3 veces por semana, en días no seguidos. En fondos y flexiones haz las que puedas con buena técnica.'}];
 const LIBIX=new Map();for(const x of LIB)for(const a of[x.n,...(x.al||[])])LIBIX.set(nk(a),x);
 const libOf=v=>LIBIX.get(nk(v));
@@ -784,6 +821,7 @@ function figSide(x,P){
  if(x.mat)o+=`<rect class="mat" x="10" y="94" width="84" height="2.5" rx="1.2"/>`;
  if(x.step)o+=`<rect class="stepb" x="${x.step[0]}" y="${x.step[1]}" width="${x.step[2]}" height="${x.step[3]}" rx="2"/>`;
  o+=`<line class="flo" x1="4" y1="94" x2="96" y2="94"/>`;
+ if(x.anc){const A=x.anc;o+=`<rect class="anc" x="${A[0]-5}" y="${A[1]-2}" width="10" height="4" rx="1.5"/>`+(P.tie||x.tie||['w']).map(k=>`<line class="strap" x1="${A[0]}" y1="${A[1]}" x2="${J[k][0].toFixed(1)}" y2="${J[k][1].toFixed(1)}"/>`).join('')}
  o+=`<g class="far">${ln([J.hp,J.k2,J.a2].map(p=>sh(p,fl)),7.5)}${ln([J.a2,J.t2].map(p=>sh(p,fl)),5)}${ln([J.n,J.e2,J.w2].map(p=>sh(p,fa)),6)}${P.db&&!x.one&&!P.dbAt?dbAt(sh(J.w2,fa),P.db):''}</g>`;
  const armDb=ln([J.n,J.e,J.w],6,true)+(P.db?dbAt(P.dbAt?[J[P.dbAt[0]][0]+P.dbAt[1],J[P.dbAt[0]][1]+P.dbAt[2]]:J.w,P.db):'');
  if(P.back)o+=armDb;
