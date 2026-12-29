@@ -1648,7 +1648,7 @@ function bkPrev(){const k=bkCopy();$('bk-prev').hidden=!k;if(k)$('bk-prev-txt').
 $('bk-undo').onclick=()=>{
  const k=bkCopy();if(!k){bkPrev();return}
  if(!confirm(`¿Volver a la copia con ${k.n} sesiones?\n\nLo que tienes ahora se guarda aparte, así que puedes deshacerlo tocando este botón otra vez.`))return;
- const cur=localStorage.getItem(LS);
+ let cur=null;try{cur=localStorage.getItem(LS)}catch{}
  try{if(cur!=null)localStorage.setItem(LSC,JSON.stringify({motivo:'justo antes de volver a la copia',fecha:Date.now(),datos:cur}));else localStorage.removeItem(LSC);localStorage.setItem(LS,k.c.datos)}
  catch{toast('No se pudo cambiar: el almacenamiento está lleno.');return}
  loadStore();gDirty=false;libDone='';render();bkPrev();$('bk-msg').textContent=`Listo: ahora tienes la copia con ${k.n} sesiones.`;
@@ -1689,7 +1689,7 @@ function svLoad(){
  return out;
 }
 let SV=svLoad(),svBusy=false,svMsgTxt='',svAgree=false,svAll=false;
-{const raw=localStorage.getItem(SVK);if(raw&&raw!==JSON.stringify(SV))lsWrite(SVK,SV)}   // borra del dispositivo lo que pasó de 7 días
+try{const raw=localStorage.getItem(SVK);if(raw&&raw!==JSON.stringify(SV))lsWrite(SVK,SV)}catch{}   // borra del dispositivo lo que pasó de 7 días
 function svSave(){if(!lsWrite(SVK,SV))toast('No se pudo guardar lo de Strava: el almacenamiento está lleno.')}
 const svOn=()=>!!SV.tok;
 const svFresh=()=>svOn()&&Date.now()-(SV.sync||0)<SV_SHOW;
