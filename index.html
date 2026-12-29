@@ -698,6 +698,7 @@ const LIB=[
   errs:['inclinarse hacia un lado','encoger los hombros','mirar al suelo']}
 ];
 const RUTINAS=[{id:'brazos',n:'Rutina de brazos y hombros',ex:['curl-biceps','curl-martillo','extension-triceps','elevaciones-laterales','vuelos-frontales','patada-triceps'],r:12,rest:60},
+ {id:'piernas',n:'Rutina de piernas y glúteos',ex:['sentadilla-goblet','peso-muerto-rumano','zancada-atras','subida-step','puente-gluteo','elevacion-talones'],r:12,rx:{'zancada-atras':10,'subida-step':10,'elevacion-talones':15},per:{'zancada-atras':'por pierna','subida-step':'por pierna'},rest:60,note:'Hazla 2 veces por semana, en días no seguidos. En la zancada y la subida al step, haz las repeticiones con cada pierna.'},
  {id:'triceps',n:'Rutina de tríceps',ex:['press-frances','extension-triceps','patada-triceps','fondos-step','flexiones-cerradas'],r:12,rest:45,note:'Para la parte de atrás del brazo. Hazla 2 o 3 veces por semana, en días no seguidos. En fondos y flexiones haz las que puedas con buena técnica.'}];
 const LIBIX=new Map();for(const x of LIB)for(const a of[x.n,...(x.al||[])])LIBIX.set(nk(a),x);
 const libOf=v=>LIBIX.get(nk(v));
@@ -1266,8 +1267,8 @@ function renderLib(){
  renderRm();
  if(!$('ruts').dataset.done){$('ruts').dataset.done=1;$('ruts').innerHTML=RUTINAS.map(R=>`<section class="rut" aria-labelledby="rut-h-${R.id}">
 <h3 id="rut-h-${R.id}">${esc(R.n)}</h3>
-<p class="mut">${R.ex.length} ejercicios de ${R.r} repeticiones, con ${R.rest} segundos de descanso entre series. Empieza por el nivel I.${R.note?' '+esc(R.note):''}</p>
-<ol class="rutl">${R.ex.map(id=>LIB.find(x=>x.id===id)).filter(Boolean).map(x=>`<li><a href="#ej-${x.id}">${esc(x.n)}</a></li>`).join('')}</ol>
+<p class="mut">${R.ex.length} ejercicios de ${R.r} repeticiones${R.rx?' (salvo donde se indica)':''}, con ${R.rest} segundos de descanso entre series. Empieza por el nivel I.${R.note?' '+esc(R.note):''}</p>
+<ol class="rutl">${R.ex.map(id=>LIB.find(x=>x.id===id)).filter(Boolean).map(x=>`<li><a href="#ej-${x.id}">${esc(x.n)}</a>${R.rx&&R.rx[x.id]?` · ${R.rx[x.id]}${R.per&&R.per[x.id]?' '+R.per[x.id]:''}`:''}</li>`).join('')}</ol>
 <div class="actions"><label class="rutv">Nivel<select id="rut-lv-${R.id}"><option value="3">Nivel I · 3 series</option><option value="4">Nivel II · 4 series</option><option value="5">Nivel III · 5 series</option></select></label>
 <button type="button" class="btn primary" data-rut="${R.id}">Añadir la rutina a mi sesión</button></div></section>`).join('')}
  $('lib-g').innerHTML=LIBG.map(x=>`<button type="button" class="chip" data-g="${esc(x)}" aria-pressed="${x===g}">${esc(x)}</button>`).join('');
@@ -1293,7 +1294,7 @@ $('ruts').addEventListener('click',e=>{
  const b=e.target.closest('[data-rut]');if(!b)return;
  const R=RUTINAS.find(x=>x.id===b.dataset.rut);if(!R)return;
  const n=+$('rut-lv-'+R.id).value||3;
- addToDraft(R.ex.map(id=>LIB.find(x=>x.id===id)).filter(Boolean).map(x=>exFromLib(x,n,R.r)));
+ addToDraft(R.ex.map(id=>LIB.find(x=>x.id===id)).filter(Boolean).map(x=>exFromLib(x,n,(R.rx&&R.rx[x.id])||R.r)));
  S.draft.rest=String(R.rest);renderLive();saveDraft();
  toast(`${R.n} añadida: ${R.ex.length} ejercicios de ${n} series. Pulsa «Empezar entreno» para ir marcando`);
 });
