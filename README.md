@@ -2,6 +2,8 @@
 
 Aplicación web instalable (PWA) para registrar entrenamientos de **fuerza**, **escaleras** y **running**.
 
+Cinco pestañas: **Inicio** (tablero con la semana, el entreno sugerido y registro rápido), **Entrenar** (registro y modo entreno), **Ejercicios** (por zonas del cuerpo, con rutinas listas), **Historial** y **Progreso** (gráficos, récords, metas y prueba de RM).
+
 - Semana en curso con metas semanales y racha.
 - Registro de fuerza con series, repeticiones y kilos, ejercicios por tiempo (caminata del granjero, plancha…) y temporizador de descanso.
 - Modo entreno: se marca cada repetición y cada serie mientras se entrena, con descanso automático y duración calculada.

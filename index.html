@@ -75,8 +75,23 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 /* pestañas */
 .tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .tabs .wrap{display:flex;gap:4px;overflow-x:auto}
-.tabs a{flex:none;display:flex;align-items:center;min-height:50px;padding:0 14px;color:var(--mut);text-decoration:none;font-weight:700;font-size:17px;border-bottom:3px solid transparent}
+.tabs a{flex:none;display:flex;align-items:center;gap:8px;min-height:50px;padding:0 14px;color:var(--mut);text-decoration:none;font-weight:700;font-size:17px;border-bottom:3px solid transparent}
 .tabs a[aria-current=page]{color:var(--ink);border-color:var(--run)}
+.tabs svg{width:20px;height:20px;flex:none}
+.view.vin{padding-top:0}
+.home{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 36px;padding-top:24px;align-items:start}
+.hoy{background:var(--card);border-radius:18px;padding:18px;display:grid;gap:8px}
+.hoy h3{font-size:28px}
+.hoy .actions{margin-top:6px}
+.qk{margin:10px 0 0}
+.sec{margin:28px 0 10px;font-size:24px}
+.zonas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:12px;margin-top:14px}
+.zona{display:grid;grid-template-rows:auto 1fr;background:var(--card);border-radius:18px;padding:8px 12px 14px;text-decoration:none;color:inherit;border:2px solid transparent}
+.zona:hover{border-color:var(--line)}
+.zona svg{width:100%;height:auto;max-height:120px}
+.zona b{font:700 22px/1.1 var(--fc)}
+.zona span{font-size:14px;color:var(--mut)}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;color:var(--mut)}
 .note{background:var(--card);border-bottom:1px solid var(--line);padding:6px 0;font-size:15px}
 .notein{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .notein span{flex:1 1 220px;padding:6px 0}
@@ -84,7 +99,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .lead{color:var(--mut);margin-bottom:18px}
 
 /* formulario */
-.reg{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:36px;align-items:start}
+.reg{max-width:780px}
 .types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 18px}
 .types button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 12px;border:2px solid var(--line);border-radius:14px;background:var(--card);font:700 20px/1 var(--fc);cursor:pointer}
 .types svg{width:32px;height:32px}
@@ -202,7 +217,7 @@ input[type=file]{padding:9px 10px}
 .avoid{font-size:15px;color:var(--mut)}.avoid b{color:var(--ink)}
 .cf{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-top:auto;padding-top:4px}
 .sug{font-weight:700;font-size:15px}
-#ruts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin:6px 0 18px}
+.ruts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin:6px 0 18px}
 .rut{background:var(--card);border-radius:18px;padding:18px}
 .rutl{margin:10px 0 14px;padding-left:22px;columns:2 220px;column-gap:28px}.rutl li{margin-bottom:4px;break-inside:avoid}
 .rut .actions{align-items:flex-end}.rutv{min-width:200px}
@@ -253,11 +268,20 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 #toast{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 8px 6px 16px;min-height:52px;border-radius:14px;display:flex;gap:10px;align-items:center;z-index:30;width:max-content;max-width:calc(100% - 32px);box-shadow:0 8px 28px rgba(0,0,0,.28);font-weight:600}
 #toast button{border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:700;min-height:44px;padding:0 10px;cursor:pointer}
 
-@media(max-width:900px){.reg,.pg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.reg,.pg,.home{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){
+ .tabs{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:15;border-bottom:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+ .tabs .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:0;overflow:visible}
+ .tabs a{flex-direction:column;justify-content:center;gap:3px;min-height:60px;padding:6px 2px 4px;font-size:13px;border-bottom:0;border-top:3px solid transparent}
+ .tabs a svg{width:24px;height:24px}
+ .tabs a[aria-current=page]{border-top-color:var(--run);color:var(--run)}
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+ #toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
 @media(max-width:720px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}.fig .v{font-size:38px}.hero{padding-bottom:22px}.week{margin-bottom:18px}}
-@media(max-width:420px){.tabs .wrap{gap:0}.tabs a{padding:0 9px;font-size:15px}}
 @media(max-width:560px){.imp-g{grid-template-columns:minmax(0,1fr)}.imp .g3>label:first-child{grid-column:1/-1}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.item{grid-template-columns:46px minmax(0,1fr)}.ia{grid-column:2;flex-direction:row;justify-content:flex-start;margin-left:-10px}.lbls span:not(:nth-child(4n)){visibility:hidden}.day{min-height:90px}.day b{font-size:21px}.m{width:20px;height:20px}.m svg{width:14px;height:14px}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(max-width:560px){.hero{padding-bottom:20px}.hero h1{font-size:34px}.hero .sub{font-size:15px;margin-bottom:10px}.week{gap:4px;margin-bottom:14px}.day{min-height:68px;padding:6px 2px 8px}.figs{gap:10px 16px;padding-top:12px}.fig .k{font-size:15px}.fig .v{font-size:32px;margin:2px 0 0}.fig .u{font-size:14px}.bar{margin-top:6px;height:6px}.ok{font-size:13px}.hoy h3{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -268,7 +292,21 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   <span id="sync" class="sync">Guardado en este dispositivo</span>
 </header>
 
-<header class="hero">
+
+<nav class="tabs" id="tabs" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></a>
+    <a href="#registrar" data-v="registrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 10v4M5.5 7v10M18.5 7v10M21.5 10v4M5.5 12h13"/></svg><span>Entrenar</span></a>
+    <a href="#ejercicios" data-v="ejercicios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Ejercicios</span></a>
+    <a href="#historial" data-v="historial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg><span>Historial</span></a>
+    <a href="#progreso" data-v="progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progreso</span></a>
+  </div>
+</nav>
+<div id="note" class="note" hidden><div class="wrap notein"><span id="note-txt"></span><button type="button" class="btn sm" id="note-act" hidden></button><button type="button" class="x big" id="note-x" aria-label="Cerrar aviso">×</button></div></div>
+
+<main>
+  <section id="v-inicio" class="view vin" hidden>
+<div class="hero">
   <svg class="lanes" viewBox="0 0 600 600" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true">
     <circle cx="600" cy="600" r="200"/><circle cx="600" cy="600" r="250"/><circle cx="600" cy="600" r="300"/><circle cx="600" cy="600" r="350"/><circle cx="600" cy="600" r="400"/><circle cx="600" cy="600" r="450"/><circle cx="600" cy="600" r="500"/><circle cx="600" cy="600" r="550"/>
   </svg>
@@ -278,23 +316,31 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     <div id="week" class="week" aria-label="Días de esta semana"></div>
     <div id="figs" class="figs"></div>
   </div>
-</header>
+</div>
+    <div class="wrap home">
+      <div>
+        <section class="hoy" id="today" aria-live="polite"></section>
+        <section class="block">
+          <h3>Registrar otra actividad</h3>
+          <div class="types qk">
+            <button type="button" data-quick="fuerza"><span class="ico" data-i="str"></span>Fuerza</button>
+            <button type="button" data-quick="escaleras"><span class="ico" data-i="sta"></span>Escaleras<small>y cinta</small></button>
+            <button type="button" data-quick="running"><span class="ico" data-i="run"></span>Running</button>
+          </div>
+        </section>
+      </div>
+      <section>
+        <h3>Últimas sesiones</h3>
+        <div id="recent" class="mini"></div>
+        <a href="#historial" class="btn ghost" id="recent-all" hidden>Ver todo el historial</a>
+      </section>
+    </div>
+  </section>
 
-<nav class="tabs" id="tabs" aria-label="Secciones">
-  <div class="wrap">
-    <a href="#registrar" data-v="registrar">Registrar</a>
-    <a href="#historial" data-v="historial">Historial</a>
-    <a href="#progreso" data-v="progreso">Progreso</a>
-    <a href="#ejercicios" data-v="ejercicios">Ejercicios</a>
-  </div>
-</nav>
-<div id="note" class="note" hidden><div class="wrap notein"><span id="note-txt"></span><button type="button" class="btn sm" id="note-act" hidden></button><button type="button" class="x big" id="note-x" aria-label="Cerrar aviso">×</button></div></div>
-
-<main>
-  <section id="v-registrar" class="view">
+  <section id="v-registrar" class="view" hidden>
     <div class="wrap reg">
       <div>
-        <h2>Nueva sesión</h2>
+        <h2>Entrenar</h2>
         <div id="edit-note" class="editnote" hidden><span id="edit-txt">Editando sesión</span><button type="button" class="btn sm" id="edit-cancel">Cancelar edición</button></div>
         <div class="types" role="radiogroup" aria-label="Tipo de actividad">
           <button type="button" role="radio" data-t="fuerza" aria-checked="true"><span class="ico" data-i="str"></span>Fuerza</button>
@@ -322,11 +368,6 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           </div>
         </form>
       </div>
-      <aside class="side">
-        <h3>Últimas sesiones</h3>
-        <div id="recent" class="mini"></div>
-        <a href="#historial" class="btn ghost" id="recent-all" hidden>Ver todo el historial</a>
-      </aside>
     </div>
   </section>
 
@@ -341,19 +382,20 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
       </div>
       <div class="hbar">
         <input id="h-q" type="search" placeholder="Buscar ejercicio, tipo de carrera o nota" aria-label="Buscar en el historial">
-        <button type="button" class="btn" id="h-copy">Copiar como CSV</button>
         <button type="button" class="btn" id="imp-open">Importar de Strava o Garmin</button>
-        <button type="button" class="btn" id="bk-open">Copia de seguridad</button>
+        <button type="button" class="btn" id="bk-open">Copia de seguridad y exportar</button>
       </div>
       <section id="bk" class="imp" hidden aria-labelledby="bk-h">
-        <div class="imph"><h3 id="bk-h">Copia de seguridad</h3><button type="button" class="x" id="bk-close">Cerrar</button></div>
+        <div class="imph"><h3 id="bk-h">Copia de seguridad y exportar</h3><button type="button" class="x" id="bk-close">Cerrar</button></div>
         <p class="mut">Tus sesiones se guardan solo en este dispositivo. Descarga una copia de vez en cuando. También sirve para pasar tus datos a otro dispositivo: ábrela allí con «Restaurar copia».</p>
         <div class="actions" style="margin:14px 0 6px">
           <button type="button" class="btn primary" id="bk-down">Descargar copia</button>
           <button type="button" class="btn" id="bk-csv">Descargar CSV</button>
+          <button type="button" class="btn" id="h-copy">Copiar como CSV</button>
           <label class="btn" for="bk-file">Restaurar copia</label><input type="file" id="bk-file" class="vh" accept=".json,application/json">
         </div>
         <p id="bk-msg" class="mut" aria-live="polite"></p>
+      <div id="csv-box" hidden><textarea id="csv-ta" readonly aria-label="Historial en formato CSV"></textarea></div>
       </section>
       <section id="imp" class="imp" hidden aria-labelledby="imp-h">
         <div class="imph"><h3 id="imp-h">Importar actividades</h3><button type="button" class="x" id="imp-close">Cerrar</button></div>
@@ -369,7 +411,6 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
         <p class="mut">Se importan carreras, fuerza y escaleras. Las sesiones que ya importaste o que registraste a mano el mismo día se omiten.</p>
         <div id="imp-prev"></div>
       </section>
-      <div id="csv-box" hidden><textarea id="csv-ta" readonly aria-label="Historial en formato CSV"></textarea></div>
       <div id="h-list"></div>
     </div>
   </section>
@@ -413,13 +454,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           </div>
         </div>
       </div>
-    </div>
-  </section>
-  <section id="v-ejercicios" class="view" hidden>
-    <div class="wrap">
-      <h2>Ejercicios</h2>
-      <p class="lead">Para casa con tus mancuernas, el step y el TRX, y para las máquinas del gimnasio. Cada ficha muestra la posición de inicio y la final, y con «Añadir a mi sesión» lo anotas en Registrar.</p>
-      <div id="ruts"></div>
+      <div class="block">
       <section class="rmx" id="rm" aria-labelledby="rm-h">
         <h3 id="rm-h">Mi RM y peso ideal</h3>
         <p class="mut">Tu RM es el peso máximo que podrías levantar una sola vez en un ejercicio. La app lo calcula a partir de una serie hasta que no puedas hacer una repetición más bien hecha, y te dice con qué peso y cuántas repeticiones trabajar según tu objetivo.</p>
@@ -447,8 +482,27 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
         </form>
         <div id="rm-tab" style="margin-top:14px"></div>
       </section>
-      <div class="hbar" role="group" aria-label="Filtrar por zona" id="lib-g"></div>
-      <div id="lib" class="lib"></div>
+      </div>
+    </div>
+  </section>
+  <section id="v-ejercicios" class="view" hidden>
+    <div class="wrap">
+      <div id="ej-home">
+        <h2>Ejercicios</h2>
+        <p class="lead">Elige qué quieres trabajar. Cada zona tiene sus ejercicios con dibujos, para mancuernas, step, TRX y máquinas, y sus rutinas listas.</p>
+        <div id="zonas" class="zonas"></div>
+        <h3 class="sec">Rutinas listas</h3>
+        <div id="ruts" class="ruts"></div>
+        <p class="mut" style="margin-top:14px">¿Qué peso usar? Haz la prueba en <a href="#progreso" data-gorm="1">Progreso › Mi RM y peso ideal</a>.</p>
+      </div>
+      <div id="ej-zona" hidden>
+        <a class="back" href="#ejercicios">← Todas las zonas</a>
+        <h2 id="z-title"></h2>
+        <p id="z-sub" class="lead"></p>
+        <div id="z-ruts" class="ruts"></div>
+        <div class="hbar" role="group" aria-label="Filtrar por material" id="lib-g"></div>
+        <div id="lib" class="lib"></div>
+      </div>
       <p class="mut" style="margin-top:22px">Guía general de técnica. Si un ejercicio te produce dolor (no el esfuerzo normal), para. Si tienes una lesión o un problema de salud, consulta antes a un profesional.</p>
     </div>
   </section>
@@ -755,6 +809,22 @@ const RUTINAS=[{id:'brazos',n:'Rutina de brazos y hombros',ex:['curl-biceps','cu
  {id:'gym-piernas',n:'Rutina de piernas en el gimnasio',ex:['abductores-maquina','aductores-maquina','sentadilla-goblet','peso-muerto-rumano','zancada-atras','puente-gluteo'],r:12,rx:{'abductores-maquina':15,'aductores-maquina':15,'zancada-atras':10},per:{'zancada-atras':'por pierna'},rest:60,note:'Con las máquinas de abductores y aductores y las mancuernas del gimnasio. Empieza las máquinas con poco peso y ajústalo con la prueba de RM.'},
  {id:'trx',n:'Rutina de TRX de cuerpo completo',ex:['trx-sentadilla','trx-remo','trx-press','trx-zancada','trx-triceps','trx-femoral','trx-rodillas'],r:12,rx:{'trx-zancada':10,'trx-femoral':10,'trx-rodillas':10},per:{'trx-zancada':'por pierna'},rest:45,note:'Ancla el TRX en un punto firme y mantén las cintas tensas. Ajusta la dificultad con la inclinación del cuerpo. Hazla 2 veces por semana, alternando con tus rutinas de mancuernas.'},
  {id:'triceps',n:'Rutina de tríceps',ex:['press-frances','extension-triceps','patada-triceps','fondos-step','flexiones-cerradas'],r:12,rest:45,note:'Para la parte de atrás del brazo. Hazla 2 o 3 veces por semana, en días no seguidos. En fondos y flexiones haz las que puedas con buena técnica.'}];
+const ZONAS=[
+ {id:'brazos',n:'Brazos',d:'Bíceps y tríceps, también para las «alas de murciélago».',pic:'curl-biceps'},
+ {id:'hombros',n:'Hombros',d:'Hombros y espalda alta.',pic:'elevaciones-laterales'},
+ {id:'pecho-espalda',n:'Pecho y espalda',d:'Empujes y remos.',pic:'remo-inclinado'},
+ {id:'piernas',n:'Piernas y glúteos',d:'Cuádriceps, glúteos, isquiotibiales, cadera y gemelos.',pic:'sentadilla-goblet'},
+ {id:'abdomen',n:'Abdomen',d:'Zona media y estabilidad.',pic:'plancha'},
+ {id:'completo',n:'Cuerpo completo',d:'Ejercicios y rutinas que trabajan todo el cuerpo.',pic:'caminata-granjero'}];
+const ZMAP={brazos:['curl-biceps','curl-martillo','curl-concentrado','extension-triceps','press-frances','patada-triceps','fondos-step','flexiones-cerradas','trx-triceps','trx-curl'],
+ hombros:['press-hombros','elevaciones-laterales','vuelos-frontales','trx-y'],
+ 'pecho-espalda':['press-suelo','remo-inclinado','trx-remo','trx-press'],
+ piernas:['sentadilla-goblet','peso-muerto-rumano','zancada-atras','subida-step','puente-gluteo','elevacion-talones','abductores-maquina','aductores-maquina','trx-sentadilla','trx-zancada','trx-femoral'],
+ abdomen:['plancha','trx-rodillas'],completo:['caminata-granjero']};
+const RZ={brazos:['brazos','hombros'],piernas:['piernas'],'gym-piernas':['piernas'],trx:['completo'],triceps:['brazos']};
+const zoneOf=x=>Object.keys(ZMAP).find(z=>ZMAP[z].includes(x.id))||'completo';
+const eqOf=x=>x.g==='TRX'?'TRX':x.maq?'Máquina':(x.bw||x.t&&!x.sug.kg)?'Peso corporal':'Mancuernas';
+const LSL='diario-entreno-niveles';
 const LIBIX=new Map();for(const x of LIB)for(const a of[x.n,...(x.al||[])])LIBIX.set(nk(a),x);
 const libOf=v=>LIBIX.get(nk(v));
 const GOALS={
@@ -880,7 +950,7 @@ const RUN=`<div class="g3">
 
 function renderForm(){
  const t=S.type,d=S.draft;
- for(const b of document.querySelectorAll('.types button')){const on=b.dataset.t===t;b.setAttribute('aria-checked',on);b.disabled=!!S.editId&&!on}
+ for(const b of document.querySelectorAll('.types button[data-t]')){const on=b.dataset.t===t;b.setAttribute('aria-checked',on);b.disabled=!!S.editId&&!on}
  $('f-spec').innerHTML=t==='fuerza'?FUERZA:t==='escaleras'?ESC:RUN;
  if(t==='fuerza'){renderEx();notifUI()}
  for(const el of document.querySelectorAll('#form [data-k]'))el.value=d[el.dataset.k]??'';
@@ -1072,7 +1142,7 @@ function cols(title,unit,vals,c,dec,W){
  return `<div class="mc"><div class="mch"><h3>${title}</h3><span class="mut">${unit} por semana</span></div><div class="cols">${vals.map((v,i)=>`<div class="col${i===vals.length-1?' cur':''}" title="Semana del ${W[i].getDate()} ${MES[W[i].getMonth()]}: ${nf(v,dec)} ${unit}"><span class="cv">${v?nf(v,dec):''}</span><i class="${c}" style="height:${mx?(v?Math.max(3,v/mx*100):0):0}%"></i></div>`).join('')}</div></div>`;
 }
 function renderProg(L){
- fillGoals();
+ fillGoals();renderRm();
  const has=L.length>0;$('pg-empty').hidden=has;document.querySelector('#v-progreso .pg').hidden=!has;
  if(!has)return;
  const m0=monday(new Date()),W=[...Array(12)].map((_,i)=>addDays(m0,(i-11)*7));
@@ -1124,22 +1194,25 @@ let rq=0;
 function render(){if(!rq)rq=setTimeout(()=>{rq=0;draw()},30)}
 function draw(){
  const L=list();
- renderHero(L);renderRecent(L);
+ renderHero(L);renderRecent(L);if(S.view==='inicio')renderToday();
  if(S.view==='historial')renderHist(L);
  if(S.view==='progreso')renderProg(L);
  const names=[...new Set([...PRESETS,...LIB.map(x=>x.n),...L.flatMap(s=>(s.ex||[]).map(e=>String(e.n||'').trim())).filter(Boolean)])];
  const dl=names.map(n=>`<option value="${esc(n)}"></option>`).join('');
  if($('ex-presets').dataset.o!==dl){$('ex-presets').innerHTML=dl;$('ex-presets').dataset.o=dl}
 }
-const VIEWS=['registrar','historial','progreso','ejercicios'];
+const VIEWS=['inicio','registrar','ejercicios','historial','progreso'];
 function route(){
- const h=location.hash.slice(1);S.view=VIEWS.includes(h)?h:/^ej-[a-z-]+$/.test(h)?'ejercicios':'registrar';
+ const h=location.hash.slice(1),ej=/^ej-[a-z-]+$/.test(h)&&LIB.find(x=>'ej-'+x.id===h),zn=/^zona-[a-z-]+$/.test(h)&&ZONAS.find(z=>'zona-'+z.id===h);
+ S.view=VIEWS.includes(h)?h:ej||zn?'ejercicios':'inicio';
+ const nz=ej?zoneOf(ej):zn?zn.id:h==='ejercicios'?'':S.zona||'';if(nz!==S.zona){S.zona=nz;S.eq='Todo'}
  for(const v of VIEWS)$('v-'+v).hidden=v!==S.view;
  for(const a of document.querySelectorAll('.tabs a'))a.dataset.v===S.view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  render();
- if(S.view==='ejercicios'){renderLib();if(h.startsWith('ej-'))requestAnimationFrame(()=>{const c=document.getElementById(h);if(c)c.scrollIntoView({block:'start'})})}
+ if(S.view==='inicio')renderToday();
+ if(S.view==='ejercicios'){renderLib();if(ej)requestAnimationFrame(()=>{const c=document.getElementById(h);if(c)c.scrollIntoView({block:'start'})});else if(zn||h==='ejercicios')window.scrollTo(0,0)}
 }
-function go(v){if(location.hash!=='#'+v)location.hash=v;else route();$('tabs').scrollIntoView({block:'start'})}
+function go(v){if(location.hash!=='#'+v)location.hash=v;else route();window.scrollTo(0,0)}
 
 let tT;
 function toast(msg,act){
@@ -1292,7 +1365,7 @@ function renderRm(){
   return `<tr><td><b>${esc(n)}</b></td><td class="n">${R.approx||R.src==='ses'?'≈ ':''}${nf(R.rm)} kg</td><td>${esc(rec.short)}</td><td>${esc(pr)}</td><td>${R.src==='test'?`<button type="button" class="x" data-rmdel="${esc(R.t.id)}" aria-label="Borrar la prueba de ${esc(n)}">Borrar</button>`:''}</td></tr>`}).join('')}</tbody></table>
 <p class="mut" style="margin-top:8px">≈ indica un cálculo aproximado: más de 12 repeticiones, o sacado de tus sesiones de los últimos 90 días.</p>`;
 }
-function rmChanged(){libDone='';renderLib();if(S.type==='fuerza')renderEx()}
+function rmChanged(){libDone='';renderRm();if(S.view==='ejercicios')renderLib();if(S.type==='fuerza')renderEx()}
 $('rm-f').addEventListener('submit',e=>{
  e.preventDefault();
  const n=$('rm-n').value.trim(),kg=num($('rm-kg').value),r=Math.round(num($('rm-r').value)||0),d=$('rm-d').value||today(),err=$('rm-err');
@@ -1332,18 +1405,26 @@ function addToDraft(list){
  for(const ex of list){const i=D.ex.findIndex(e=>!String(e.n||'').trim()&&e.sets.every(s=>!s.r&&!s.kg&&!s.mi&&!s.se));if(i>=0)D.ex[i]=ex;else D.ex.push(ex)}
  go('registrar');renderForm();
 }
-function renderLib(){
- const g=S.lg||'Todos';if(libDone===g)return;libDone=g;
- renderRm();
- if(!$('ruts').dataset.done){$('ruts').dataset.done=1;$('ruts').innerHTML=RUTINAS.map(R=>`<section class="rut" aria-labelledby="rut-h-${R.id}">
-<h3 id="rut-h-${R.id}">${esc(R.n)}</h3>
+const rutHTML=(R,where)=>{const lv=(lsRead(LSL)||{})[R.id]||3;return `<section class="rut" data-r="${R.id}" aria-labelledby="rut-h-${where}-${R.id}">
+<h3 id="rut-h-${where}-${R.id}">${esc(R.n)}</h3>
 <p class="mut">${R.ex.length} ejercicios de ${R.r} repeticiones${R.rx?' (salvo donde se indica)':''}, con ${R.rest} segundos de descanso entre series. Empieza por el nivel I.${R.note?' '+esc(R.note):''}</p>
 <ol class="rutl">${R.ex.map(id=>LIB.find(x=>x.id===id)).filter(Boolean).map(x=>`<li><a href="#ej-${x.id}">${esc(x.n)}</a>${R.rx&&R.rx[x.id]?` · ${R.rx[x.id]}${R.per&&R.per[x.id]?' '+R.per[x.id]:''}`:''}</li>`).join('')}</ol>
-<div class="actions"><label class="rutv">Nivel<select id="rut-lv-${R.id}"><option value="3">Nivel I · 3 series</option><option value="4">Nivel II · 4 series</option><option value="5">Nivel III · 5 series</option></select></label>
-<button type="button" class="btn primary" data-rut="${R.id}">Añadir la rutina a mi sesión</button></div></section>`).join('')}
- $('lib-g').innerHTML=LIBG.map(x=>`<button type="button" class="chip" data-g="${esc(x)}" aria-pressed="${x===g}">${esc(x)}</button>`).join('');
- $('lib').innerHTML=LIB.filter(x=>g==='Todos'||x.g===g).map(x=>`<article class="card" id="ej-${x.id}">
-<div><h3>${esc(x.n)}</h3><span class="mut">${esc(x.m)}</span></div>
+<div class="actions"><label class="rutv">Nivel<select class="rutlv">${[3,4,5].map((v,i)=>`<option value="${v}"${v===lv?' selected':''}>Nivel ${['I','II','III'][i]} · ${v} series</option>`).join('')}</select></label>
+<button type="button" class="btn primary" data-rut="${R.id}">Añadir la rutina a mi sesión</button></div></section>`};
+function renderLib(){
+ const z=S.zona||'',eq=S.eq||'Todo',key=z+'|'+eq;if(libDone===key)return;libDone=key;
+ $('ej-home').hidden=!!z;$('ej-zona').hidden=!z;
+ if(!z){
+  $('zonas').innerHTML=ZONAS.map(Z=>{const n=LIB.filter(x=>zoneOf(x)===Z.id).length,r=RUTINAS.filter(R=>(RZ[R.id]||[]).includes(Z.id)).length,P=LIB.find(x=>x.id===Z.pic);return `<a class="zona" href="#zona-${Z.id}">${P?figSVG(P,P.B,''):''}<div><b>${esc(Z.n)}</b><br><span>${n} ejercicio${n===1?'':'s'}${r?` · ${r} rutina${r===1?'':'s'}`:''}</span></div></a>`}).join('');
+  $('ruts').innerHTML=RUTINAS.map(R=>rutHTML(R,'h')).join('');
+  return;
+ }
+ const Z=ZONAS.find(x=>x.id===z)||ZONAS[0],exs=LIB.filter(x=>zoneOf(x)===Z.id),eqs=['Todo',...new Set(exs.map(eqOf))];
+ $('z-title').textContent=Z.n;$('z-sub').textContent=Z.d;
+ $('z-ruts').innerHTML=RUTINAS.filter(R=>(RZ[R.id]||[]).includes(Z.id)).map(R=>rutHTML(R,'z')).join('');
+ $('lib-g').innerHTML=eqs.length>2?eqs.map(x=>`<button type="button" class="chip" data-g="${esc(x)}" aria-pressed="${x===eq}">${esc(x)}</button>`).join(''):'';
+ $('lib').innerHTML=exs.filter(x=>eq==='Todo'||eqOf(x)===eq).map(x=>`<article class="card" id="ej-${x.id}">
+<div><h3>${esc(x.n)}</h3><span class="mut">${esc(x.m)} · ${esc(eqOf(x))}</span></div>
 <div class="poses"><figure>${figSVG(x,x.A,x.n+': posición inicial')}<figcaption>${esc(x.cap?x.cap[0]:'1 · Inicio')}</figcaption></figure><figure>${figSVG(x,x.B,x.n+': posición final')}<figcaption>${esc(x.cap?x.cap[1]:'2 · Final')}</figcaption></figure></div>
 <ol class="stp">${x.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
 <p class="avoid"><b>Evita:</b> ${esc(x.errs.join(', '))}.${x.tip?` ${esc(x.tip)}`:''}</p>
@@ -1351,27 +1432,49 @@ ${x.t||x.bw?'':(()=>{const R=recFor(x.n);return R?`<p class="mine"><b>Tu peso id
 <div class="cf"><span class="sug">${esc(x.st)}</span><span class="row" style="margin:0">${x.t||x.bw?'':`<button type="button" class="btn sm" data-rm="${x.id}">Registrar mi RM</button>`}<button type="button" class="btn primary sm" data-add="${x.id}">Añadir a mi sesión</button></span></div>
 </article>`).join('');
 }
-$('lib-g').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;S.lg=b.dataset.g;renderLib()});
+$('lib-g').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;S.eq=b.dataset.g;renderLib()});
 $('lib').addEventListener('click',e=>{
  const m=e.target.closest('[data-rm]');
- if(m){const x=LIB.find(l=>l.id===m.dataset.rm);if(!x)return;$('rm-n').value=x.n;$('rm-err').textContent='';$('rm').scrollIntoView({block:'start'});$('rm-kg').focus();return}
+ if(m){const x=LIB.find(l=>l.id===m.dataset.rm);if(!x)return;goRm(x.n);return}
  const b=e.target.closest('[data-add]');if(!b)return;
  const x=LIB.find(l=>l.id===b.dataset.add);if(!x)return;
  addToDraft([exFromLib(x)]);
  toast(`${x.n} añadido: ajusta series y kilos a lo que hagas`);
 });
-$('ruts').addEventListener('click',e=>{
+function addRut(R,n,start){
+ addToDraft(R.ex.map(id=>LIB.find(x=>x.id===id)).filter(Boolean).map(x=>exFromLib(x,n,(R.rx&&R.rx[x.id])||R.r)));
+ S.draft.rest=String(R.rest);
+ if(start){S.draft.ws=Date.now();S.draft.cnt=0;audio();renderEx()}
+ renderLive();saveDraft();
+}
+function onRut(e){
  const b=e.target.closest('[data-rut]');if(!b)return;
  const R=RUTINAS.find(x=>x.id===b.dataset.rut);if(!R)return;
- const n=+$('rut-lv-'+R.id).value||3;
- addToDraft(R.ex.map(id=>LIB.find(x=>x.id===id)).filter(Boolean).map(x=>exFromLib(x,n,(R.rx&&R.rx[x.id])||R.r)));
- S.draft.rest=String(R.rest);renderLive();saveDraft();
+ const n=+b.closest('.rut').querySelector('.rutlv').value||3,L=lsRead(LSL)||{};L[R.id]=n;lsWrite(LSL,L);
+ addRut(R,n,false);
  toast(`${R.n} añadida: ${R.ex.length} ejercicios de ${n} series. Pulsa «Empezar entreno» para ir marcando`);
-});
+}
+$('ruts').addEventListener('click',onRut);$('z-ruts').addEventListener('click',onRut);
+function goRm(name){go('progreso');if(name)$('rm-n').value=name;$('rm-err').textContent='';requestAnimationFrame(()=>{$('rm').scrollIntoView({block:'start'});if(name)$('rm-kg').focus()})}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-gorm]');if(a){e.preventDefault();goRm('')}});
+
+/* inicio: entreno de hoy y registro rápido */
+const sayAgo=d=>{const n=Math.round((parse(today())-parse(d))/864e5);return n<=0?'hoy':n===1?'ayer':`hace ${n} días`};
+function renderToday(){
+ const el=$('today'),D=S.draft;
+ if(D.ws&&S.type==='fuerza'){const c=curSet(),st=liveStats();
+  el.innerHTML=`<span class="mut">Entreno en curso</span><h3>${c?esc(c.e.n):'Todas las series hechas'}</h3><p>${c?`Serie ${c.j+1} de ${c.e.sets.length} · `:''}${st.done} de ${st.tot} series hechas</p><div class="actions"><a class="btn primary" href="#registrar">Continuar el entreno</a></div>`;return}
+ const last={};for(const s of list())if(s.type==='fuerza')for(const e of s.ex||[]){const k=rmKey(e.n);if(!last[k]||s.date>last[k])last[k]=s.date}
+ const when=R=>R.ex.map(id=>last[id]||'').sort().pop()||'';
+ const R=RUTINAS.filter(x=>x.id!=='gym-piernas').slice().sort((a,b)=>when(a).localeCompare(when(b)))[0],w=when(R),lv=(lsRead(LSL)||{})[R.id]||3;
+ el.innerHTML=`<span class="mut">Entreno sugerido para hoy</span><h3>${esc(R.n)}</h3><p class="mut">${R.ex.length} ejercicios · nivel ${['I','II','III'][lv-3]||'I'} (${lv} series) · ${R.rest} s de descanso. ${w?`Hiciste ejercicios de esta rutina ${sayAgo(w)}.`:'Aún no la has hecho.'}</p><div class="actions"><button type="button" class="btn primary" data-today="${R.id}">Empezar ahora</button><a class="btn ghost" href="#ejercicios">Elegir otra rutina</a></div>`;
+}
+$('today').addEventListener('click',e=>{const b=e.target.closest('[data-today]');if(!b)return;const R=RUTINAS.find(x=>x.id===b.dataset.today);if(!R)return;addRut(R,(lsRead(LSL)||{})[R.id]||3,true);toast(`${R.n}: marca cada repetición y cada serie`)});
+document.querySelector('.qk').addEventListener('click',e=>{const b=e.target.closest('[data-quick]');if(!b)return;if(S.editId&&S.type!==b.dataset.quick){S.editId=null;S.draft=blank()}S.type=b.dataset.quick;go('registrar');renderForm()});
 
 /* eventos */
 addEventListener('hashchange',route);
-document.querySelector('.types').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b||b.disabled||b.dataset.t===S.type)return;S.type=b.dataset.t;renderForm()});
+document.querySelector('#v-registrar .types').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b||b.disabled||b.dataset.t===S.type)return;S.type=b.dataset.t;renderForm()});
 const form=$('form');
 form.addEventListener('input',e=>{
  const t=e.target,ex=t.closest('.ex');
