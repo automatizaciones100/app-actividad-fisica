@@ -268,6 +268,41 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 #toast{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 8px 6px 16px;min-height:52px;border-radius:14px;display:flex;gap:10px;align-items:center;z-index:30;width:max-content;max-width:calc(100% - 32px);box-shadow:0 8px 28px rgba(0,0,0,.28);font-weight:600}
 #toast button{border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:700;min-height:44px;padding:0 10px;cursor:pointer}
 
+/* strava: va aparte de tus sesiones */
+.sv{background:var(--card);border-radius:18px;padding:18px;margin:0 0 30px}
+.svh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:8px}
+.svh h2{margin:0}
+.cpt{height:15px;width:auto;display:block}
+.svcon{display:inline-flex;padding:0;border:0;background:none;border-radius:6px;cursor:pointer}
+.svcon img{height:48px;width:auto;display:block}
+.svcon:disabled{opacity:.6;cursor:progress}
+.svl{margin:12px 0 10px;padding-left:20px;font-size:15px}.svl li{margin-bottom:6px}
+.svst{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:2px 0 10px}
+.svf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 4px}
+.svf div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.svf b{display:block;font:700 30px/1.05 var(--fc)}
+.svf span{font-size:14px;color:var(--mut)}
+.sv h3{margin:26px 0 4px}
+.svs{display:grid;gap:10px;margin:10px 0 0}
+.svs>div{background:var(--bg);border-radius:12px;padding:12px 14px;border-left:5px solid var(--sta)}
+.svs>div.warn{border-left-color:var(--run)}.svs>div.good{border-left-color:var(--str)}
+.svs p{font-size:15px;margin-top:2px}.svs .actions{margin-top:10px}
+.svt{background:var(--bg);border-radius:12px;padding:2px 14px;margin-top:8px}
+.svtr{display:grid;grid-template-columns:minmax(0,2.6fr) repeat(3,minmax(0,1fr));gap:8px;padding:10px 0;border-top:1px solid var(--line);align-items:start;font-variant-numeric:tabular-nums}
+.svtr:first-child{border-top:0}.svtr>span:first-child b{font-size:15px}.svtr>span:not(:first-child){text-align:right;font-weight:700}
+.svtr small{display:block;font-size:13px;font-weight:400;color:var(--mut);line-height:1.3}
+.svth{font-size:14px;color:var(--mut);padding:10px 0 6px}.svth>span:not(:first-child){font-weight:600}
+.svadj{font-size:15px;font-weight:600;border-left:4px solid var(--run);padding-left:10px}
+.vos{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.svmsg{background:var(--acc);color:#1a1404;border-radius:12px;padding:10px 14px;font-weight:600;margin:8px 0}
+.svok{background:var(--bg);border:2px solid var(--str);border-radius:12px;padding:12px 14px;margin:8px 0 14px}
+.svfoot{margin-top:18px;font-size:14px;color:var(--mut)}.svfoot a{color:inherit}
+.svc{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:14px;display:grid;gap:6px}
+.svc .svhh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.svc .svhh a{font-weight:700}
+.svc .svs{margin-top:4px}
+.bkp{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;display:grid;gap:8px;justify-items:start}
+@media(max-width:560px){.svf{grid-template-columns:repeat(2,minmax(0,1fr))}.svf b{font-size:26px}.sv{padding:14px}}
 @media(max-width:900px){.reg,.pg,.home{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){
  .tabs{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:15;border-bottom:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -320,6 +355,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     <div class="wrap home">
       <div>
         <section class="hoy" id="today" aria-live="polite"></section>
+        <section class="svc" id="sv-home" aria-label="Strava esta semana" hidden></section>
         <section class="block">
           <h3>Registrar otra actividad</h3>
           <div class="types qk">
@@ -395,6 +431,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           <label class="btn" for="bk-file">Restaurar copia</label><input type="file" id="bk-file" class="vh" accept=".json,application/json">
         </div>
         <p id="bk-msg" class="mut" aria-live="polite"></p>
+        <p class="mut">Las actividades traídas de Strava no entran en la copia: Strava no permite guardarlas más de 7 días.</p>
+        <div id="bk-prev" class="bkp" hidden><p class="mut" id="bk-prev-txt"></p><button type="button" class="btn sm" id="bk-undo">Usar esta copia</button></div>
       <div id="csv-box" hidden><textarea id="csv-ta" readonly aria-label="Historial en formato CSV"></textarea></div>
       </section>
       <section id="imp" class="imp" hidden aria-labelledby="imp-h">
@@ -417,6 +455,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 
   <section id="v-progreso" class="view" hidden>
     <div class="wrap">
+      <section id="sv" class="sv" aria-labelledby="sv-h">
+        <div class="svh"><h2 id="sv-h">Tus actividades de Strava</h2><picture><source srcset="strava/compatible-white.svg" media="(prefers-color-scheme: dark)"><img class="cpt" src="strava/compatible-black.svg" alt="Compatible with Strava" width="175" height="15"></picture></div>
+        <div id="sv-body" aria-live="polite"></div>
+      </section>
       <div id="pg-empty" class="empty" hidden>
         <div class="trio"><span class="str ico" data-i="str"></span><span class="sta ico" data-i="sta"></span><span class="run ico" data-i="run"></span></div>
         <h3>Tu progreso aparecerá aquí</h3>
@@ -511,6 +553,28 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 <datalist id="ex-presets"></datalist>
 
 <script>
+/* Protege tus datos al estrenar una versión: antes de que arranque la app guarda una copia exacta
+   de lo que hay en este dispositivo. Si la app falla al abrir, deja tus datos como estaban. */
+(()=>{
+ const LS='diario-entreno-v1',LSB='diario-entreno-version',LSC='diario-entreno-copia-previa',BUILD='17';
+ let raw=null;try{raw=localStorage.getItem(LS)}catch{}
+ try{const prev=localStorage.getItem(LSB);if(prev!==BUILD){if(raw!=null)localStorage.setItem(LSC,JSON.stringify({motivo:'al estrenar la versión nueva',de:prev||'anterior',a:BUILD,fecha:Date.now(),datos:raw}));localStorage.setItem(LSB,BUILD)}}catch{}
+ const A=window.__arranque={ok:false};
+ A.fail=()=>{
+  if(A.ok||A.shown)return;A.shown=true;
+  try{if(raw!=null&&localStorage.getItem(LS)!==raw)localStorage.setItem(LS,raw)}catch{}
+  const d=document.createElement('div');d.id='boot-fail';d.setAttribute('role','alert');
+  d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:#ffd23f;color:#1a1404;padding:14px 16px;border-radius:14px;font:600 16px/1.4 system-ui,sans-serif;box-shadow:0 4px 20px rgba(0,0,0,.3)';
+  d.textContent='Algo falló al abrir esta versión de la app. Tus datos siguen guardados como estaban. Cierra la app y vuelve a abrirla; si sigue igual, descarga tus datos con este botón.';
+  const b=document.createElement('button');b.type='button';b.textContent='Descargar mis datos';
+  b.style.cssText='display:block;margin-top:10px;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#1a1404;color:#fff;font:inherit;cursor:pointer';
+  b.onclick=()=>{let txt=raw||'{}';try{const o=JSON.parse(raw);txt=JSON.stringify({app:'diario-entrenamiento',version:1,exported:new Date().toISOString(),sessions:o.sessions||[],settings:o.settings||{},rm:o.rm||[]},null,1)}catch{}
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download='entreno-copia-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click()};
+  d.appendChild(b);(document.body||document.documentElement).appendChild(d)};
+ addEventListener('error',()=>{if(!A.ok)A.fail()});
+})();
+</script>
+<script>
 {
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -592,7 +656,7 @@ async function put(s){return commit(store.sessions.filter(x=>x.id!==s.id).concat
 async function putMany(rows){const ids=new Set(rows.map(r=>r.id));return commit(store.sessions.filter(x=>!ids.has(x.id)).concat(rows))}
 async function del(id){return commit(store.sessions.filter(x=>x.id!==id))}
 async function saveSettings(o){settings={...settings,...o};store.settings=settings;save();render()}
-addEventListener('storage',e=>{if(e.key===LS){loadStore();gDirty=false;libDone='';render();if(S.view==='ejercicios')renderLib()}});
+addEventListener('storage',e=>{if(e.key===LS){loadStore();gDirty=false;libDone='';render();if(S.view==='ejercicios')renderLib()}if(e.key===SVK){SV=svLoad();svRender()}});
 
 /* estado del formulario */
 const blankSet=()=>({r:'',kg:'',mi:'',se:''});
@@ -1199,6 +1263,7 @@ function draw(){
  renderHero(L);renderRecent(L);if(S.view==='inicio')renderToday();
  if(S.view==='historial')renderHist(L);
  if(S.view==='progreso')renderProg(L);
+ svRender();
  const names=[...new Set([...PRESETS,...LIB.map(x=>x.n),...L.flatMap(s=>(s.ex||[]).map(e=>String(e.n||'').trim())).filter(Boolean)])];
  const dl=names.map(n=>`<option value="${esc(n)}"></option>`).join('');
  if($('ex-presets').dataset.o!==dl){$('ex-presets').innerHTML=dl;$('ex-presets').dataset.o=dl}
@@ -1206,12 +1271,13 @@ function draw(){
 const VIEWS=['inicio','registrar','ejercicios','historial','progreso'];
 function route(){
  const h=location.hash.slice(1),ej=/^ej-[a-z-]+$/.test(h)&&LIB.find(x=>'ej-'+x.id===h),zn=/^zona-[a-z-]+$/.test(h)&&ZONAS.find(z=>'zona-'+z.id===h);
- S.view=VIEWS.includes(h)?h:ej||zn?'ejercicios':'inicio';
+ S.view=VIEWS.includes(h)?h:h==='strava'?'progreso':ej||zn?'ejercicios':'inicio';
  const nz=ej?zoneOf(ej):zn?zn.id:h==='ejercicios'?'':S.zona||'';if(nz!==S.zona){S.zona=nz;S.eq='Todo'}
  for(const v of VIEWS)$('v-'+v).hidden=v!==S.view;
  for(const a of document.querySelectorAll('.tabs a'))a.dataset.v===S.view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  render();
  if(S.view==='inicio')renderToday();
+ if(h==='strava')requestAnimationFrame(()=>$('sv').scrollIntoView({block:'start'}));
  if(S.view==='ejercicios'){renderLib();if(ej)requestAnimationFrame(()=>{const c=document.getElementById(h);if(c)c.scrollIntoView({block:'start'})});else if(zn||h==='ejercicios')window.scrollTo(0,0)}
 }
 function go(v){if(location.hash!=='#'+v)location.hash=v;else route();window.scrollTo(0,0)}
@@ -1469,8 +1535,8 @@ function renderToday(){
   el.innerHTML=`<span class="mut">Entreno en curso</span><h3>${c?esc(c.e.n):'Todas las series hechas'}</h3><p>${c?`Serie ${c.j+1} de ${c.e.sets.length} · `:''}${st.done} de ${st.tot} series hechas</p><div class="actions"><a class="btn primary" href="#registrar">Continuar el entreno</a></div>`;return}
  const last={};for(const s of list())if(s.type==='fuerza')for(const e of s.ex||[]){const k=rmKey(e.n);if(!last[k]||s.date>last[k])last[k]=s.date}
  const when=R=>R.ex.map(id=>last[id]||'').sort().pop()||'';
- const R=RUTINAS.filter(x=>x.id!=='gym-piernas').slice().sort((a,b)=>when(a).localeCompare(when(b)))[0],w=when(R),lv=(lsRead(LSL)||{})[R.id]||3;
- el.innerHTML=`<span class="mut">Entreno sugerido para hoy</span><h3>${esc(R.n)}</h3><p class="mut">${R.ex.length} ejercicios · nivel ${['I','II','III'][lv-3]||'I'} (${lv} series) · ${R.rest} s de descanso. ${w?`Hiciste ejercicios de esta rutina ${sayAgo(w)}.`:'Aún no la has hecho.'}</p><div class="actions"><button type="button" class="btn primary" data-today="${R.id}">Empezar ahora</button><a class="btn ghost" href="#ejercicios">Elegir otra rutina</a></div>`;
+ const hard=svHard(),R=RUTINAS.filter(x=>x.id!=='gym-piernas'&&!(hard&&SV_LEGR.has(x.id))).sort((a,b)=>when(a).localeCompare(when(b)))[0],w=when(R),lv=(lsRead(LSL)||{})[R.id]||3;
+ el.innerHTML=`<span class="mut">Entreno sugerido para hoy</span><h3>${esc(R.n)}</h3><p class="mut">${R.ex.length} ejercicios · nivel ${['I','II','III'][lv-3]||'I'} (${lv} series) · ${R.rest} s de descanso. ${w?`Hiciste ejercicios de esta rutina ${sayAgo(w)}.`:'Aún no la has hecho.'}</p>${hard?`<p class="svadj">Ajustada con Strava: ${svDay(hard)===today()?'hoy':'ayer'} hiciste ${esc(svHardTxt(hard))}, así que hoy toca tren superior.</p>`:''}<div class="actions"><button type="button" class="btn primary" data-today="${R.id}">Empezar ahora</button><a class="btn ghost" href="#ejercicios">Elegir otra rutina</a></div>`;
 }
 $('today').addEventListener('click',e=>{const b=e.target.closest('[data-today]');if(!b)return;const R=RUTINAS.find(x=>x.id===b.dataset.today);if(!R)return;addRut(R,(lsRead(LSL)||{})[R.id]||3,true);toast(`${R.n}: marca cada repetición y cada serie`)});
 document.querySelector('.qk').addEventListener('click',e=>{const b=e.target.closest('[data-quick]');if(!b)return;if(S.editId&&S.type!==b.dataset.quick){S.editId=null;S.draft=blank()}S.type=b.dataset.quick;go('registrar');renderForm()});
@@ -1559,7 +1625,7 @@ $('p-ex').addEventListener('change',e=>{S.pex=e.target.value;renderProg(list())}
 
 /* copia de seguridad */
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
-$('bk-open').onclick=()=>{$('bk').hidden=false;$('bk-msg').textContent='';$('bk').scrollIntoView({block:'nearest'})};
+$('bk-open').onclick=()=>{$('bk').hidden=false;$('bk-msg').textContent='';bkPrev();$('bk').scrollIntoView({block:'nearest'})};
 $('bk-close').onclick=()=>{$('bk').hidden=true};
 $('bk-down').onclick=()=>{download(`entreno-copia-${today()}.json`,JSON.stringify({app:'diario-entrenamiento',version:1,exported:new Date().toISOString(),sessions:store.sessions,settings:store.settings,rm:store.rm},null,1),'application/json');$('bk-msg').textContent=`Copia con ${store.sessions.length} sesiones descargada.`};
 $('bk-csv').onclick=()=>download(`entreno-historial-${today()}.csv`,csvText(),'text/csv');
@@ -1572,6 +1638,261 @@ $('bk-file').addEventListener('change',async e=>{
  if(!Object.keys(store.settings).length&&o.settings&&typeof o.settings==='object'){store.settings={goalS:num(o.settings.goalS)??DEF.goalS,goalKm:num(o.settings.goalKm)??DEF.goalKm,goalE:num(o.settings.goalE)??(num(o.settings.goalF)?Math.round(num(o.settings.goalF)*15):DEF.goalE),goal:GOALS[o.settings.goal]?o.settings.goal:'tono',pesos:String(o.settings.pesos??'5').slice(0,60)};settings={...DEF,...store.settings};gDirty=false}
  let nrm=0;if(Array.isArray(o.rm)){const ids=new Set(store.rm.map(x=>x.id));for(const t of o.rm)if(t&&typeof t.id==='string'&&!ids.has(t.id)&&t.kg>0&&t.r>0&&/^\d{4}-\d{2}-\d{2}$/.test(String(t.date))){store.rm.push({id:t.id,key:String(t.key||rmKey(t.n)),n:String(t.n||'').slice(0,80),date:t.date,kg:+t.kg,r:+t.r,rm:+t.rm||Math.round(epley(+t.kg,+t.r)*10)/10,created:+t.created||0});nrm++}}
  if(commit([...cur.values()])){libDone='';$('bk-msg').textContent=`Copia restaurada: ${added} sesiones nuevas, ${upd} actualizadas${nrm?`, ${nrm} pruebas de RM`:''}.`}
+});
+
+/* copia previa: se guarda al estrenar una versión, antes de que la app lea nada */
+const LSC='diario-entreno-copia-previa';
+const fdt=ts=>{const d=new Date(+ts||0);return `${d.getDate()} ${MES[d.getMonth()]} a las ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+function bkCopy(){const c=lsRead(LSC);if(!c||typeof c.datos!=='string')return null;let o=null;try{o=JSON.parse(c.datos)}catch{}if(!o||typeof o!=='object')return null;return{c,n:Array.isArray(o.sessions)?o.sessions.length:0}}
+function bkPrev(){const k=bkCopy();$('bk-prev').hidden=!k;if(k)$('bk-prev-txt').textContent=`Copia de tus datos guardada ${k.c.motivo||'al estrenar la versión nueva'} (${fdt(k.c.fecha)}): ${k.n} sesiones. Si algo no se ve bien, puedes volver a ella.`}
+$('bk-undo').onclick=()=>{
+ const k=bkCopy();if(!k){bkPrev();return}
+ if(!confirm(`¿Volver a la copia con ${k.n} sesiones?\n\nLo que tienes ahora se guarda aparte, así que puedes deshacerlo tocando este botón otra vez.`))return;
+ const cur=localStorage.getItem(LS);
+ try{if(cur!=null)localStorage.setItem(LSC,JSON.stringify({motivo:'justo antes de volver a la copia',fecha:Date.now(),datos:cur}));else localStorage.removeItem(LSC);localStorage.setItem(LS,k.c.datos)}
+ catch{toast('No se pudo cambiar: el almacenamiento está lleno.');return}
+ loadStore();gDirty=false;libDone='';render();bkPrev();$('bk-msg').textContent=`Listo: ahora tienes la copia con ${k.n} sesiones.`;
+};
+
+/* ===== Strava =====
+   Va aparte de tus sesiones y tus metas: se guarda en su propia clave y conectar o desconectar no las toca.
+   Tu teléfono pide las actividades directamente a Strava. El Worker de Cloudflare solo guarda el Client Secret
+   y cambia el permiso de Strava por llaves de acceso; no guarda nada.
+   Reglas de Strava (API Policy 2026): sus datos se guardan como máximo 7 días, lo borrado en Strava desaparece
+   en menos de 48 horas, no se usan con IA y se borran al desconectar. */
+const SVK='diario-entreno-strava',SVE='diario-entreno-strava-estado';
+const SV_WORKER='https://entreno-strava.automatizaciones-2c4.workers.dev';
+const SV_API='https://www.strava.com/api/v3';   // Strava ofrecerá además https://api-v3.strava.com desde el 4 ene 2027
+const SV_SCOPE='activity:read_all';              // solo lectura, incluidas tus actividades privadas
+const SV_H=36e5,SV_TTL=7*24*SV_H,SV_SHOW=48*SV_H,SV_AUTO=6*SV_H,SV_DET=25;
+const SV_RUN=new Set(['Run','TrailRun','VirtualRun']),SV_FOOT=new Set(['Run','TrailRun','VirtualRun','Walk','Hike']);
+const SV_LEGS=new Set(['Run','TrailRun','VirtualRun','Hike','Walk','Ride','MountainBikeRide','GravelRide','EBikeRide','VirtualRide','StairStepper','Elliptical','Rowing','HybridRacing']);
+const SV_STR=new Set(['WeightTraining','Workout','HighIntensityIntervalTraining','Crossfit','Pilates','Yoga']);
+const SVT={Run:'Carrera',TrailRun:'Trail',VirtualRun:'Carrera virtual',Walk:'Caminata',Hike:'Senderismo',Ride:'Bici',MountainBikeRide:'Bici de montaña',GravelRide:'Bici gravel',EBikeRide:'Bici eléctrica',VirtualRide:'Bici virtual',Swim:'Natación',WeightTraining:'Pesas',Workout:'Entrenamiento',HighIntensityIntervalTraining:'HIIT',Crossfit:'Crossfit',StairStepper:'Escaladora',Elliptical:'Elíptica',Rowing:'Remo',VirtualRow:'Remo virtual',Yoga:'Yoga',Pilates:'Pilates',Soccer:'Fútbol',Tennis:'Tenis',Padel:'Pádel',Basketball:'Baloncesto',Volleyball:'Voleibol',Dance:'Baile',HybridRacing:'Hybrid racing'};
+const svLabel=x=>x.tr&&x.ty==='Run'?'Carrera en cinta':x.tr&&x.ty==='Walk'?'Caminadora':SVT[x.ty]||x.ty||'Actividad';
+const svDay=x=>x.d.slice(0,10);
+const svT=sec=>{const tm=Math.round((sec||0)/60),h=Math.floor(tm/60),m=tm%60;return h?`${h} h ${pad(m)} min`:`${m} min`};
+const svAgo=ts=>{const m=Math.round((Date.now()-ts)/6e4);return m<2?'hace un momento':m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} días`};
+const svIn=(a,f,t)=>a.filter(x=>{const d=parse(svDay(x));return d>=f&&d<t});
+function svFrom(){const n=new Date(),a=new Date(n.getFullYear(),n.getMonth()-1,1),b=addDays(monday(n),-35);return a<b?a:b}
+class SvErr extends Error{constructor(kind){super(kind);this.kind=kind}}
+
+function svLoad(){
+ const o=lsRead(SVK);if(!o||typeof o!=='object')return{};
+ const now=Date.now(),out={};
+ if(o.tok&&typeof o.tok.a==='string'&&typeof o.tok.r==='string'){
+  out.tok={a:o.tok.a,r:o.tok.r,e:+o.tok.e||0,sc:String(o.tok.sc||'')};out.sync=+o.sync||0;out.from=typeof o.from==='string'?o.from:'';
+  // lo que tiene más de 7 días se borra
+  out.acts=(Array.isArray(o.acts)?o.acts:[]).filter(x=>x&&typeof x.id==='string'&&/^\d{1,25}$/.test(x.id)&&typeof x.d==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(x.d)&&now-(+x.t||0)<SV_TTL).map(x=>{if(x.kc!=null&&!(now-(+x.tk||0)<SV_TTL)){delete x.kc;delete x.tk}return x});
+ }
+ if(o.bye&&typeof o.bye==='object')out.bye={at:+o.bye.at||0,n:+o.bye.n||0,ok:o.bye.ok===true?true:o.bye.ok===false?false:null,lost:!!o.bye.lost};
+ return out;
+}
+let SV=svLoad(),svBusy=false,svMsgTxt='',svAgree=false,svAll=false;
+{const raw=localStorage.getItem(SVK);if(raw&&raw!==JSON.stringify(SV))lsWrite(SVK,SV)}   // borra del dispositivo lo que pasó de 7 días
+function svSave(){if(!lsWrite(SVK,SV))toast('No se pudo guardar lo de Strava: el almacenamiento está lleno.')}
+const svOn=()=>!!SV.tok;
+const svFresh=()=>svOn()&&Date.now()-(SV.sync||0)<SV_SHOW;
+function svSay(t){svMsgTxt=t||'';svRender()}
+
+async function svWorker(path,body){
+ let r;try{r=await fetch(SV_WORKER+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})})}catch{throw new SvErr('red')}
+ let d=null;try{d=await r.json()}catch{}
+ if(r.status===401)throw new SvErr('auth');
+ if(!r.ok)throw new SvErr('worker');
+ return d||{};
+}
+async function svAccess(force){
+ const t=SV.tok;if(!t)throw new SvErr('off');
+ if(!force&&t.e*1000-Date.now()>5*60e3)return t.a;
+ let n;try{n=await svWorker('/refresh',{refresh_token:t.r})}catch(e){if(e.kind==='auth')svLost();throw e}
+ if(!SV.tok)throw new SvErr('off');
+ if(!n.access_token)throw new SvErr('worker');
+ SV.tok={a:n.access_token,r:n.refresh_token||t.r,e:+n.expires_at||0,sc:n.scope||t.sc};svSave();return SV.tok.a;
+}
+async function svGet(path){
+ const ask=async a=>{try{return await fetch(SV_API+path,{headers:{Authorization:'Bearer '+a}})}catch{throw new SvErr('red')}};
+ let r=await ask(await svAccess(false));
+ if(r.status===401)r=await ask(await svAccess(true));
+ if(r.status===401){svLost();throw new SvErr('auth')}
+ if(r.status===429)throw new SvErr('limite');
+ if(r.status===404)return null;
+ if(!r.ok)throw new SvErr('strava');
+ return r.json();
+}
+// Strava ya no da acceso (por ejemplo, la quitaste en Strava › Mis aplicaciones): se borra todo lo traído.
+function svLost(){if(!SV.tok)return;SV={bye:{at:Date.now(),n:(SV.acts||[]).length,ok:true,lost:true}};svSave();svMsgTxt='';render()}
+
+async function svConnect(){
+ if(svBusy)return;
+ if(!svAgree){svSay('Marca primero la casilla para confirmar que lo has leído.');return}
+ svBusy=true;svSay('Abriendo Strava…');
+ let cfg;try{cfg=await svWorker('/config')}catch{svBusy=false;svSay('No pude contactar con el servidor de la app. Revisa tu conexión e inténtalo otra vez.');return}
+ const id=String(cfg.client_id||'');
+ if(!/^\d{1,12}$/.test(id)){svBusy=false;svSay('Al servidor de la app le falta el Client ID.');return}
+ const st=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+ if(!lsWrite(SVE,{s:st,at:Date.now()})){svBusy=false;svSay('No se pudo guardar en este dispositivo.');return}
+ location.assign('https://www.strava.com/oauth/authorize?'+new URLSearchParams({client_id:id,response_type:'code',redirect_uri:location.origin+location.pathname,approval_prompt:'auto',scope:SV_SCOPE,state:st}));
+}
+// Vuelta desde Strava: ?state=…&code=…&scope=… (o ?error=access_denied)
+async function svCallback(){
+ const q=new URLSearchParams(location.search);
+ if(!q.has('code')&&!q.has('error')&&!q.has('state'))return;
+ const code=q.get('code')||'',state=q.get('state')||'',saved=lsRead(SVE);
+ try{localStorage.removeItem(SVE)}catch{}
+ history.replaceState(null,'',location.pathname+'#strava');
+ if(q.get('error')){svSay('No diste permiso en Strava, así que no se conectó nada.');return}
+ if(!saved||saved.s!==state||Date.now()-(+saved.at||0)>30*60e3){svSay('No pude comprobar que la conexión la empezaste tú desde esta app. Vuelve a tocar «Connect with Strava».');return}
+ if(!/^[A-Za-z0-9._~-]{10,200}$/.test(code)){svSay('Strava devolvió un código no válido. Inténtalo otra vez.');return}
+ svBusy=true;svSay('Conectando con Strava…');
+ let t;try{t=await svWorker('/token',{code})}catch(e){svBusy=false;svSay(e.kind==='auth'?'Strava no aceptó la conexión. Vuelve a intentarlo.':'No pude terminar la conexión. Revisa tu conexión a internet e inténtalo otra vez.');return}
+ svBusy=false;
+ const sc=String(t.scope||q.get('scope')||'');
+ if(!t.access_token||!t.refresh_token){svSay('Strava no devolvió las llaves de acceso. Inténtalo otra vez.');return}
+ if(!/(^|[ ,])activity:read(_all)?($|[ ,])/.test(sc)){svWorker('/revoke',{token:t.refresh_token}).catch(()=>{});svSay('Strava no dio permiso para leer tus actividades. Vuelve a conectar y deja marcada la casilla de las actividades.');return}
+ SV={tok:{a:t.access_token,r:t.refresh_token,e:+t.expires_at||0,sc},acts:[],sync:0};svSave();
+ svMsgTxt='';toast('Strava conectado');await svSync(true);
+}
+
+function svMap(a,now){
+ if(!a||typeof a!=='object')return null;
+ const id=String(a.id_str||a.id||''),d=String(a.start_date_local||'');
+ if(!/^\d{1,25}$/.test(id)||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(d))return null;
+ const n=v=>Number.isFinite(+v)&&+v>0?+v:0;
+ // solo lo necesario: sin mapas ni ubicaciones
+ return{id,n:String(a.name||'').slice(0,120),ty:String(a.sport_type||a.type||'').replace(/[^A-Za-z]/g,'').slice(0,40),d:d.slice(0,19),mt:Math.round(n(a.moving_time)),m:Math.round(n(a.distance)),el:Math.round(n(a.total_elevation_gain)),hr:Math.round(n(a.average_heartrate)),hx:Math.round(n(a.max_heartrate)),dev:String(a.device_name||'').slice(0,60),tr:!!a.trainer,t:now};
+}
+async function svSync(manual){
+ if(svBusy||!svOn())return;
+ svBusy=true;if(manual)svMsgTxt='';svRender();
+ try{
+  const from=svFrom(),after=Math.floor(from.getTime()/1000),got=[];
+  for(let p=1;p<=6;p++){const a=await svGet(`/athlete/activities?after=${after}&per_page=200&page=${p}`);if(!Array.isArray(a))throw new SvErr('strava');if(!a.length)break;got.push(...a)}
+  if(!svOn())return;
+  // la lista de Strava manda: lo que ya no está, se quita; cada actividad una sola vez (por su número)
+  const now=Date.now(),old=new Map((SV.acts||[]).map(x=>[x.id,x])),seen=new Set(),acts=[];
+  for(const a of got){const x=svMap(a,now);if(!x||seen.has(x.id))continue;seen.add(x.id);const o=old.get(x.id);if(o&&o.kc!=null&&now-(+o.tk||0)<SV_TTL){x.kc=o.kc;x.tk=o.tk}acts.push(x)}
+  const nuevas=acts.filter(x=>!old.has(x.id)).length;
+  SV.acts=acts;SV.sync=now;SV.from=iso(from);svSave();svRender();
+  // las calorías solo vienen en el detalle de cada actividad
+  let lim=false;
+  for(const x of acts.filter(x=>x.kc==null).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,SV_DET)){
+   let d;try{d=await svGet('/activities/'+x.id)}catch(e){if(e.kind==='limite'){lim=true;break}if(e.kind==='auth'||e.kind==='off')return;continue}
+   if(!svOn())return;
+   if(d===null){SV.acts=SV.acts.filter(y=>y.id!==x.id);continue}
+   x.kc=Number.isFinite(+d.calories)?Math.round(+d.calories):0;x.tk=Date.now();
+  }
+  svSave();
+  const falta=SV.acts.filter(x=>x.kc==null).length;
+  svMsgTxt=[manual?(nuevas?`${nuevas} actividad${nuevas===1?' nueva':'es nuevas'}.`:'Ya estaba todo al día.'):'',lim?'Strava pidió esperar: las calorías que faltan se completan si actualizas dentro de 15 minutos.':falta?`Faltan las calorías de ${falta} actividades: se completan al tocar «Actualizar» otra vez.`:''].filter(Boolean).join(' ');
+ }catch(e){
+  if(e.kind!=='auth'&&e.kind!=='off')svMsgTxt=e.kind==='limite'?'Strava pidió esperar un poco (límite de consultas). Inténtalo en 15 minutos.':e.kind==='red'?'Sin conexión: no pude actualizar con Strava.':'Strava no respondió bien. Inténtalo más tarde.';
+ }finally{svBusy=false;render()}
+}
+function svAuto(){if(svOn()&&!svBusy&&navigator.onLine!==false&&Date.now()-(SV.sync||0)>SV_AUTO)svSync(false)}
+
+async function svOff(){
+ if(svBusy&&!SV.tok)return;
+ const n=(SV.acts||[]).length,tok=SV.tok;
+ if(!confirm(`¿Desconectar Strava?\n\nSe borran de este dispositivo la conexión y ${n===1?'la actividad traída':`las ${n} actividades traídas`} de Strava. Tus sesiones y tus metas no se tocan.`))return;
+ // primero se borra en el dispositivo; después se avisa a Strava para que retire el permiso
+ SV={bye:{at:Date.now(),n,ok:null}};svSave();try{localStorage.removeItem(SVE)}catch{}svMsgTxt='';svAgree=false;render();
+ let ok=false;if(tok){try{await svWorker('/revoke',{token:tok.r});ok=true}catch{}}
+ if(SV.bye){SV.bye.ok=ok;svSave()}svRender();
+ toast('Strava desconectado: sus datos se borraron de este dispositivo');
+}
+
+const SV_LEGR=new Set(['piernas','gym-piernas','trx']);   // rutinas que cargan las piernas
+function svHard(){if(!svFresh())return null;const ayer=iso(addDays(parse(today()),-1));return(SV.acts||[]).filter(x=>svDay(x)>=ayer&&SV_LEGS.has(x.ty)&&(x.mt>=3600||x.el>=300||SV_RUN.has(x.ty)&&x.m>=12000)).sort((a,b)=>b.d.localeCompare(a.d))[0]||null}
+const svHardTxt=x=>`${svLabel(x).toLowerCase()} de ${x.m?nf(x.m/1000)+' km':svT(x.mt)}${x.el>=100?` y ${nf(x.el,0)} m de desnivel`:''}`;
+function svAgg(a){return{n:a.length,mt:sum(a,x=>x.mt),km:sum(a,x=>x.m)/1000,run:sum(a.filter(x=>SV_RUN.has(x.ty)),x=>x.m)/1000,el:sum(a,x=>x.el),kc:sum(a,x=>x.kc>0?x.kc:0),kf:a.filter(x=>x.kc==null).length}}
+// Sugerencias con reglas fijas de la app (sin IA). Solo comparan tus datos de Strava con tus metas.
+function svSug(){
+ const acts=SV.acts||[],out=[],m0=monday(new Date()),from=parse(SV.from||iso(svFrom()));
+ const rk=a=>sum(a.filter(x=>SV_RUN.has(x.ty)),x=>x.m)/1000,wk=i=>svIn(acts,addDays(m0,-7*i),addDays(m0,-7*i+7));
+ const W=[1,2,3,4].map(i=>rk(wk(i))),g=+settings.goalKm||0;
+ if(addDays(m0,-28)>=from&&W.some(k=>k>0)&&g>0){
+  const avg=sum(W,k=>k)/4,met=W.filter(k=>k>=g).length;
+  if(met>=3){const nv=Math.max(g+1,Math.ceil(g*1.1));out.push({c:'good',t:`Cumpliste tu meta de ${nf(g)} km de running en ${met} de las últimas 4 semanas.`,d:`Puedes subirla a ${nf(nv)} km. Subir un 10 % cada vez es una forma segura de avanzar.`,goal:nv})}
+  else if(avg<g*.6){const nv=Math.max(1,Math.round(avg*1.1));if(nv<g)out.push({c:'',t:`En las últimas 4 semanas corriste de media ${nf(avg)} km por semana y tu meta es ${nf(g)} km.`,d:`Una meta de ${nf(nv)} km es más alcanzable. Cuando la cumplas 3 semanas, súbela.`,goal:nv})}
+  else if(avg>=g)out.push({c:'good',t:`Vas en línea con tu meta de ${nf(g)} km de running (media de ${nf(avg)} km en 4 semanas).`,d:'Cuando la cumplas 3 de 4 semanas, súbela un 10 %.'});
+  else out.push({c:'',t:`Te acercas a tu meta de ${nf(g)} km de running: media de ${nf(avg)} km en las últimas 4 semanas.`,d:'Mantenla así y súbela cuando la cumplas 3 de 4 semanas.'});
+ }
+ const t0=addDays(parse(today()),1),l7=rk(svIn(acts,addDays(t0,-7),t0)),p21=rk(svIn(acts,addDays(t0,-28),addDays(t0,-7)))/3;
+ if(addDays(t0,-28)>=from&&p21>=5&&l7>p21*1.3)out.push({c:'warn',t:`En los últimos 7 días corriste ${nf(l7)} km, un ${Math.round((l7/p21-1)*100)} % más que tu media de ${nf(p21)} km.`,d:'Para cuidar rodillas y tobillos, no subas más esta semana y deja un día de descanso entre carreras.'});
+ const hace3=iso(addDays(t0,-3)),hard=svHard();
+ if(hard)out.push({c:'warn',t:`${svDay(hard)===today()?'Hoy':'Ayer'} hiciste una sesión fuerte para las piernas: ${svHardTxt(hard)}.`,d:'Dales descanso a las piernas: mejor trabaja brazos y hombros, o descansa.',rut:'brazos'});
+ else if(acts.length&&addDays(t0,-3)>=from&&!acts.some(x=>svDay(x)>=hace3&&SV_LEGS.has(x.ty)&&x.mt>=1200))out.push({c:'',t:'En Strava no hay actividades de piernas en los últimos 3 días.',d:'Tus piernas están descansadas: buen día para la rutina de piernas y glúteos.',rut:'piernas'});
+ const mo=new Date(),c0=new Date(mo.getFullYear(),mo.getMonth(),1),p0=new Date(mo.getFullYear(),mo.getMonth()-1,1);
+ const runs=a=>a.filter(x=>SV_RUN.has(x.ty)&&x.m>=3000&&x.mt>0),pk=a=>sum(a,x=>x.mt)/(sum(a,x=>x.m)/1000);
+ const rc=runs(svIn(acts,c0,addDays(t0,0))),rp=runs(svIn(acts,p0,c0));
+ if(p0>=from&&rc.length>=2&&rp.length>=2){const a=pk(rc),b=pk(rp),dif=Math.round(b-a);
+  if(Math.abs(dif)>=5)out.push({c:dif>0?'good':'',t:`Tu ritmo medio en carreras este mes es ${hms(a)} /km, ${Math.abs(dif)} s por km más ${dif>0?'rápido':'lento'} que el mes pasado.`,d:dif>0?'Vas mejorando: mantén tus rodajes suaves y una sesión de calidad por semana.':'Si te notas cansado, haz una semana más suave y duerme bien.'})}
+ return out;
+}
+
+function svSugHTML(list){return list.map(s=>{const R=s.rut&&RUTINAS.find(r=>r.id===s.rut);return `<div class="${s.c}"><b>${esc(s.t)}</b><p>${esc(s.d)}</p>${s.goal||R?`<div class="actions">${s.goal?`<button type="button" class="btn sm" data-svgoal="${s.goal}">Usar ${nf(s.goal)} km como meta</button>`:''}${R?`<button type="button" class="btn sm" data-svrut="${R.id}">Empezar ${esc(R.n.toLowerCase())}</button>`:''}</div>`:''}</div>`}).join('')}
+const svRange=d=>{const e=addDays(d,6);return d.getMonth()===e.getMonth()?`${d.getDate()}–${e.getDate()} ${MES[e.getMonth()]}`:`${d.getDate()} ${MES[d.getMonth()]}–${e.getDate()} ${MES[e.getMonth()]}`};
+const svHM=sec=>{const tm=Math.round((sec||0)/60);return `${Math.floor(tm/60)}:${pad(tm%60)}`};
+function svRow(lbl,a){const g=svAgg(a);return `<div class="svtr"><span><b>${esc(lbl)}</b><small>${g.n} actividad${g.n===1?'':'es'}${g.run?` · ${nf(g.run)} km corriendo`:''}${g.el?` · +${nf(g.el,0)} m`:''}</small></span><span>${g.n?svHM(g.mt):'—'}</span><span>${g.km?nf(g.km):'—'}</span><span>${g.kc?nf(g.kc,0):g.kf?'…':'—'}${g.kf?`<small>faltan ${g.kf}</small>`:''}</span></div>`}
+const SV_HEAD='<div class="svtr svth" aria-hidden="true"><span>Periodo</span><span>Horas</span><span>Km</span><span>Kcal</span></div>';
+function svItem(x){
+ const c=SV_RUN.has(x.ty)?'run':SV_STR.has(x.ty)?'str':SV_FOOT.has(x.ty)||x.ty==='StairStepper'?'sta':'kc',ic=c==='kc'?'run':c,km=x.m/1000;
+ const sp=km>0&&x.mt>0?(SV_FOOT.has(x.ty)?` · ${pace(x.mt,km)} /km`:` · ${nf(km/(x.mt/3600))} km/h`):'';
+ const det=[x.el?`+${nf(x.el,0)} m de desnivel`:'',x.hr?`FC media ${x.hr}${x.hx?` · máx. ${x.hx}`:''} ppm`:'',x.kc>0?`${nf(x.kc,0)} kcal`:x.kc==null?'calorías pendientes':''].filter(Boolean).join(' · ');
+ return `<div class="item"><span class="ic ${c}">${ICON[ic]}</span><div><div class="it"><b>${esc(x.n||svLabel(x))}</b><span class="mut">${fdate(svDay(x))} · ${esc(x.d.slice(11,16))}</span></div><p class="im">${esc(svLabel(x))}${km>0?` · ${nf(km,2)} km`:''} · ${svT(x.mt)}${sp}</p>${det?`<p class="mut">${esc(det)}</p>`:''}<p class="mut">${x.dev?`${esc(x.dev)} · `:''}<a class="vos" href="https://www.strava.com/activities/${x.id}" target="_blank" rel="noopener">View on Strava</a></p></div></div>`;
+}
+function svRender(){svMain();svHome()}
+function svMain(){
+ const el=$('sv-body');if(!el)return;
+ const msg=svMsgTxt?`<p class="svmsg" role="status">${esc(svMsgTxt)}</p>`:'';
+ if(!svOn()){
+  const b=SV.bye;
+  const bye=b?`<div class="svok" role="status"><b>${b.lost?'Strava ya no da acceso a esta app (quizá quitaste el permiso desde Strava).':'Strava desconectado.'}</b> El ${fdt(b.at)} se borraron de este dispositivo la conexión y ${b.n===1?'1 actividad':`${b.n} actividades`} de Strava. ${b.lost?'':b.ok===true?'Strava confirmó que la app ya no tiene acceso. ':b.ok===false?'No pude avisar a Strava: para quitar el permiso del todo, entra en strava.com › Ajustes › Mis aplicaciones. ':'Avisando a Strava… '}Tus sesiones y tus metas siguen igual.</div>`:'';
+  el.innerHTML=msg+bye+`<p>Conecta tu cuenta para ver aquí lo que tu reloj sube a Strava: totales por semana y por mes, y sugerencias para tus metas y rutinas.</p>
+<ul class="svl">
+<li><b>Qué lee:</b> fecha, tipo, nombre, duración, distancia, ritmo, desnivel, frecuencia cardiaca, calorías y reloj de cada actividad. Solo lectura, sin mapas ni ubicaciones.</li>
+<li><b>Cómo:</b> tu teléfono los pide directamente a Strava. El servidor de la app (Cloudflare) solo guarda la clave secreta, no tus actividades.</li>
+<li><b>Dónde:</b> solo en este dispositivo, aparte de tus sesiones, y como mucho 7 días. No entran en la copia de seguridad.</li>
+<li><b>Dejar de compartir y borrar:</b> «Desconectar» lo borra todo al momento y te lo confirma. También en Strava › Ajustes › Mis aplicaciones. Tus sesiones y metas no se tocan.</li>
+</ul>
+<label class="chk"><input type="checkbox" id="sv-ok"${svAgree?' checked':''}> Lo he leído y quiero conectar mi cuenta de Strava</label>
+<div class="actions" style="margin-top:8px"><button type="button" class="svcon" id="sv-con"${svBusy?' disabled':''}><img src="strava/connect-orange.svg" alt="Connect with Strava" width="237" height="48"></button><a class="btn ghost" href="privacidad.html">Privacidad</a></div>`;
+  return;
+ }
+ const st=`<div class="svst"><span class="mut">${svBusy?'Actualizando con Strava…':SV.sync?`Conectado · actualizado ${svAgo(SV.sync)}`:'Conectado'}</span><span class="actions"><button type="button" class="btn sm primary" id="sv-up"${svBusy?' disabled':''}>Actualizar</button><button type="button" class="btn sm" id="sv-off">Desconectar</button></span></div>`;
+ const foot=`<p class="svfoot">Datos de Strava guardados solo en este dispositivo, como mucho 7 días. <a href="https://www.strava.com/settings/apps" target="_blank" rel="noopener">Tus aplicaciones en Strava</a> · <a href="privacidad.html">Privacidad</a></p>`;
+ if(!svFresh()){el.innerHTML=st+msg+`<p class="mut">${SV.sync?'Los datos de Strava tienen más de 48 horas. No se muestran hasta que actualices, para que no aparezca nada que hayas borrado en Strava.':svBusy?'Trayendo tus actividades…':'Toca «Actualizar» para traer tus actividades.'}</p>`+foot;return}
+ const acts=(SV.acts||[]).slice().sort((a,b)=>b.d.localeCompare(a.d)),m0=monday(new Date()),w=svAgg(svIn(acts,m0,addDays(m0,7)));
+ const from=parse(SV.from||iso(svFrom())),now=new Date(),c0=new Date(now.getFullYear(),now.getMonth(),1),p0=new Date(now.getFullYear(),now.getMonth()-1,1);
+ const weeks=[0,1,2,3,4].map(i=>addDays(m0,-7*i)).filter(d=>d>=from).map((d,i)=>svRow(i===0?'Esta semana':i===1?'Semana pasada':svRange(d),svIn(acts,d,addDays(d,7)))).join('');
+ const months=[c0,p0].filter(d=>d>=from).map(d=>svRow(MESL[d.getMonth()][0].toUpperCase()+MESL[d.getMonth()].slice(1),svIn(acts,d,new Date(d.getFullYear(),d.getMonth()+1,1)))).join('');
+ const sg=svSug(),shown=svAll?acts:acts.slice(0,8);
+ el.innerHTML=st+msg+`<div class="svf"><div><span>Esta semana</span><b>${w.n}</b><span>actividad${w.n===1?'':'es'}</span></div><div><span>Tiempo</span><b>${w.mt>=3600?`${Math.floor(Math.round(w.mt/60)/60)}:${pad(Math.round(w.mt/60)%60)}`:Math.round(w.mt/60)}</b><span>${w.mt>=3600?'horas':'min'} en movimiento</span></div><div><span>Distancia</span><b>${nf(w.km)}</b><span>km${w.run?`, ${nf(w.run)} corriendo`:''}</span></div><div><span>Calorías</span><b>${w.kc||!w.kf?nf(w.kc,0):'…'}</b><span>kcal${w.kf?` (faltan ${w.kf})`:''}</span></div></div>
+<h3>Sugerencias</h3><p class="mut">Cálculos de la app con tus datos de Strava, sin IA. Tus metas solo cambian si tocas «Usar…».</p><div class="svs">${svSugHTML(sg)||'<p class="mut">Con unas semanas de actividades verás aquí sugerencias.</p>'}</div>
+<h3>Totales por semana</h3><div class="svt">${SV_HEAD}${weeks}</div>
+<h3>Totales por mes</h3><div class="svt">${SV_HEAD}${months}</div>
+<h3>Actividades</h3><p class="mut">Desde el ${parse(SV.from).getDate()} de ${MESL[parse(SV.from).getMonth()]}: ${acts.length} actividad${acts.length===1?'':'es'}.</p>
+<div class="mini">${shown.map(svItem).join('')||'<p class="mut">No hay actividades en Strava en estas semanas.</p>'}</div>${acts.length>shown.length?`<button type="button" class="btn ghost" id="sv-more">Ver las ${acts.length} actividades</button>`:''}`+foot;
+}
+function svHome(){
+ const el=$('sv-home');if(!el)return;el.hidden=false;
+ if(!svOn()){el.innerHTML=`<p class="mut"><b>¿Tu reloj sube tus actividades a Strava?</b> Conéctalo para ver aquí tus totales y sugerencias. <a href="#strava">Conectar Strava</a></p>`;return}
+ if(!svFresh()){el.innerHTML=`<div class="svhh"><span class="mut">Strava</span><a href="#strava" class="mut">Ver</a></div><p>${svBusy?'Actualizando con Strava…':'Tus datos de Strava necesitan actualizarse.'}</p>${svBusy?'':'<div class="actions"><button type="button" class="btn sm" data-svup="1">Actualizar</button></div>'}`;return}
+ const m0=monday(new Date()),w=svAgg(svIn(SV.acts||[],m0,addDays(m0,7))),sg=svSug(),top=sg.find(s=>s.c==='warn'&&!s.rut)||sg.find(s=>s.goal);
+ el.innerHTML=`<div class="svhh"><span class="mut">Strava esta semana</span><a href="#strava" class="mut">Ver todo</a></div><p><b>${w.n}</b> actividad${w.n===1?'':'es'} · <b>${nf(w.km)}</b> km · <b>${svT(w.mt)}</b>${w.kc?` · <b>${nf(w.kc,0)}</b> kcal`:''}</p>${top?`<div class="svs">${svSugHTML([top])}</div>`:''}`;
+}
+document.addEventListener('change',e=>{if(e.target.id==='sv-ok'){svAgree=e.target.checked;if(svAgree&&/casilla/.test(svMsgTxt))svSay('')}});
+document.addEventListener('click',async e=>{
+ const t=e.target;
+ if(t.closest('#sv-con')){svConnect();return}
+ if(t.closest('#sv-up')||t.closest('[data-svup]')){svSync(true);return}
+ if(t.closest('#sv-off')){svOff();return}
+ if(t.closest('#sv-more')){svAll=true;svRender();return}
+ const g=t.closest('[data-svgoal]');
+ if(g){const v=+g.dataset.svgoal,prev=settings.goalKm;if(!(v>0))return;gDirty=false;await saveSettings({goalKm:v});toast(`Meta de running: ${nf(v)} km por semana`,{label:'Deshacer',fn:()=>{gDirty=false;saveSettings({goalKm:prev})}});return}
+ const r=t.closest('[data-svrut]');
+ if(r){const R=RUTINAS.find(x=>x.id===r.dataset.svrut);if(!R)return;if(S.draft.ws){toast('Ya tienes un entreno en curso');go('registrar');return}addRut(R,(lsRead(LSL)||{})[R.id]||3,true);toast(`${R.n}: marca cada repetición y cada serie`)}
 });
 
 /* aviso para instalarla */
@@ -1595,7 +1916,11 @@ function start(d){
  if(typeof d.editId==='string'&&all().some(x=>x.id===d.editId))S.editId=d.editId;
  route();renderForm();
 }
+try{svCallback()}catch{}
 start(lsRead(LSD));
+window.__arranque&&(window.__arranque.ok=true);
+svAuto();
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')svAuto()});
 }
 </script>
 </body>

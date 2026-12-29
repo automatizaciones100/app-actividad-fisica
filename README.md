@@ -15,6 +15,7 @@ Cinco pestañas: **Inicio** (tablero con la semana, el entreno sugerido y regist
 - Prueba de RM por ejercicio (peso y repeticiones hasta el fallo técnico) con peso y repeticiones ideales según el objetivo: fortalecer y tonificar, fuerza o resistencia.
 - Progreso de 12 semanas, récords personales y evolución de cada ejercicio (1RM estimado).
 - Importación del CSV de Strava (`activities.csv`) y de Garmin Connect.
+- Conexión con Strava de solo lectura (en Progreso): actividades con fecha, tipo, duración, distancia, ritmo, desnivel, frecuencia cardiaca y calorías; totales por semana y por mes; «Actualizar» sin repetir actividades; sugerencias para metas y rutinas calculadas por la app, sin IA; «Desconectar» borra todo lo traído. Va aparte de las sesiones: se guarda en su propia clave, como mucho 7 días, y no entra en la copia de seguridad. El Client Secret vive solo en el Worker de Cloudflare (`strava-worker/`).
 - Funciona sin conexión. Los datos se guardan solo en el dispositivo; la copia de seguridad (JSON) sirve para pasarlos a otro.
 
 ## Instalarla
@@ -24,4 +25,8 @@ Cinco pestañas: **Inicio** (tablero con la semana, el entreno sugerido y regist
 
 ## Publicar cambios
 
-Son archivos estáticos (`index.html`, `sw.js`, `manifest.webmanifest`, `icons/`). Al cambiar algo, sube el número de `V` en `sw.js` para que los dispositivos instalados reciban la versión nueva.
+Son archivos estáticos (`index.html`, `privacidad.html`, `sw.js`, `manifest.webmanifest`, `icons/`, `strava/`). Al cambiar algo, sube el número de `V` en `sw.js` para que los dispositivos instalados reciban la versión nueva.
+
+Al estrenar una versión, la app guarda antes una copia exacta de los datos del dispositivo (`diario-entreno-copia-previa`). Si falla al abrir, deja los datos como estaban, y en Historial › Copia de seguridad se puede volver a esa copia. Cambia `BUILD` (al principio del script de `index.html`) junto con `V` en `sw.js`.
+
+Los botones y logotipos de `strava/` son los oficiales de Strava, sin modificar.

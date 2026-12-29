@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacidad · Diario de entrenamiento</title>
+<meta name="theme-color" content="#c43c22">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#191919,#f2efea);--mut:light-dark(#5b5b5b,#aaa59e);--line:light-dark(#e2dfda,#2f2d2b)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) 20px 48px}
+h1{font-size:30px;line-height:1.15;margin:10px 0 4px}
+h2{font-size:20px;margin:28px 0 6px}
+p,li{margin:0 0 8px}
+ul{padding-left:22px}
+.mut{color:var(--mut);font-size:15px}
+a{color:inherit;text-underline-offset:3px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./#strava">← Volver a la app</a>
+<h1>Privacidad</h1>
+<p class="mut">Diario de entrenamiento · actualizado el 29 de diciembre de 2026</p>
+
+<p>Esta app es de uso personal de quien la publica. No se ofrece a otras personas, no tiene publicidad y no vende ni comparte datos con nadie.</p>
+
+<h2>Tus sesiones y metas</h2>
+<ul>
+<li>Se guardan solo en este dispositivo, en el almacenamiento del navegador. No se envían a ningún servidor.</li>
+<li>La copia de seguridad es un archivo que descargas tú y guardas donde quieras.</li>
+</ul>
+
+<h2>Si conectas Strava</h2>
+<ul>
+<li><b>Qué datos:</b> de cada actividad, la fecha, el tipo, el nombre, la duración, la distancia, el ritmo, el desnivel, la frecuencia cardiaca, las calorías y el dispositivo con que se grabó. No se guardan mapas ni ubicaciones. El permiso es de solo lectura.</li>
+<li><b>Cómo se obtienen:</b> tu dispositivo los pide directamente a Strava con tu permiso. Un pequeño servidor en Cloudflare guarda la clave secreta de la app y solo sirve para conectar, renovar el permiso y desconectar. Ese servidor no guarda tus actividades ni tus llaves de acceso y no las escribe en sus registros.</li>
+<li><b>Para qué:</b> para mostrarte tus totales por semana y por mes y sugerencias para tus metas y rutinas, calculadas con reglas fijas de la app. No se usa inteligencia artificial y no se muestran a nadie más.</li>
+<li><b>Cuánto tiempo:</b> como mucho 7 días en este dispositivo, como pide Strava. Se renuevan al actualizar. Lo que borres en Strava desaparece de la app al actualizar, y si los datos tienen más de 48 horas no se muestran hasta que actualices. No entran en la copia de seguridad.</li>
+<li><b>Cómo retirar el permiso y borrar tus datos:</b> el botón «Desconectar» borra al momento todo lo traído de Strava, retira el permiso en Strava y te confirma el borrado en pantalla. También puedes quitar el permiso en Strava, en Ajustes › Mis aplicaciones: la app borra los datos de Strava en cuanto detecta que ya no tiene permiso.</li>
+<li><b>Ver tus datos:</b> todo lo que la app trae de Strava se ve en la sección «Tus actividades de Strava».</li>
+</ul>
+
+<h2>Strava y Cloudflare</h2>
+<ul>
+<li>Strava puede vigilar y recopilar datos sobre el uso que esta app hace de su API, y usarlos para sus propios fines, como dice su acuerdo para desarrolladores. Manda la <a href="https://www.strava.com/legal/privacy" rel="noopener">política de privacidad de Strava</a>, que prevalece sobre esta página.</li>
+<li>Cloudflare, que aloja el servidor de la app, puede registrar datos técnicos de cada petición, como la dirección IP y la hora.</li>
+<li>Los datos que vienen de un reloj Garmin se muestran con el nombre del dispositivo.</li>
+</ul>
+</main>
+</body>
+</html>

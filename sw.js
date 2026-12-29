@@ -1,6 +1,6 @@
 // Guarda la app para que abra sin conexión. Sube el número de V al publicar cambios.
-const V = 'entreno-v16', FONTS = 'entreno-fuentes';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+const V = 'entreno-v17', FONTS = 'entreno-fuentes';
+const CORE = ['./', 'index.html', 'privacidad.html', 'manifest.webmanifest', 'strava/connect-orange.svg', 'strava/compatible-black.svg', 'strava/compatible-white.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
