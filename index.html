@@ -219,7 +219,7 @@ input[type=file]{padding:9px 10px}
 .halo{fill:none;stroke:var(--card);stroke-linecap:round;stroke-linejoin:round}
 .far{opacity:.35}.hd{fill:var(--ink)}.torso{fill:var(--ink);stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
 .db{fill:var(--run)}.flo{stroke:var(--line);stroke-width:1.5}.stepb{fill:light-dark(#cfcac2,#4a4744)}.mat{fill:light-dark(#d9d4cc,#3a3836)}
-.arw{fill:none;stroke:var(--sta);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:3 3}.arh{fill:var(--sta)}
+.arw{fill:none;stroke:var(--sta);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:3 3}.arh{fill:var(--sta)}.pad{fill:light-dark(#8a857e,#77726c)}
 
 /* progreso */
 .pg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:start}
@@ -410,8 +410,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   </section>
   <section id="v-ejercicios" class="view" hidden>
     <div class="wrap">
-      <h2>Ejercicios con mancuernas</h2>
-      <p class="lead">Para hacer en casa con tus mancuernas y el step. Cada ficha muestra la posición de inicio y la final, y con «Añadir a mi sesión» lo anotas en Registrar.</p>
+      <h2>Ejercicios</h2>
+      <p class="lead">Para casa con tus mancuernas y el step, y para las máquinas del gimnasio. Cada ficha muestra la posición de inicio y la final, y con «Añadir a mi sesión» lo anotas en Registrar.</p>
       <div id="ruts"></div>
       <section class="rmx" id="rm" aria-labelledby="rm-h">
         <h3 id="rm-h">Mi RM y peso ideal</h3>
@@ -431,7 +431,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
         <form id="rm-f" novalidate>
           <label class="full">Ejercicio<input id="rm-n" list="ex-presets" autocomplete="off" placeholder="p. ej. Curl de bíceps"></label>
           <div class="g3">
-            <label>Kg por mancuerna<input id="rm-kg" inputmode="decimal" placeholder="5"></label>
+            <label>Kg (por mancuerna o de la máquina)<input id="rm-kg" inputmode="decimal" placeholder="5"></label>
             <label>Repeticiones<input id="rm-r" inputmode="numeric" placeholder="12"></label>
             <label>Fecha<input type="date" id="rm-d"></label>
           </div>
@@ -691,6 +691,14 @@ const LIB=[
   steps:['Apoya los antebrazos en el suelo con los codos justo debajo de los hombros.','Si te cuesta, empieza con las rodillas apoyadas (1); cuando puedas, estira las piernas y apóyate en las puntas de los pies (2).','Aprieta abdomen y glúteos para que el cuerpo forme una línea recta de la cabeza a los talones.','Respira con normalidad y aguanta el tiempo de la serie.'],
   errs:['dejar caer la cadera','subir la cadera demasiado','aguantar la respiración'],
   tip:'Cuando aguantes 60 segundos sin perder la postura, añade tiempo o levanta un pie unos segundos.'},
+ {id:'abductores-maquina',n:'Abductores en máquina',al:['Abductores','Abducción de cadera','Hip abductor','Máquina de abductores'],g:'Máquinas',maq:true,view:'seat',m:'Glúteo medio y parte externa de la cadera',sug:{sets:3,r:15,kg:0},st:'3 series de 12 a 15 con un peso moderado',
+  A:{spread:0,pads:'out'},B:{spread:1,pads:'out',arrows:[[26,79,12,79],[74,79,88,79]]},
+  steps:['Ajusta las almohadillas para que queden por fuera de las rodillas, con las piernas juntas al empezar.','Siéntate con la espalda apoyada en el respaldo y agarra las asas.','Abre las piernas empujando hacia fuera hasta donde llegues sin despegar la espalda.','Vuelve despacio, sin dejar que las pesas choquen.'],
+  errs:['inclinar el torso hacia delante para ayudarte','soltar de golpe al volver','poner tanto peso que solo abres un poco']},
+ {id:'aductores-maquina',n:'Aductores en máquina',al:['Aductores','Aducción de cadera','Hip adductor','Máquina de aductores'],g:'Máquinas',maq:true,view:'seat',m:'Aductores, la parte interna del muslo',sug:{sets:3,r:15,kg:0},st:'3 series de 12 a 15 con un peso moderado',
+  A:{spread:1,pads:'in'},B:{spread:0,pads:'in',arrows:[[22,79,36,79],[78,79,64,79]]},
+  steps:['Ajusta las almohadillas por dentro de las rodillas, con las piernas abiertas hasta un punto cómodo, sin forzar.','Siéntate con la espalda apoyada en el respaldo y agarra las asas.','Junta las piernas apretando hasta que las almohadillas casi se toquen.','Abre despacio hasta la posición inicial, controlando el peso.'],
+  errs:['empezar con las piernas demasiado abiertas','dar un golpe al juntar las piernas','despegar la espalda del respaldo']},
  {id:'caminata-granjero',n:'Caminata del granjero',al:['Farmer walk','Paseo del granjero'],g:'Cuerpo completo',m:'Agarre, abdomen y espalda alta',sug:{sets:3,s:45,kg:5},st:'3 series de 30 a 60 segundos',t:true,
   A:{torso:0,arm:[0,0],leg:[0,0],db:'end'},
   B:{torso:2,arm:[0,0],leg:[22,5],leg2:[-18,-8],at:[60,91],db:'end',arrow:[74,40,90,40]},
@@ -699,6 +707,7 @@ const LIB=[
 ];
 const RUTINAS=[{id:'brazos',n:'Rutina de brazos y hombros',ex:['curl-biceps','curl-martillo','extension-triceps','elevaciones-laterales','vuelos-frontales','patada-triceps'],r:12,rest:60},
  {id:'piernas',n:'Rutina de piernas y glúteos',ex:['sentadilla-goblet','peso-muerto-rumano','zancada-atras','subida-step','puente-gluteo','elevacion-talones'],r:12,rx:{'zancada-atras':10,'subida-step':10,'elevacion-talones':15},per:{'zancada-atras':'por pierna','subida-step':'por pierna'},rest:60,note:'Hazla 2 veces por semana, en días no seguidos. En la zancada y la subida al step, haz las repeticiones con cada pierna.'},
+ {id:'gym-piernas',n:'Rutina de piernas en el gimnasio',ex:['abductores-maquina','aductores-maquina','sentadilla-goblet','peso-muerto-rumano','zancada-atras','puente-gluteo'],r:12,rx:{'abductores-maquina':15,'aductores-maquina':15,'zancada-atras':10},per:{'zancada-atras':'por pierna'},rest:60,note:'Con las máquinas de abductores y aductores y las mancuernas del gimnasio. Empieza las máquinas con poco peso y ajústalo con la prueba de RM.'},
  {id:'triceps',n:'Rutina de tríceps',ex:['press-frances','extension-triceps','patada-triceps','fondos-step','flexiones-cerradas'],r:12,rest:45,note:'Para la parte de atrás del brazo. Hazla 2 o 3 veces por semana, en días no seguidos. En fondos y flexiones haz las que puedas con buena técnica.'}];
 const LIBIX=new Map();for(const x of LIB)for(const a of[x.n,...(x.al||[])])LIBIX.set(nk(a),x);
 const libOf=v=>LIBIX.get(nk(v));
@@ -716,8 +725,9 @@ function rmOf(key){
  for(const s of all())if(valid(s)&&s.type==='fuerza'&&s.date>=since)for(const e of s.ex||[])if(!e.t&&rmKey(e.n)===key)for(const x of e.sets||[]){const r=+x.r,kg=+x.kg;if(r>0&&r<=20&&kg>0){const v=epley(kg,r);if(!best||v>best.rm)best={rm:v,src:'ses',date:s.date,approx:r>12}}}
  return best;
 }
-function recOf(rm){
+function recOf(rm,maq){
  const G=GOALS[settings.goal]||GOALS.tono,lo=rm*G.lo,hi=rm*G.hi,mid=(lo+hi)/2,P=pesosOf(),rr=`${G.reps[0]} a ${G.reps[1]}`;
+ if(maq){const kg=Math.max(2.5,Math.round(mid/2.5)*2.5);return{G,kg,r:G.reps[0],fit:'ok',short:`${nf(kg)} kg × ${rr}`,txt:`Pon la máquina en unos ${nf(kg)} kg (entre ${nf(lo)} y ${nf(hi)}) y haz ${rr} repeticiones.`}}
  const maxR=kg=>Math.floor(30*(rm/kg-1));
  if(!P.length)return{G,kg:null,r:G.reps[0],short:`${nf(lo)}–${nf(hi)} kg × ${rr}`,txt:`Trabaja con ${nf(lo)} a ${nf(hi)} kg y haz ${rr} repeticiones.`};
  const inR=P.filter(k=>k>=lo-.25&&k<=hi+.25);
@@ -726,7 +736,7 @@ function recOf(rm){
  if(light.length){const kg=light[light.length-1],r=Math.max(G.reps[1],Math.min(25,maxR(kg)-3));return{G,kg,r,fit:'light',short:`${nf(kg)} kg × ${r}, lento`,txt:`${nf(kg)} kg es ligero para ti aquí: haz ${r} repeticiones lentas, 3 segundos al bajar. Lo ideal serían ${nf(lo)} a ${nf(hi)} kg.`}}
  const kg=heavy[0],r=Math.max(1,maxR(kg)-2);return{G,kg,r,fit:'heavy',short:`${nf(kg)} kg × ${r}`,txt:`${nf(kg)} kg es mucho para tu objetivo aquí: haz unas ${r} repeticiones con buena técnica, o usa ${nf(lo)} a ${nf(hi)} kg.`};
 }
-const recFor=name=>{const L=libOf(name);if(L&&(L.t||L.bw))return null;const R=rmOf(rmKey(name));return R?{...recOf(R.rm),R}:null};
+const recFor=name=>{const L=libOf(name);if(L&&(L.t||L.bw))return null;const R=rmOf(rmKey(name));return R?{...recOf(R.rm,L&&L.maq),R}:null};
 const LIBG=['Todos',...new Set(LIB.map(x=>x.g))];
 
 /* dibujo: figura de perfil (o de frente) con articulaciones calculadas a partir de ángulos */
@@ -784,7 +794,18 @@ function figFront(x,P){
  if(P.db)o+=dbAt(R[2],P.db)+dbAt(L[2],P.db);
  return o+arrowSVG(P.arrow);
 }
-const figSVG=(x,P,label)=>`<svg viewBox="${x.vb||'0 -16 100 114'}" role="img" aria-label="${esc(label)}">${(x.view==='front'?figFront:figSide)(x,P)}</svg>`;
+function figSeat(x,P){
+ const sp=P.spread,kL=[43-sp*15,70-sp*2],kR=[57+sp*15,70-sp*2],aL=[43-sp*10,89],aR=[57+sp*10,89];
+ const pad=(k,side)=>{const dx=P.pads==='out'?(side<0?-7:7):(side<0?7:-7);return`<rect class="pad" x="${(k[0]+dx-3.5).toFixed(1)}" y="${(k[1]-6).toFixed(1)}" width="7" height="12" rx="3"/>`};
+ let o=`<line class="flo" x1="4" y1="94" x2="96" y2="94"/>`;
+ o+=`<rect class="stepb" x="33" y="12" width="34" height="48" rx="5"/><rect class="stepb" x="28" y="60" width="44" height="8" rx="3"/><rect class="stepb" x="47" y="68" width="6" height="26"/><rect class="stepb" x="24" y="90" width="52" height="3" rx="1.5"/>`;
+ o+=pad(kL,-1)+pad(kR,1);
+ o+=`<polygon class="torso" points="39,30 61,30 56,60 44,60"/>`+ln([[50,24],[50,31]],6)+`<circle class="hd" cx="50" cy="18" r="6.5"/>`;
+ o+=ln([[44.5,61],kL,aL],7.5,true)+ln([aL,[aL[0]-4,90.5]],5)+ln([[55.5,61],kR,aR],7.5,true)+ln([aR,[aR[0]+4,90.5]],5);
+ o+=ln([[39,31],[34,46],[30,60]],6,true)+ln([[61,31],[66,46],[70,60]],6,true);
+ return o+(P.arrows||[]).map(arrowSVG).join('');
+}
+const figSVG=(x,P,label)=>`<svg viewBox="${x.vb||'0 -16 100 114'}" role="img" aria-label="${esc(label)}">${(x.view==='front'?figFront:x.view==='seat'?figSeat:figSide)(x,P)}</svg>`;
 
 /* formulario */
 const FUERZA=`<div class="timer"><span class="tl">Descanso</span><output id="rest-out" aria-live="polite">—</output><button type="button" class="btn sm ghost" id="rest-stop">Parar</button><div class="presets">${[30,45,60,90,120,180].map(s=>`<button type="button" class="btn sm" data-rest="${s}">${hms(s)}</button>`).join('')}</div><div class="talert"><button type="button" class="btn sm ghost" id="rest-test">Probar sonido</button><label class="chk" id="rest-nl"><input type="checkbox" id="rest-notif"> Avisarme también con una notificación</label><span class="mut" id="rest-nh" hidden></span></div></div>
@@ -834,8 +855,8 @@ function renderEx(){
 <div class="exh"><input id="ex-${i}-n" data-f="n" list="ex-presets" placeholder="Ejercicio, p. ej. Sentadilla" value="${esc(e.n)}" aria-label="Ejercicio ${i+1}" autocomplete="off"><button type="button" class="x" data-act="ex-del">Quitar</button></div>
 ${libOf(e.n)?`<a class="how" href="#ej-${libOf(e.n).id}">Ver cómo se hace</a>`:''}${!e.t&&e.n&&recFor(e.n)?`<span class="ideal">Tu peso ideal: ${esc(recFor(e.n).short)}</span>`:''}
 <div class="seg sm" role="group" aria-label="Medir el ejercicio ${i+1} por"><button type="button" data-act="by-reps" aria-pressed="${!e.t}">Repeticiones</button><button type="button" data-act="by-time" aria-pressed="${!!e.t}">Tiempo</button></div>
-<div class="sh${e.t?' t':''}"><span>Serie</span>${e.t?'<span>Minutos</span><span>Segundos</span>':'<span>Repeticiones</span>'}<span>Kg por mancuerna</span><span></span><span></span></div>
-${e.sets.map((x,j)=>`<div class="set${e.t?' t':''}${x.done?(x.skip?' skip':' done'):''}${cur&&cur.i===i&&cur.j===j?' cur':''}"><span class="sn">${j+1}</span>${e.t?`<input id="ex-${i}-${j}-mi" data-f="mi" data-j="${j}" inputmode="numeric" value="${esc(x.mi)}" placeholder="1" aria-label="Minutos, serie ${j+1}"><input id="ex-${i}-${j}-se" data-f="se" data-j="${j}" inputmode="numeric" value="${esc(x.se)}" placeholder="30" aria-label="Segundos, serie ${j+1}">`:`<input id="ex-${i}-${j}-r" data-f="r" data-j="${j}" inputmode="numeric" value="${esc(x.r)}" placeholder="8" aria-label="Repeticiones, serie ${j+1}">`}<input id="ex-${i}-${j}-kg" data-f="kg" data-j="${j}" inputmode="decimal" value="${esc(x.kg)}" placeholder="—" aria-label="Kg por mancuerna, serie ${j+1}"><button type="button" class="x ok" data-act="set-check" data-j="${j}" aria-pressed="${!!x.done&&!x.skip}" aria-label="Serie ${j+1} hecha">✓</button><button type="button" class="x big" data-act="set-del" data-j="${j}" aria-label="Quitar serie ${j+1}">×</button></div>`).join('')}
+<div class="sh${e.t?' t':''}"><span>Serie</span>${e.t?'<span>Minutos</span><span>Segundos</span>':'<span>Repeticiones</span>'}<span>${libOf(e.n)&&libOf(e.n).maq?'Kg de la máquina':'Kg por mancuerna'}</span><span></span><span></span></div>
+${e.sets.map((x,j)=>`<div class="set${e.t?' t':''}${x.done?(x.skip?' skip':' done'):''}${cur&&cur.i===i&&cur.j===j?' cur':''}"><span class="sn">${j+1}</span>${e.t?`<input id="ex-${i}-${j}-mi" data-f="mi" data-j="${j}" inputmode="numeric" value="${esc(x.mi)}" placeholder="1" aria-label="Minutos, serie ${j+1}"><input id="ex-${i}-${j}-se" data-f="se" data-j="${j}" inputmode="numeric" value="${esc(x.se)}" placeholder="30" aria-label="Segundos, serie ${j+1}">`:`<input id="ex-${i}-${j}-r" data-f="r" data-j="${j}" inputmode="numeric" value="${esc(x.r)}" placeholder="8" aria-label="Repeticiones, serie ${j+1}">`}<input id="ex-${i}-${j}-kg" data-f="kg" data-j="${j}" inputmode="decimal" value="${esc(x.kg)}" placeholder="—" aria-label="${libOf(e.n)&&libOf(e.n).maq?'Kg de la máquina':'Kg por mancuerna'}, serie ${j+1}"><button type="button" class="x ok" data-act="set-check" data-j="${j}" aria-pressed="${!!x.done&&!x.skip}" aria-label="Serie ${j+1} hecha">✓</button><button type="button" class="x big" data-act="set-del" data-j="${j}" aria-label="Quitar serie ${j+1}">×</button></div>`).join('')}
 <button type="button" class="btn sm" data-act="set-add">Añadir serie</button>
 </fieldset>`).join('');
  renderLive();
@@ -886,7 +907,7 @@ function calc(){
  if(S.type==='fuerza'){let n=0,r=0,v=0,tt=0;const hasT=d.ex.some(e=>e.t),anyDone=d.ex.some(e=>e.sets.some(x=>x.done&&!x.skip));
   for(const e of d.ex)for(const x of e.sets){if(anyDone&&!(x.done&&!x.skip))continue;if(e.t){const ss=(num(x.mi)||0)*60+(num(x.se)||0);if(ss>0){n++;tt+=ss}}else{const rr=num(x.r)||0,kk=num(x.kg)||0;if(rr>0){n++;r+=rr;v+=rr*kk}}}
   const P=[];if(r)P.push(`<b>${nf(v,0)} kg</b> de volumen`,`${nf(r,0)} repeticiones`);if(tt)P.push(r?`${hms(tt)} por tiempo`:`<b>${hms(tt)}</b> por tiempo`);if(n)P.push(`${n} series`);
-  o.innerHTML=(n?P.join(' · '):'Anota cada serie: repeticiones y kilos, o minutos, segundos y kilos si eliges «Tiempo». Con peso corporal, deja los kilos vacíos.')+'<br>Los kilos son los de una sola mancuerna, aunque lleves una en cada mano.';}
+  o.innerHTML=(n?P.join(' · '):'Anota cada serie: repeticiones y kilos, o minutos, segundos y kilos si eliges «Tiempo». Con peso corporal, deja los kilos vacíos.')+'<br>Los kilos son los de una sola mancuerna, aunque lleves una en cada mano'+(d.ex.some(e=>{const L=libOf(e.n);return L&&L.maq})?'; en las máquinas, el peso que marca la máquina.':'.');}
  else if(S.type==='escaleras'&&d.sm==='cinta'){const v=num(d.cv)||0,i=num(d.ci)||0,m=num(d.min)||0,c=cinta(v,i,m);
   o.innerHTML=v>0&&i>0&&m>0?`<b>≈ ${nf(c.pisos,0)} pisos</b> · ${nf(c.m,0)} m caminados · ≈ ${nf(c.up,0)} m de desnivel`:'Pon la velocidad, la inclinación y la duración (más abajo): calculo los metros que subiste y los pisos equivalentes.';}
  else if(S.type==='escaleras'){const f=(num(d.sf)||0)*(num(d.sr)||0);o.innerHTML=f?`<b>${nf(f,0)} pisos</b> · ≈ ${nf(f*3,0)} m de desnivel (3 m por piso)`:'Multiplica pisos por subidas: 10 pisos × 6 subidas = 60 pisos.';}
@@ -1214,7 +1235,7 @@ function renderRm(){
  const keys=new Map();
  for(const t of store.rm)if(!keys.has(t.key))keys.set(t.key,t.n);
  for(const s of all())if(valid(s)&&s.type==='fuerza')for(const e of s.ex||[])if(!e.t&&String(e.n||'').trim()){const k=rmKey(e.n);if(!keys.has(k))keys.set(k,e.n)}
- const rows=[...keys].map(([k,n])=>{const R=rmOf(k);if(!R)return null;const L=LIB.find(x=>x.id===k);return{k,n:L?L.n:n,R,rec:recOf(R.rm)}}).filter(Boolean).sort((a,b)=>(b.R.src==='test')-(a.R.src==='test')||a.n.localeCompare(b.n));
+ const rows=[...keys].map(([k,n])=>{const R=rmOf(k);if(!R)return null;const L=LIB.find(x=>x.id===k);return{k,n:L?L.n:n,R,rec:recOf(R.rm,L&&L.maq)}}).filter(Boolean).sort((a,b)=>(b.R.src==='test')-(a.R.src==='test')||a.n.localeCompare(b.n));
  if(!rows.length){$('rm-tab').innerHTML='<p class="mut">Cuando guardes una prueba, aquí verás tu RM y el peso ideal de cada ejercicio.</p>';return}
  $('rm-tab').innerHTML=`<table class="stack"><thead><tr><th>Ejercicio</th><th class="n">RM</th><th>Peso ideal</th><th>Prueba</th><th></th></tr></thead><tbody>${rows.map(({k,n,R,rec})=>{
   const ch=R.src==='test'&&R.prev?R.rm-R.prev.rm:0;
@@ -1236,7 +1257,7 @@ $('rm-f').addEventListener('submit',e=>{
  const t={id:newId(),key:rmKey(n),n:L?L.n:n.slice(0,80),date:d,kg,r,rm:Math.round(epley(kg,r)*10)/10,created:Date.now()};
  const prev=store.rm;store.rm=store.rm.concat(t);
  if(!save()){store.rm=prev;return}
- const rec=recOf(t.rm);
+ const rec=recOf(t.rm,L&&L.maq);
  $('rm-kg').value='';$('rm-r').value='';
  rmChanged();
  toast(`RM de ${t.n}: ≈ ${nf(t.rm)} kg. Ideal: ${rec.short}`);
