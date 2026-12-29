@@ -110,7 +110,7 @@ textarea{resize:vertical}
 .seg.sm{margin:0 0 10px}.seg.sm button{min-height:40px;padding:0 14px;font-size:15px}
 .types small{display:block;font:500 13px/1.1 var(--f);opacity:.85;margin-top:-2px}
 .hr.w{grid-template-columns:64px minmax(0,1fr) 116px}
-.sh{font-size:13px;color:var(--mut);margin-bottom:4px}
+.sh{font-size:13px;line-height:1.2;color:var(--mut);margin-bottom:4px;align-items:end}
 .set{margin-bottom:6px}
 .sn{font:700 19px/1 var(--fc);text-align:center}
 .x{border:0;background:none;color:var(--mut);min-width:44px;min-height:44px;border-radius:10px;cursor:pointer;font-size:15px;font-weight:600}
@@ -422,7 +422,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
         <form id="rm-f" novalidate>
           <label class="full">Ejercicio<input id="rm-n" list="ex-presets" autocomplete="off" placeholder="p. ej. Curl de bíceps"></label>
           <div class="g3">
-            <label>Peso (kg)<input id="rm-kg" inputmode="decimal" placeholder="5"></label>
+            <label>Kg por mancuerna<input id="rm-kg" inputmode="decimal" placeholder="5"></label>
             <label>Repeticiones<input id="rm-r" inputmode="numeric" placeholder="12"></label>
             <label>Fecha<input type="date" id="rm-d"></label>
           </div>
@@ -489,7 +489,7 @@ const setsTxt=e=>{const g=[];for(const x of e.sets||[]){const v=e.t?hms(x.s):x.r
 function line(s){
  const mn=s.min?`${nf(s.min,0)} min`:'Sesión';
  if(s.type==='fuerza'&&!nsets(s))return{t:`${mn} de fuerza`,d:''};
- if(s.type==='escaleras'&&s.mode==='cinta')return{t:`≈ ${nf(floors(s),0)} pisos · cinta al ${nf(s.incl,1)} %`,d:`${nf(s.vel,1)} km/h · ${nf(s.min,0)} min · ${nf((s.dist||0)*1000,0)} m caminados · ≈ ${nf(s.desn,0)} m de desnivel${s.mano?` · ${nf(s.mano)} kg en cada mano`:''}`};
+ if(s.type==='escaleras'&&s.mode==='cinta')return{t:`≈ ${nf(floors(s),0)} pisos · cinta al ${nf(s.incl,1)} %`,d:`${nf(s.vel,1)} km/h · ${nf(s.min,0)} min · ${nf((s.dist||0)*1000,0)} m caminados · ≈ ${nf(s.desn,0)} m de desnivel${s.mano?` · ${nf(s.mano)} kg por mancuerna`:''}`};
  if(s.type==='escaleras'&&!floors(s))return{t:`${mn} de escaleras`,d:MODEN[s.mode]||'Edificio'};
  if(s.type==='fuerza'){const n=(s.ex||[]).length,v=vol(s),tt=tsecs(s);return{t:[`${n} ejercicio${n===1?'':'s'}`,`${nsets(s)} series`,v||!tt?`${nf(v,0)} kg`:'',tt?`${hms(tt)} por tiempo`:''].filter(Boolean).join(' · '),d:''}}
  if(s.type==='escaleras')return{t:`${nf(s.subidas,0)} × ${nf(s.pisos,0)} pisos = ${nf(floors(s),0)} pisos`,d:`${MODEN[s.mode]||'Edificio'} · ≈ ${nf(floors(s)*3,0)} m de desnivel${s.lastre?` · lastre ${nf(s.lastre)} kg`:''}${s.min?` · ${nf(s.min,0)} min`:''}`};
@@ -769,7 +769,7 @@ const ESC=`<div class="seg" role="group" aria-label="Dónde subiste"><button typ
 <div class="g3" id="s-ci">
 <label>Velocidad (km/h)<input id="c-vel" data-k="cv" inputmode="decimal" placeholder="1,5"></label>
 <label>Inclinación (%)<input id="c-inc" data-k="ci" inputmode="decimal" placeholder="15"></label>
-<label>Carga en cada mano (kg, opcional)<input id="c-mano" data-k="cm" inputmode="decimal" placeholder="0"></label>
+<label>Kg por mancuerna (opcional)<input id="c-mano" data-k="cm" inputmode="decimal" placeholder="0"></label>
 </div>
 <div class="g3" id="s-st">
 <label>Pisos por subida<input id="s-floors" data-k="sf" inputmode="numeric" placeholder="10"></label>
@@ -807,8 +807,8 @@ function renderEx(){
 <div class="exh"><input id="ex-${i}-n" data-f="n" list="ex-presets" placeholder="Ejercicio, p. ej. Sentadilla" value="${esc(e.n)}" aria-label="Ejercicio ${i+1}" autocomplete="off"><button type="button" class="x" data-act="ex-del">Quitar</button></div>
 ${libOf(e.n)?`<a class="how" href="#ej-${libOf(e.n).id}">Ver cómo se hace</a>`:''}${!e.t&&e.n&&recFor(e.n)?`<span class="ideal">Tu peso ideal: ${esc(recFor(e.n).short)}</span>`:''}
 <div class="seg sm" role="group" aria-label="Medir el ejercicio ${i+1} por"><button type="button" data-act="by-reps" aria-pressed="${!e.t}">Repeticiones</button><button type="button" data-act="by-time" aria-pressed="${!!e.t}">Tiempo</button></div>
-<div class="sh${e.t?' t':''}"><span>Serie</span>${e.t?'<span>Minutos</span><span>Segundos</span>':'<span>Repeticiones</span>'}<span>Kilos</span><span></span></div>
-${e.sets.map((x,j)=>`<div class="set${e.t?' t':''}"><span class="sn">${j+1}</span>${e.t?`<input id="ex-${i}-${j}-mi" data-f="mi" data-j="${j}" inputmode="numeric" value="${esc(x.mi)}" placeholder="1" aria-label="Minutos, serie ${j+1}"><input id="ex-${i}-${j}-se" data-f="se" data-j="${j}" inputmode="numeric" value="${esc(x.se)}" placeholder="30" aria-label="Segundos, serie ${j+1}">`:`<input id="ex-${i}-${j}-r" data-f="r" data-j="${j}" inputmode="numeric" value="${esc(x.r)}" placeholder="8" aria-label="Repeticiones, serie ${j+1}">`}<input id="ex-${i}-${j}-kg" data-f="kg" data-j="${j}" inputmode="decimal" value="${esc(x.kg)}" placeholder="—" aria-label="Kilos, serie ${j+1}"><button type="button" class="x big" data-act="set-del" data-j="${j}" aria-label="Quitar serie ${j+1}">×</button></div>`).join('')}
+<div class="sh${e.t?' t':''}"><span>Serie</span>${e.t?'<span>Minutos</span><span>Segundos</span>':'<span>Repeticiones</span>'}<span>Kg por mancuerna</span><span></span></div>
+${e.sets.map((x,j)=>`<div class="set${e.t?' t':''}"><span class="sn">${j+1}</span>${e.t?`<input id="ex-${i}-${j}-mi" data-f="mi" data-j="${j}" inputmode="numeric" value="${esc(x.mi)}" placeholder="1" aria-label="Minutos, serie ${j+1}"><input id="ex-${i}-${j}-se" data-f="se" data-j="${j}" inputmode="numeric" value="${esc(x.se)}" placeholder="30" aria-label="Segundos, serie ${j+1}">`:`<input id="ex-${i}-${j}-r" data-f="r" data-j="${j}" inputmode="numeric" value="${esc(x.r)}" placeholder="8" aria-label="Repeticiones, serie ${j+1}">`}<input id="ex-${i}-${j}-kg" data-f="kg" data-j="${j}" inputmode="decimal" value="${esc(x.kg)}" placeholder="—" aria-label="Kg por mancuerna, serie ${j+1}"><button type="button" class="x big" data-act="set-del" data-j="${j}" aria-label="Quitar serie ${j+1}">×</button></div>`).join('')}
 <button type="button" class="btn sm" data-act="set-add">Añadir serie</button>
 </fieldset>`).join('');
 }
@@ -817,7 +817,7 @@ function calc(){
  if(S.type==='fuerza'){let n=0,r=0,v=0,tt=0;const hasT=d.ex.some(e=>e.t);
   for(const e of d.ex)for(const x of e.sets){if(e.t){const ss=(num(x.mi)||0)*60+(num(x.se)||0);if(ss>0){n++;tt+=ss}}else{const rr=num(x.r)||0,kk=num(x.kg)||0;if(rr>0){n++;r+=rr;v+=rr*kk}}}
   const P=[];if(r)P.push(`<b>${nf(v,0)} kg</b> de volumen`,`${nf(r,0)} repeticiones`);if(tt)P.push(r?`${hms(tt)} por tiempo`:`<b>${hms(tt)}</b> por tiempo`);if(n)P.push(`${n} series`);
-  o.innerHTML=(n?P.join(' · '):'Anota cada serie: repeticiones y kilos, o minutos, segundos y kilos si eliges «Tiempo». Con peso corporal, deja los kilos vacíos.')+(hasT?'<br>En ejercicios por tiempo con una pesa en cada mano, pon los kilos de cada mano.':'');}
+  o.innerHTML=(n?P.join(' · '):'Anota cada serie: repeticiones y kilos, o minutos, segundos y kilos si eliges «Tiempo». Con peso corporal, deja los kilos vacíos.')+'<br>Los kilos son los de una sola mancuerna, aunque lleves una en cada mano.';}
  else if(S.type==='escaleras'&&d.sm==='cinta'){const v=num(d.cv)||0,i=num(d.ci)||0,m=num(d.min)||0,c=cinta(v,i,m);
   o.innerHTML=v>0&&i>0&&m>0?`<b>≈ ${nf(c.pisos,0)} pisos</b> · ${nf(c.m,0)} m caminados · ≈ ${nf(c.up,0)} m de desnivel`:'Pon la velocidad, la inclinación y la duración (más abajo): calculo los metros que subiste y los pisos equivalentes.';}
  else if(S.type==='escaleras'){const f=(num(d.sf)||0)*(num(d.sr)||0);o.innerHTML=f?`<b>${nf(f,0)} pisos</b> · ≈ ${nf(f*3,0)} m de desnivel (3 m por piso)`:'Multiplica pisos por subidas: 10 pisos × 6 subidas = 60 pisos.';}
