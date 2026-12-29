@@ -7,7 +7,7 @@ Cinco pestañas: **Inicio** (tablero con la semana, el entreno sugerido y regist
 - Semana en curso con metas semanales y racha.
 - Registro de fuerza con series, repeticiones y kilos, ejercicios por tiempo (caminata del granjero, plancha…) y temporizador de descanso.
 - Modo entreno: se marca cada repetición y cada serie mientras se entrena, con descanso automático y duración calculada.
-- Escaleras por pisos y subidas, máquina escaladora o cinta inclinada (calcula metros subidos y pisos con velocidad, inclinación y minutos).
+- Máquina escaladora con escalones totales y duración, o caminadora con inclinación y duración (con la distancia calcula el desnivel y los escalones equivalentes).
 - Running con distancia, tiempo y ritmo calculado.
 - Calorías, FC media y FC máxima opcionales en cada sesión (del reloj o de apps como Strava o Adidas Running), también al importar CSV.
 - Fichas de ejercicios con mancuernas, step, TRX y máquinas de abductores y aductores, con dibujos de la posición inicial y final, pasos y errores comunes, y rutinas de brazos y hombros, piernas y glúteos, y tríceps por niveles.
