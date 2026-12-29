@@ -6,7 +6,7 @@ Aplicación web instalable (PWA) para registrar entrenamientos de **fuerza**, **
 - Registro de fuerza con series, repeticiones y kilos, ejercicios por tiempo (caminata del granjero, plancha…) y temporizador de descanso.
 - Escaleras por pisos y subidas, máquina escaladora o cinta inclinada (calcula metros subidos y pisos con velocidad, inclinación y minutos).
 - Running con distancia, tiempo y ritmo calculado.
-- Fichas de ejercicios con mancuernas y step, con dibujos de la posición inicial y final, pasos y errores comunes.
+- Fichas de ejercicios con mancuernas y step, con dibujos de la posición inicial y final, pasos y errores comunes, y una rutina de brazos y hombros por niveles.
 - Historial con filtros, búsqueda, edición y borrado con deshacer.
 - Progreso de 12 semanas, récords personales y evolución de cada ejercicio (1RM estimado).
 - Importación del CSV de Strava (`activities.csv`) y de Garmin Connect.

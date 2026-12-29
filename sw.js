@@ -1,5 +1,5 @@
 // Guarda la app para que abra sin conexión. Sube el número de V al publicar cambios.
-const V = 'entreno-v3', FONTS = 'entreno-fuentes';
+const V = 'entreno-v4', FONTS = 'entreno-fuentes';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

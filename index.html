@@ -181,6 +181,9 @@ input[type=file]{padding:9px 10px}
 .avoid{font-size:15px;color:var(--mut)}.avoid b{color:var(--ink)}
 .cf{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-top:auto;padding-top:4px}
 .sug{font-weight:700;font-size:15px}
+.rut{background:var(--card);border-radius:18px;padding:18px;margin:6px 0 18px;max-width:760px}
+.rutl{margin:10px 0 14px;padding-left:22px;columns:2 220px;column-gap:28px}.rutl li{margin-bottom:4px;break-inside:avoid}
+.rut .actions{align-items:flex-end}.rutv{min-width:200px}
 .how{display:inline-block;font-size:15px;font-weight:600;margin:0 0 10px;text-underline-offset:3px}
 .fl{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
 .halo{fill:none;stroke:var(--card);stroke-linecap:round;stroke-linejoin:round}
@@ -379,6 +382,15 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     <div class="wrap">
       <h2>Ejercicios con mancuernas</h2>
       <p class="lead">Para hacer en casa con tus mancuernas y el step. Cada ficha muestra la posición de inicio y la final, y con «Añadir a mi sesión» lo anotas en Registrar.</p>
+      <section class="rut" aria-labelledby="rut-h">
+        <h3 id="rut-h">Rutina de brazos y hombros</h3>
+        <p class="mut">6 ejercicios de 12 repeticiones, con 60 segundos de descanso entre series. Empieza por el nivel I.</p>
+        <ol class="rutl" id="rut-l"></ol>
+        <div class="actions">
+          <label class="rutv">Nivel<select id="rut-lv"><option value="3">Nivel I · 3 series</option><option value="4">Nivel II · 4 series</option><option value="5">Nivel III · 5 series</option></select></label>
+          <button type="button" class="btn primary" id="rut-add">Añadir la rutina a mi sesión</button>
+        </div>
+      </section>
       <div class="hbar" role="group" aria-label="Filtrar por zona" id="lib-g"></div>
       <div id="lib" class="lib"></div>
       <p class="mut" style="margin-top:22px">Guía general de técnica. Si un ejercicio te produce dolor (no el esfuerzo normal), para. Si tienes una lesión o un problema de salud, consulta antes a un profesional.</p>
@@ -564,29 +576,64 @@ const LIB=[
   B:{arm:[165,175],db:'h',arrow:[90,24,90,6]},
   steps:['De pie, con las mancuernas a la altura de los hombros y las palmas hacia delante.','Aprieta glúteos y abdomen para no arquear la espalda.','Empuja hacia arriba hasta estirar los brazos sobre la cabeza.','Baja con control hasta los hombros.'],
   errs:['arquear la zona lumbar','bajar solo a medias']},
- {id:'elevaciones-laterales',n:'Elevaciones laterales',al:['Elevacion lateral','Vuelos laterales'],g:'Hombros',m:'Hombros (deltoides)',sug:{sets:3,r:12,kg:5},st:'3 series de 12 a 15',view:'front',
+ {id:'elevaciones-laterales',n:'Vuelos laterales',al:['Elevaciones laterales','Elevacion lateral','Vuelo lateral'],g:'Hombros',m:'Hombros (deltoides)',sug:{sets:3,r:12,kg:5},st:'3 series de 12 a 15',view:'front',
   A:{arm:[8,8],db:'end'},
   B:{arm:[88,95],db:'end',arrow:[76,64,92,48,92,38]},
   steps:['De pie, con una mancuerna en cada mano a los lados y los codos un poco doblados.','Sube los brazos hacia los lados hasta la altura de los hombros, no más arriba.','Baja despacio, en dos o tres segundos.'],
   errs:['balancear el cuerpo para subir','subir los hombros hacia las orejas'],
   tip:'Es normal que 5 kg cuesten aquí: si pierdes la técnica, haz menos repeticiones o usa menos peso.'},
+ {id:'vuelos-frontales',n:'Vuelos frontales',al:['Elevaciones frontales','Elevación frontal','Front raise'],g:'Hombros',m:'Hombros (parte delantera)',sug:{sets:3,r:12,kg:5},st:'3 series de 10 a 12',
+  A:{torso:0,arm:[0,0],leg:[0,0],db:'end'},
+  B:{torso:0,arm:[90,92],leg:[0,0],db:'end',arrow:[64,70,86,62,86,38]},
+  steps:['De pie, con una mancuerna en cada mano delante de los muslos y las palmas hacia ti.','Sube los brazos estirados hacia delante hasta la altura de los hombros.','Baja despacio, en dos o tres segundos.','Si te cuesta, alterna los brazos.'],
+  errs:['subir por encima de los hombros','echar el cuerpo hacia atrás para subir']},
  {id:'curl-biceps',n:'Curl de bíceps',al:['Curl biceps','Curl con mancuernas'],g:'Brazos',m:'Bíceps',sug:{sets:3,r:10,kg:5},st:'3 series de 10 a 12',
   A:{torso:0,arm:[0,0],leg:[0,0],db:'end'},
   B:{torso:0,arm:[0,160],leg:[0,0],db:'end',arrow:[68,66,76,54,66,42]},
   steps:['De pie, con una mancuerna en cada mano y las palmas hacia delante.','Pega los codos a los costados.','Dobla los codos para subir las pesas hacia los hombros.','Baja hasta estirar los brazos del todo.'],
   errs:['mover los codos hacia delante','balancearte para subir la pesa']},
+ {id:'curl-martillo',n:'Curl martillo',al:['Hammer curl','Curl de martillo'],g:'Brazos',m:'Bíceps, braquial y antebrazo',sug:{sets:3,r:12,kg:5},st:'3 series de 10 a 12',
+  A:{torso:0,arm:[0,0],leg:[0,0],db:'h'},
+  B:{torso:0,arm:[0,165],leg:[0,0],db:'v',arrow:[68,66,76,54,66,42]},
+  steps:['De pie, con una mancuerna en cada mano y las palmas mirando hacia el cuerpo, como si sujetaras un martillo.','Pega los codos a los costados.','Sube las pesas doblando los codos, sin girar las muñecas.','Baja despacio hasta estirar los brazos.'],
+  errs:['mover los codos hacia delante','balancearte para subir la pesa']},
+ {id:'curl-concentrado',n:'Curl concentrado',al:['Curl de concentración'],g:'Brazos',m:'Bíceps',sug:{sets:3,r:10,kg:5},st:'3 series de 10 con cada brazo',
+  step:[24,80.5,36,13.5],
+  A:{torso:35,head:30,arm:[15,5],leg:[105,-10],at:[62,91],db:'end'},
+  B:{torso:35,head:30,arm:[15,170],leg:[105,-10],at:[62,91],db:'end',arrow:[80,78,86,66,76,56]},
+  steps:['Siéntate en el step o en una silla con las piernas abiertas.','Apoya la parte de atrás del brazo en la cara interna del muslo, con la pesa colgando.','Sube la pesa hacia el hombro doblando solo el codo.','Baja despacio y cambia de brazo al terminar la serie.'],
+  errs:['despegar el brazo del muslo','ayudarte moviendo la espalda']},
  {id:'extension-triceps',n:'Extensión de tríceps sobre la cabeza',al:['Extensión de tríceps','Extension de triceps','Triceps sobre la cabeza'],g:'Brazos',m:'Tríceps',sug:{sets:3,r:10,kg:5},st:'3 series de 10 a 12 con una mancuerna',one:true,
   A:{torso:0,arm:[175,-35],leg:[0,0],db:'v',back:true},
   B:{torso:0,arm:[178,178],leg:[0,0],db:'v',arrow:[66,24,66,6]},
   steps:['Sujeta una mancuerna con las dos manos por encima de la cabeza.','Baja la pesa por detrás de la cabeza doblando solo los codos.','Mantén los codos apuntando hacia arriba y cerca de la cabeza.','Estira los brazos para volver arriba.'],
   errs:['abrir los codos hacia los lados','arquear la espalda'],
   tip:'También puedes hacerlo sentado en el step.'},
+ {id:'press-frances',n:'Press francés con mancuernas',al:['Press francés','Press frances','Rompecráneos','Skull crusher'],g:'Brazos',m:'Tríceps',sug:{sets:3,r:10,kg:5},st:'3 series de 10 a 12',mat:true,
+  A:{torso:-90,head:-85,arm:[190,180],leg:[150,10],anchor:'hp',at:[62,88.5],db:'end'},
+  B:{torso:-90,head:-85,arm:[190,-50],leg:[150,10],anchor:'hp',at:[62,88.5],db:'end',arrow:[30,52,22,58,20,70]},
+  steps:['Túmbate boca arriba con las rodillas dobladas y una mancuerna en cada mano, con los brazos estirados sobre el pecho.','Inclina un poco los brazos hacia la cabeza y deja los codos quietos en esa posición.','Dobla los codos para bajar las pesas despacio a los lados de la cabeza.','Estira los brazos para volver arriba.'],
+  errs:['abrir los codos hacia fuera','mover los hombros: solo se doblan los codos'],
+  tip:'Baja las pesas a los lados de la cabeza, nunca hacia la cara.'},
+ {id:'patada-triceps',n:'Patada de tríceps',al:['Kickback','Kickbacks','Patada de triceps'],g:'Brazos',m:'Tríceps',sug:{sets:3,r:12,kg:5},st:'3 series de 10 a 12',
+  A:{torso:60,head:62,arm:[-65,0],leg:[25,-10],at:[50,91],db:'h'},
+  B:{torso:60,head:62,arm:[-65,-65],leg:[25,-10],at:[50,91],db:'v',arrow:[66,64,58,72,46,68]},
+  steps:['Inclina el torso hacia delante con la espalda recta y las rodillas algo dobladas.','Pega los brazos al cuerpo con los codos doblados en ángulo recto.','Estira los codos llevando las pesas hacia atrás hasta que el brazo quede recto.','Vuelve despacio a la posición inicial.'],
+  errs:['dejar caer el brazo: el codo se queda arriba, pegado al cuerpo','balancear las pesas'],
+  tip:'Puedes hacerlo con un brazo cada vez, apoyando la otra mano en el step o en una silla.'},
+ {id:'plancha',n:'Plancha',al:['Plank','Plancha abdominal','Plancha frontal'],g:'Abdomen',m:'Abdomen, zona media y hombros',sug:{sets:3,s:30,kg:0},st:'3 series de 20 a 45 segundos',t:true,mat:true,vb:'0 50 100 50',cap:['1 · Con rodillas, más fácil','2 · Completa'],
+  A:{torso:80,head:85,arm:[0,90],leg:[-55,-100],foot:[-1,-5],anchor:'e',at:[70,91]},
+  B:{torso:80,head:85,arm:[0,90],leg:[-80,-80],foot:[0,4],anchor:'e',at:[70,91]},
+  steps:['Apoya los antebrazos en el suelo con los codos justo debajo de los hombros.','Si te cuesta, empieza con las rodillas apoyadas (1); cuando puedas, estira las piernas y apóyate en las puntas de los pies (2).','Aprieta abdomen y glúteos para que el cuerpo forme una línea recta de la cabeza a los talones.','Respira con normalidad y aguanta el tiempo de la serie.'],
+  errs:['dejar caer la cadera','subir la cadera demasiado','aguantar la respiración'],
+  tip:'Cuando aguantes 60 segundos sin perder la postura, añade tiempo o levanta un pie unos segundos.'},
  {id:'caminata-granjero',n:'Caminata del granjero',al:['Farmer walk','Paseo del granjero'],g:'Cuerpo completo',m:'Agarre, abdomen y espalda alta',sug:{sets:3,s:45,kg:5},st:'3 series de 30 a 60 segundos',t:true,
   A:{torso:0,arm:[0,0],leg:[0,0],db:'end'},
   B:{torso:2,arm:[0,0],leg:[22,5],leg2:[-18,-8],at:[60,91],db:'end',arrow:[74,40,90,40]},
   steps:['Coge una mancuerna en cada mano, con los brazos estirados a los lados.','Lleva los hombros atrás y abajo y aprieta el abdomen.','Camina erguido con pasos cortos, sin inclinarte hacia ningún lado.'],
   errs:['inclinarse hacia un lado','encoger los hombros','mirar al suelo']}
 ];
+const RUTINAS=[{id:'brazos',n:'Rutina de brazos y hombros',ex:['curl-biceps','curl-martillo','extension-triceps','elevaciones-laterales','vuelos-frontales','patada-triceps'],r:12,rest:60}];
 const LIBIX=new Map();for(const x of LIB)for(const a of[x.n,...(x.al||[])])LIBIX.set(nk(a),x);
 const libOf=v=>LIBIX.get(nk(v));
 const LIBG=['Todos',...new Set(LIB.map(x=>x.g))];
@@ -646,7 +693,7 @@ function figFront(x,P){
  if(P.db)o+=dbAt(R[2],P.db)+dbAt(L[2],P.db);
  return o+arrowSVG(P.arrow);
 }
-const figSVG=(x,P,label)=>`<svg viewBox="0 -16 100 114" role="img" aria-label="${esc(label)}">${(x.view==='front'?figFront:figSide)(x,P)}</svg>`;
+const figSVG=(x,P,label)=>`<svg viewBox="${x.vb||'0 -16 100 114'}" role="img" aria-label="${esc(label)}">${(x.view==='front'?figFront:figSide)(x,P)}</svg>`;
 
 /* formulario */
 const FUERZA=`<div class="timer"><span class="tl">Descanso</span><output id="rest-out" aria-live="polite">—</output><button type="button" class="btn sm ghost" id="rest-stop">Parar</button><div class="presets">${[60,90,120,180].map(s=>`<button type="button" class="btn sm" data-rest="${s}">${hms(s)}</button>`).join('')}</div></div>
@@ -987,12 +1034,20 @@ $('imp-prev').addEventListener('click',e=>{const b=e.target.closest('button');if
 
 /* ejercicios: fichas y añadir a la sesión */
 let libDone='';
+const exFromLib=(x,sets,reps)=>{const g=x.sug,n=sets||g.sets;return{n:x.n,t:!!x.t,sets:Array.from({length:n},()=>x.t?{r:'',kg:str(g.kg||''),mi:str(Math.floor(g.s/60)||''),se:str(g.s%60)}:{r:str(reps||g.r),kg:str(g.kg||''),mi:'',se:''})}};
+function addToDraft(list){
+ if(S.editId&&S.type!=='fuerza'){S.editId=null;S.draft=blank()}
+ S.type='fuerza';const D=S.draft;
+ for(const ex of list){const i=D.ex.findIndex(e=>!String(e.n||'').trim()&&e.sets.every(s=>!s.r&&!s.kg&&!s.mi&&!s.se));if(i>=0)D.ex[i]=ex;else D.ex.push(ex)}
+ go('registrar');renderForm();
+}
 function renderLib(){
  const g=S.lg||'Todos';if(libDone===g)return;libDone=g;
+ const R=RUTINAS[0];$('rut-l').innerHTML=R.ex.map(id=>LIB.find(x=>x.id===id)).filter(Boolean).map(x=>`<li><a href="#ej-${x.id}">${esc(x.n)}</a></li>`).join('');
  $('lib-g').innerHTML=LIBG.map(x=>`<button type="button" class="chip" data-g="${esc(x)}" aria-pressed="${x===g}">${esc(x)}</button>`).join('');
  $('lib').innerHTML=LIB.filter(x=>g==='Todos'||x.g===g).map(x=>`<article class="card" id="ej-${x.id}">
 <div><h3>${esc(x.n)}</h3><span class="mut">${esc(x.m)}</span></div>
-<div class="poses"><figure>${figSVG(x,x.A,x.n+': posición inicial')}<figcaption>1 · Inicio</figcaption></figure><figure>${figSVG(x,x.B,x.n+': posición final')}<figcaption>2 · Final</figcaption></figure></div>
+<div class="poses"><figure>${figSVG(x,x.A,x.n+': posición inicial')}<figcaption>${esc(x.cap?x.cap[0]:'1 · Inicio')}</figcaption></figure><figure>${figSVG(x,x.B,x.n+': posición final')}<figcaption>${esc(x.cap?x.cap[1]:'2 · Final')}</figcaption></figure></div>
 <ol class="stp">${x.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
 <p class="avoid"><b>Evita:</b> ${esc(x.errs.join(', '))}.${x.tip?` ${esc(x.tip)}`:''}</p>
 <div class="cf"><span class="sug">${esc(x.st)}</span><button type="button" class="btn primary sm" data-add="${x.id}">Añadir a mi sesión</button></div>
@@ -1002,14 +1057,13 @@ $('lib-g').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(
 $('lib').addEventListener('click',e=>{
  const b=e.target.closest('[data-add]');if(!b)return;
  const x=LIB.find(l=>l.id===b.dataset.add);if(!x)return;
- if(S.editId&&S.type!=='fuerza'){S.editId=null;S.draft=blank()}
- S.type='fuerza';
- const g=x.sug,set=()=>x.t?{r:'',kg:str(g.kg||''),mi:str(Math.floor(g.s/60)||''),se:str(g.s%60)}:{r:str(g.r),kg:str(g.kg||''),mi:'',se:''};
- const ex={n:x.n,t:!!x.t,sets:Array.from({length:g.sets},set)};
- const D=S.draft,i=D.ex.findIndex(e=>!String(e.n||'').trim()&&e.sets.every(s=>!s.r&&!s.kg&&!s.mi&&!s.se));
- if(i>=0)D.ex[i]=ex;else D.ex.push(ex);
- go('registrar');renderForm();
+ addToDraft([exFromLib(x)]);
  toast(`${x.n} añadido: ajusta series y kilos a lo que hagas`);
+});
+$('rut-add').addEventListener('click',()=>{
+ const R=RUTINAS[0],n=+$('rut-lv').value||3;
+ addToDraft(R.ex.map(id=>LIB.find(x=>x.id===id)).filter(Boolean).map(x=>exFromLib(x,n,R.r)));
+ toast(`Rutina añadida: ${R.ex.length} ejercicios de ${n} × ${R.r}. Usa el descanso de 1:00 entre series`);
 });
 
 /* eventos */
