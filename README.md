@@ -8,6 +8,7 @@ Aplicación web instalable (PWA) para registrar entrenamientos de **fuerza**, **
 - Running con distancia, tiempo y ritmo calculado.
 - Fichas de ejercicios con mancuernas y step, con dibujos de la posición inicial y final, pasos y errores comunes, y una rutina de brazos y hombros por niveles.
 - Historial con filtros, búsqueda, edición y borrado con deshacer.
+- Prueba de RM por ejercicio (peso y repeticiones hasta el fallo técnico) con peso y repeticiones ideales según el objetivo: fortalecer y tonificar, fuerza o resistencia.
 - Progreso de 12 semanas, récords personales y evolución de cada ejercicio (1RM estimado).
 - Importación del CSV de Strava (`activities.csv`) y de Garmin Connect.
 - Funciona sin conexión. Los datos se guardan solo en el dispositivo; la copia de seguridad (JSON) sirve para pasarlos a otro.

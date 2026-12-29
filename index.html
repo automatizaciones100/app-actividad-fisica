@@ -184,6 +184,15 @@ input[type=file]{padding:9px 10px}
 .rut{background:var(--card);border-radius:18px;padding:18px;margin:6px 0 18px;max-width:760px}
 .rutl{margin:10px 0 14px;padding-left:22px;columns:2 220px;column-gap:28px}.rutl li{margin-bottom:4px;break-inside:avoid}
 .rut .actions{align-items:flex-end}.rutv{min-width:200px}
+.rmx{background:var(--card);border-radius:18px;padding:18px;margin:0 0 18px;max-width:760px}
+.rmg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-top:12px}
+@media(max-width:560px){.rmg{grid-template-columns:minmax(0,1fr)}}
+.rmx form{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.rmx details{margin:6px 0 14px}.rmx summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.rmx details ol{margin:4px 0 0;padding-left:22px}
+.rmx table{background:var(--bg);border-radius:12px}
+.mine{font-size:15px}.mine b{font-weight:700}
+.ideal{display:block;font-size:15px;color:var(--mut);margin:-4px 0 10px}
 .how{display:inline-block;font-size:15px;font-weight:600;margin:0 0 10px;text-underline-offset:3px}
 .fl{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
 .halo{fill:none;stroke:var(--card);stroke-linecap:round;stroke-linejoin:round}
@@ -391,6 +400,33 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           <button type="button" class="btn primary" id="rut-add">Añadir la rutina a mi sesión</button>
         </div>
       </section>
+      <section class="rmx" id="rm" aria-labelledby="rm-h">
+        <h3 id="rm-h">Mi RM y peso ideal</h3>
+        <p class="mut">Tu RM es el peso máximo que podrías levantar una sola vez en un ejercicio. La app lo calcula a partir de una serie hasta que no puedas hacer una repetición más bien hecha, y te dice con qué peso y cuántas repeticiones trabajar según tu objetivo.</p>
+        <div class="rmg">
+          <label>Objetivo<select id="rm-goal"><option value="tono">Fortalecer y tonificar</option><option value="fuerza">Ganar fuerza</option><option value="resis">Resistencia muscular</option></select></label>
+          <label>Pesos que tienes (kg)<input id="rm-pesos" inputmode="decimal" placeholder="5"></label>
+        </div>
+        <p id="rm-goal-txt" class="calc"></p>
+        <details><summary>Cómo hacer la prueba</summary><ol>
+          <li>Calienta con una serie fácil del mismo ejercicio.</li>
+          <li>Elige un peso con el que puedas hacer entre 5 y 12 repeticiones.</li>
+          <li>Haz todas las repeticiones que puedas con buena técnica y para cuando la siguiente ya no saldría bien. No llegues a hacerla mal.</li>
+          <li>Anota aquí el peso y las repeticiones. No hace falta levantar tu máximo real, que en casa no es seguro.</li>
+          <li>Repite la prueba cada 4 a 6 semanas para ajustar el peso a medida que te haces más fuerte.</li>
+        </ol></details>
+        <form id="rm-f" novalidate>
+          <label class="full">Ejercicio<input id="rm-n" list="ex-presets" autocomplete="off" placeholder="p. ej. Curl de bíceps"></label>
+          <div class="g3">
+            <label>Peso (kg)<input id="rm-kg" inputmode="decimal" placeholder="5"></label>
+            <label>Repeticiones<input id="rm-r" inputmode="numeric" placeholder="12"></label>
+            <label>Fecha<input type="date" id="rm-d"></label>
+          </div>
+          <p class="err" id="rm-err" role="alert"></p>
+          <div class="actions"><button type="submit" class="btn primary">Guardar prueba</button></div>
+        </form>
+        <div id="rm-tab" style="margin-top:14px"></div>
+      </section>
       <div class="hbar" role="group" aria-label="Filtrar por zona" id="lib-g"></div>
       <div id="lib" class="lib"></div>
       <p class="mut" style="margin-top:22px">Guía general de técnica. Si un ejercicio te produce dolor (no el esfuerzo normal), para. Si tienes una lesión o un problema de salud, consulta antes a un profesional.</p>
@@ -431,7 +467,7 @@ const KIND={rodaje:'Rodaje',series:'Series',tempo:'Tempo',larga:'Tirada larga',c
 const PRESETS=['Sentadilla','Press de banca','Peso muerto','Press militar','Dominadas','Remo con barra','Remo con mancuerna','Zancadas','Hip thrust','Peso muerto rumano','Prensa de piernas','Fondos','Jalón al pecho','Press inclinado con mancuernas','Curl de bíceps','Extensión de tríceps','Elevación de gemelos','Flexiones','Plancha','Plancha lateral','Caminata del granjero','Sentadilla isométrica en pared','Colgado en barra','Kettlebell swing'];
 const TIMED=/granjero|farmer|plancha|plank|isom[eé]tric|colgad|dead ?hang|hollow|wall ?sit/i;
 const RPE=['muy suave','muy suave','suave','suave','moderado','moderado','duro','duro','muy duro','máximo'];
-const DEF={goalS:4,goalKm:15,goalF:60};
+const DEF={goalS:4,goalKm:15,goalF:60,goal:'tono',pesos:'5'};
 
 for(const el of document.querySelectorAll('.ico[data-i]')) el.innerHTML=ICON[el.dataset.i];
 $('f-rpe').insertAdjacentHTML('beforeend',RPE.map((t,i)=>`<option value="${i+1}">${i+1} · ${t}</option>`).join(''));
@@ -460,8 +496,8 @@ function line(s){
 const LS='diario-entreno-v1',LSD='diario-entreno-borrador',LSN='diario-entreno-sin-aviso';
 const lsRead=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const lsWrite=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o));return true}catch{return false}};
-let settings={...DEF},store={sessions:[],settings:{}};
-function loadStore(){const o=lsRead(LS)||{};store={sessions:Array.isArray(o.sessions)?o.sessions.filter(x=>x&&typeof x==='object'):[],settings:o.settings&&typeof o.settings==='object'?o.settings:{}};settings={...DEF,...store.settings}}
+let settings={...DEF},store={sessions:[],settings:{},rm:[]};
+function loadStore(){const o=lsRead(LS)||{};store={sessions:Array.isArray(o.sessions)?o.sessions.filter(x=>x&&typeof x==='object'):[],settings:o.settings&&typeof o.settings==='object'?o.settings:{},rm:Array.isArray(o.rm)?o.rm.filter(x=>x&&typeof x==='object'&&x.kg>0&&x.r>0):[]};settings={...DEF,...store.settings}}
 loadStore();
 const valid=s=>s&&T[s.type]&&/^\d{4}-\d{2}-\d{2}$/.test(String(s.date))&&typeof s.id==='string';
 const all=()=>store.sessions;
@@ -479,7 +515,7 @@ async function put(s){return commit(store.sessions.filter(x=>x.id!==s.id).concat
 async function putMany(rows){const ids=new Set(rows.map(r=>r.id));return commit(store.sessions.filter(x=>!ids.has(x.id)).concat(rows))}
 async function del(id){return commit(store.sessions.filter(x=>x.id!==id))}
 async function saveSettings(o){settings={...settings,...o};store.settings=settings;save();render()}
-addEventListener('storage',e=>{if(e.key===LS){loadStore();gDirty=false;render()}});
+addEventListener('storage',e=>{if(e.key===LS){loadStore();gDirty=false;libDone='';render();if(S.view==='ejercicios')renderLib()}});
 
 /* estado del formulario */
 const blankSet=()=>({r:'',kg:'',mi:'',se:''});
@@ -636,6 +672,31 @@ const LIB=[
 const RUTINAS=[{id:'brazos',n:'Rutina de brazos y hombros',ex:['curl-biceps','curl-martillo','extension-triceps','elevaciones-laterales','vuelos-frontales','patada-triceps'],r:12,rest:60}];
 const LIBIX=new Map();for(const x of LIB)for(const a of[x.n,...(x.al||[])])LIBIX.set(nk(a),x);
 const libOf=v=>LIBIX.get(nk(v));
+const GOALS={
+ tono:{n:'Fortalecer y tonificar',lo:.6,hi:.7,reps:[12,15],sets:'2 o 3 series',rest:'45 a 60 s de descanso'},
+ fuerza:{n:'Ganar fuerza',lo:.75,hi:.85,reps:[6,8],sets:'3 o 4 series',rest:'unos 2 min de descanso'},
+ resis:{n:'Resistencia muscular',lo:.5,hi:.6,reps:[15,20],sets:'2 o 3 series',rest:'30 a 45 s de descanso'}};
+const rmKey=v=>{const L=libOf(v);return L?L.id:nk(v)};
+const epley=(kg,r)=>r===1?kg:kg*(1+r/30);
+const pesosOf=()=>String(settings.pesos??'5').split(/[\s;\/]+/).map(num).filter(x=>x>0&&x<300).sort((a,b)=>a-b);
+function rmOf(key){
+ const T=store.rm.filter(t=>t.key===key).sort((a,b)=>b.date.localeCompare(a.date)||(b.created||0)-(a.created||0));
+ if(T.length){const t=T[0];return{rm:t.rm,src:'test',t,prev:T[1]||null,approx:t.r>12}}
+ const since=iso(addDays(new Date(),-90));let best=null;
+ for(const s of all())if(valid(s)&&s.type==='fuerza'&&s.date>=since)for(const e of s.ex||[])if(!e.t&&rmKey(e.n)===key)for(const x of e.sets||[]){const r=+x.r,kg=+x.kg;if(r>0&&r<=20&&kg>0){const v=epley(kg,r);if(!best||v>best.rm)best={rm:v,src:'ses',date:s.date,approx:r>12}}}
+ return best;
+}
+function recOf(rm){
+ const G=GOALS[settings.goal]||GOALS.tono,lo=rm*G.lo,hi=rm*G.hi,mid=(lo+hi)/2,P=pesosOf(),rr=`${G.reps[0]} a ${G.reps[1]}`;
+ const maxR=kg=>Math.floor(30*(rm/kg-1));
+ if(!P.length)return{G,kg:null,r:G.reps[0],short:`${nf(lo)}–${nf(hi)} kg × ${rr}`,txt:`Trabaja con ${nf(lo)} a ${nf(hi)} kg y haz ${rr} repeticiones.`};
+ const inR=P.filter(k=>k>=lo-.25&&k<=hi+.25);
+ if(inR.length){const kg=inR.reduce((a,b)=>Math.abs(b-mid)<Math.abs(a-mid)?b:a);return{G,kg,r:G.reps[0],fit:'ok',short:`${nf(kg)} kg × ${rr}`,txt:`Usa ${nf(kg)} kg y haz ${rr} repeticiones.`}}
+ const light=P.filter(k=>k<lo),heavy=P.filter(k=>k>hi);
+ if(light.length){const kg=light[light.length-1],r=Math.max(G.reps[1],Math.min(25,maxR(kg)-3));return{G,kg,r,fit:'light',short:`${nf(kg)} kg × ${r}, lento`,txt:`${nf(kg)} kg es ligero para ti aquí: haz ${r} repeticiones lentas, 3 segundos al bajar. Lo ideal serían ${nf(lo)} a ${nf(hi)} kg.`}}
+ const kg=heavy[0],r=Math.max(1,maxR(kg)-2);return{G,kg,r,fit:'heavy',short:`${nf(kg)} kg × ${r}`,txt:`${nf(kg)} kg es mucho para tu objetivo aquí: haz unas ${r} repeticiones con buena técnica, o usa ${nf(lo)} a ${nf(hi)} kg.`};
+}
+const recFor=name=>{const L=libOf(name);if(L&&L.t)return null;const R=rmOf(rmKey(name));return R?{...recOf(R.rm),R}:null};
 const LIBG=['Todos',...new Set(LIB.map(x=>x.g))];
 
 /* dibujo: figura de perfil (o de frente) con articulaciones calculadas a partir de ángulos */
@@ -740,7 +801,7 @@ function renderEx(){
  const L=$('ex-list');if(!L)return;
  L.innerHTML=S.draft.ex.map((e,i)=>`<fieldset class="ex" data-i="${i}">
 <div class="exh"><input id="ex-${i}-n" data-f="n" list="ex-presets" placeholder="Ejercicio, p. ej. Sentadilla" value="${esc(e.n)}" aria-label="Ejercicio ${i+1}" autocomplete="off"><button type="button" class="x" data-act="ex-del">Quitar</button></div>
-${libOf(e.n)?`<a class="how" href="#ej-${libOf(e.n).id}">Ver cómo se hace</a>`:''}
+${libOf(e.n)?`<a class="how" href="#ej-${libOf(e.n).id}">Ver cómo se hace</a>`:''}${!e.t&&e.n&&recFor(e.n)?`<span class="ideal">Tu peso ideal: ${esc(recFor(e.n).short)}</span>`:''}
 <div class="seg sm" role="group" aria-label="Medir el ejercicio ${i+1} por"><button type="button" data-act="by-reps" aria-pressed="${!e.t}">Repeticiones</button><button type="button" data-act="by-time" aria-pressed="${!!e.t}">Tiempo</button></div>
 <div class="sh${e.t?' t':''}"><span>Serie</span>${e.t?'<span>Minutos</span><span>Segundos</span>':'<span>Repeticiones</span>'}<span>Kilos</span><span></span></div>
 ${e.sets.map((x,j)=>`<div class="set${e.t?' t':''}"><span class="sn">${j+1}</span>${e.t?`<input id="ex-${i}-${j}-mi" data-f="mi" data-j="${j}" inputmode="numeric" value="${esc(x.mi)}" placeholder="1" aria-label="Minutos, serie ${j+1}"><input id="ex-${i}-${j}-se" data-f="se" data-j="${j}" inputmode="numeric" value="${esc(x.se)}" placeholder="30" aria-label="Segundos, serie ${j+1}">`:`<input id="ex-${i}-${j}-r" data-f="r" data-j="${j}" inputmode="numeric" value="${esc(x.r)}" placeholder="8" aria-label="Repeticiones, serie ${j+1}">`}<input id="ex-${i}-${j}-kg" data-f="kg" data-j="${j}" inputmode="decimal" value="${esc(x.kg)}" placeholder="—" aria-label="Kilos, serie ${j+1}"><button type="button" class="x big" data-act="set-del" data-j="${j}" aria-label="Quitar serie ${j+1}">×</button></div>`).join('')}
@@ -1032,9 +1093,57 @@ $('imp-file').addEventListener('change',async e=>{
 $('imp-range').onchange=$('imp-unit').onchange=()=>{if(impText&&!importing)parseImport()};
 $('imp-prev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='imp-go')runImport();else if(b.id==='imp-cancel')impReset()});
 
+/* RM: pruebas y peso ideal */
+function renderRm(){
+ const G=GOALS[settings.goal]||GOALS.tono;
+ if(document.activeElement!==$('rm-goal'))$('rm-goal').value=GOALS[settings.goal]?settings.goal:'tono';
+ if(document.activeElement!==$('rm-pesos'))$('rm-pesos').value=settings.pesos??'5';
+ if(!$('rm-d').value)$('rm-d').value=today();
+ $('rm-goal-txt').innerHTML=`<b>${Math.round(G.lo*100)}–${Math.round(G.hi*100)} %</b> de tu RM · ${G.reps[0]} a ${G.reps[1]} repeticiones · ${G.sets} · ${G.rest}`;
+ const keys=new Map();
+ for(const t of store.rm)if(!keys.has(t.key))keys.set(t.key,t.n);
+ for(const s of all())if(valid(s)&&s.type==='fuerza')for(const e of s.ex||[])if(!e.t&&String(e.n||'').trim()){const k=rmKey(e.n);if(!keys.has(k))keys.set(k,e.n)}
+ const rows=[...keys].map(([k,n])=>{const R=rmOf(k);if(!R)return null;const L=LIB.find(x=>x.id===k);return{k,n:L?L.n:n,R,rec:recOf(R.rm)}}).filter(Boolean).sort((a,b)=>(b.R.src==='test')-(a.R.src==='test')||a.n.localeCompare(b.n));
+ if(!rows.length){$('rm-tab').innerHTML='<p class="mut">Cuando guardes una prueba, aquí verás tu RM y el peso ideal de cada ejercicio.</p>';return}
+ $('rm-tab').innerHTML=`<table class="stack"><thead><tr><th>Ejercicio</th><th class="n">RM</th><th>Peso ideal</th><th>Prueba</th><th></th></tr></thead><tbody>${rows.map(({k,n,R,rec})=>{
+  const ch=R.src==='test'&&R.prev?R.rm-R.prev.rm:0;
+  const pr=R.src==='test'?`${nf(R.t.kg)} kg × ${R.t.r}, ${fdate(R.t.date)}${ch?` (${ch>0?'+':'−'}${nf(Math.abs(ch))} kg)`:''}`:`Estimado de tus sesiones`;
+  return `<tr><td><b>${esc(n)}</b></td><td class="n">${R.approx||R.src==='ses'?'≈ ':''}${nf(R.rm)} kg</td><td>${esc(rec.short)}</td><td>${esc(pr)}</td><td>${R.src==='test'?`<button type="button" class="x" data-rmdel="${esc(R.t.id)}" aria-label="Borrar la prueba de ${esc(n)}">Borrar</button>`:''}</td></tr>`}).join('')}</tbody></table>
+<p class="mut" style="margin-top:8px">≈ indica un cálculo aproximado: más de 12 repeticiones, o sacado de tus sesiones de los últimos 90 días.</p>`;
+}
+function rmChanged(){libDone='';renderLib();if(S.type==='fuerza')renderEx()}
+$('rm-f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=$('rm-n').value.trim(),kg=num($('rm-kg').value),r=Math.round(num($('rm-r').value)||0),d=$('rm-d').value||today(),err=$('rm-err');
+ if(!n){err.textContent='Escribe el ejercicio.';return}
+ const L=libOf(n);if(L&&L.t){err.textContent='Este ejercicio se mide por tiempo: no tiene RM.';return}
+ if(!(kg>0&&kg<300)){err.textContent='Indica el peso que usaste, en kg.';return}
+ if(!(r>=1&&r<=30)){err.textContent='Indica cuántas repeticiones hiciste (de 1 a 30).';return}
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){err.textContent='Elige una fecha válida.';return}
+ err.textContent='';
+ const t={id:newId(),key:rmKey(n),n:L?L.n:n.slice(0,80),date:d,kg,r,rm:Math.round(epley(kg,r)*10)/10,created:Date.now()};
+ const prev=store.rm;store.rm=store.rm.concat(t);
+ if(!save()){store.rm=prev;return}
+ const rec=recOf(t.rm);
+ $('rm-kg').value='';$('rm-r').value='';
+ rmChanged();
+ toast(`RM de ${t.n}: ≈ ${nf(t.rm)} kg. Ideal: ${rec.short}`);
+});
+$('rm-f').addEventListener('input',()=>{$('rm-err').textContent=''});
+$('rm-tab').addEventListener('click',e=>{
+ const b=e.target.closest('[data-rmdel]');if(!b)return;
+ const t=store.rm.find(x=>x.id===b.dataset.rmdel);if(!t)return;
+ const prev=store.rm;store.rm=store.rm.filter(x=>x.id!==t.id);
+ if(!save()){store.rm=prev;return}
+ rmChanged();
+ toast('Prueba borrada',{label:'Deshacer',fn:()=>{store.rm=store.rm.concat(t);if(save())rmChanged()}});
+});
+$('rm-goal').addEventListener('change',async e=>{await saveSettings({goal:e.target.value});rmChanged()});
+$('rm-pesos').addEventListener('change',async e=>{await saveSettings({pesos:e.target.value.trim()||'5'});rmChanged()});
+
 /* ejercicios: fichas y añadir a la sesión */
 let libDone='';
-const exFromLib=(x,sets,reps)=>{const g=x.sug,n=sets||g.sets;return{n:x.n,t:!!x.t,sets:Array.from({length:n},()=>x.t?{r:'',kg:str(g.kg||''),mi:str(Math.floor(g.s/60)||''),se:str(g.s%60)}:{r:str(reps||g.r),kg:str(g.kg||''),mi:'',se:''})}};
+const exFromLib=(x,sets,reps)=>{const g=x.sug,n=sets||g.sets,R=x.t?null:recFor(x.n),kg=R&&R.kg?R.kg:g.kg,r=R?(R.fit==='ok'?(reps||R.r):R.r):(reps||g.r);return{n:x.n,t:!!x.t,sets:Array.from({length:n},()=>x.t?{r:'',kg:str(g.kg||''),mi:str(Math.floor(g.s/60)||''),se:str(g.s%60)}:{r:str(r),kg:str(kg||''),mi:'',se:''})}};
 function addToDraft(list){
  if(S.editId&&S.type!=='fuerza'){S.editId=null;S.draft=blank()}
  S.type='fuerza';const D=S.draft;
@@ -1043,6 +1152,7 @@ function addToDraft(list){
 }
 function renderLib(){
  const g=S.lg||'Todos';if(libDone===g)return;libDone=g;
+ renderRm();
  const R=RUTINAS[0];$('rut-l').innerHTML=R.ex.map(id=>LIB.find(x=>x.id===id)).filter(Boolean).map(x=>`<li><a href="#ej-${x.id}">${esc(x.n)}</a></li>`).join('');
  $('lib-g').innerHTML=LIBG.map(x=>`<button type="button" class="chip" data-g="${esc(x)}" aria-pressed="${x===g}">${esc(x)}</button>`).join('');
  $('lib').innerHTML=LIB.filter(x=>g==='Todos'||x.g===g).map(x=>`<article class="card" id="ej-${x.id}">
@@ -1050,11 +1160,14 @@ function renderLib(){
 <div class="poses"><figure>${figSVG(x,x.A,x.n+': posición inicial')}<figcaption>${esc(x.cap?x.cap[0]:'1 · Inicio')}</figcaption></figure><figure>${figSVG(x,x.B,x.n+': posición final')}<figcaption>${esc(x.cap?x.cap[1]:'2 · Final')}</figcaption></figure></div>
 <ol class="stp">${x.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
 <p class="avoid"><b>Evita:</b> ${esc(x.errs.join(', '))}.${x.tip?` ${esc(x.tip)}`:''}</p>
-<div class="cf"><span class="sug">${esc(x.st)}</span><button type="button" class="btn primary sm" data-add="${x.id}">Añadir a mi sesión</button></div>
+${x.t?'':(()=>{const R=recFor(x.n);return R?`<p class="mine"><b>Tu peso ideal:</b> ${esc(R.txt)}</p>`:'<p class="mine mut">Haz la prueba de RM para saber tu peso ideal.</p>'})()}
+<div class="cf"><span class="sug">${esc(x.st)}</span><span class="row" style="margin:0">${x.t?'':`<button type="button" class="btn sm" data-rm="${x.id}">Registrar mi RM</button>`}<button type="button" class="btn primary sm" data-add="${x.id}">Añadir a mi sesión</button></span></div>
 </article>`).join('');
 }
 $('lib-g').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;S.lg=b.dataset.g;renderLib()});
 $('lib').addEventListener('click',e=>{
+ const m=e.target.closest('[data-rm]');
+ if(m){const x=LIB.find(l=>l.id===m.dataset.rm);if(!x)return;$('rm-n').value=x.n;$('rm-err').textContent='';$('rm').scrollIntoView({block:'start'});$('rm-kg').focus();return}
  const b=e.target.closest('[data-add]');if(!b)return;
  const x=LIB.find(l=>l.id===b.dataset.add);if(!x)return;
  addToDraft([exFromLib(x)]);
@@ -1096,7 +1209,7 @@ form.addEventListener('change',e=>{
  const box=t.closest('.ex'),ex=S.draft.ex[+box.dataset.i];if(!ex)return;
  const L=libOf(t.value),toT=!ex.t&&(TIMED.test(t.value)||L&&L.t)&&ex.sets.every(x=>!x.r&&!x.kg);
  if(toT)ex.t=true;
- if(toT||!!box.querySelector('.how')!==!!L){renderEx();calc();saveDraft()}
+ setTimeout(()=>{const a=document.activeElement,x=a&&a.closest&&a.closest('.ex'),sel=a&&a.id?'#'+a.id:x&&a.dataset&&a.dataset.act?`.ex[data-i="${x.dataset.i}"] [data-act="${a.dataset.act}"]`:'';renderEx();calc();saveDraft();const t=sel&&document.querySelector(sel);if(t)t.focus()},0);
 });
 let saving=false;
 form.addEventListener('submit',async e=>{
@@ -1141,7 +1254,7 @@ $('p-ex').addEventListener('change',e=>{S.pex=e.target.value;renderProg(list())}
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 $('bk-open').onclick=()=>{$('bk').hidden=false;$('bk-msg').textContent='';$('bk').scrollIntoView({block:'nearest'})};
 $('bk-close').onclick=()=>{$('bk').hidden=true};
-$('bk-down').onclick=()=>{download(`entreno-copia-${today()}.json`,JSON.stringify({app:'diario-entrenamiento',version:1,exported:new Date().toISOString(),sessions:store.sessions,settings:store.settings},null,1),'application/json');$('bk-msg').textContent=`Copia con ${store.sessions.length} sesiones descargada.`};
+$('bk-down').onclick=()=>{download(`entreno-copia-${today()}.json`,JSON.stringify({app:'diario-entrenamiento',version:1,exported:new Date().toISOString(),sessions:store.sessions,settings:store.settings,rm:store.rm},null,1),'application/json');$('bk-msg').textContent=`Copia con ${store.sessions.length} sesiones descargada.`};
 $('bk-csv').onclick=()=>download(`entreno-historial-${today()}.csv`,csvText(),'text/csv');
 $('bk-file').addEventListener('change',async e=>{
  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
@@ -1149,8 +1262,9 @@ $('bk-file').addEventListener('change',async e=>{
  if(!o||o.app!=='diario-entrenamiento'||!Array.isArray(o.sessions)){$('bk-msg').textContent='Este archivo no es una copia de esta app.';return}
  const cur=new Map(store.sessions.map(x=>[x.id,x]));let added=0,upd=0;
  for(const x of o.sessions){if(!valid(x)||!/^[\w.:@+~-]{1,80}$/.test(x.id))continue;const c=cur.get(x.id);if(!c){cur.set(x.id,x);added++}else if((x.updated||0)>(c.updated||0)){cur.set(x.id,x);upd++}}
- if(!Object.keys(store.settings).length&&o.settings&&typeof o.settings==='object'){store.settings={goalS:num(o.settings.goalS)??DEF.goalS,goalKm:num(o.settings.goalKm)??DEF.goalKm,goalF:num(o.settings.goalF)??DEF.goalF};settings={...DEF,...store.settings};gDirty=false}
- if(commit([...cur.values()]))$('bk-msg').textContent=`Copia restaurada: ${added} sesiones nuevas, ${upd} actualizadas.`;
+ if(!Object.keys(store.settings).length&&o.settings&&typeof o.settings==='object'){store.settings={goalS:num(o.settings.goalS)??DEF.goalS,goalKm:num(o.settings.goalKm)??DEF.goalKm,goalF:num(o.settings.goalF)??DEF.goalF,goal:GOALS[o.settings.goal]?o.settings.goal:'tono',pesos:String(o.settings.pesos??'5').slice(0,60)};settings={...DEF,...store.settings};gDirty=false}
+ let nrm=0;if(Array.isArray(o.rm)){const ids=new Set(store.rm.map(x=>x.id));for(const t of o.rm)if(t&&typeof t.id==='string'&&!ids.has(t.id)&&t.kg>0&&t.r>0&&/^\d{4}-\d{2}-\d{2}$/.test(String(t.date))){store.rm.push({id:t.id,key:String(t.key||rmKey(t.n)),n:String(t.n||'').slice(0,80),date:t.date,kg:+t.kg,r:+t.r,rm:+t.rm||Math.round(epley(+t.kg,+t.r)*10)/10,created:+t.created||0});nrm++}}
+ if(commit([...cur.values()])){libDone='';$('bk-msg').textContent=`Copia restaurada: ${added} sesiones nuevas, ${upd} actualizadas${nrm?`, ${nrm} pruebas de RM`:''}.`}
 });
 
 /* aviso para instalarla */
