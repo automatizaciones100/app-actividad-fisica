@@ -170,6 +170,23 @@ textarea{resize:vertical}
 input[type=file]{padding:9px 10px}
 .imp table{margin-bottom:10px}
 #h-more{margin-top:16px}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:14px}
+.card{border:1.5px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:72px}
+.card h3{font-size:24px}
+.poses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.poses figure{margin:0;background:var(--card);border-radius:12px;padding:4px 4px 8px;text-align:center}
+.poses svg{width:100%;height:auto;display:block}
+.poses figcaption{font-size:13px;font-weight:700;color:var(--mut)}
+.stp{margin:0;padding-left:22px}.stp li{margin-bottom:4px}
+.avoid{font-size:15px;color:var(--mut)}.avoid b{color:var(--ink)}
+.cf{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-top:auto;padding-top:4px}
+.sug{font-weight:700;font-size:15px}
+.how{display:inline-block;font-size:15px;font-weight:600;margin:0 0 10px;text-underline-offset:3px}
+.fl{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.halo{fill:none;stroke:var(--card);stroke-linecap:round;stroke-linejoin:round}
+.far{opacity:.35}.hd{fill:var(--ink)}.torso{fill:var(--ink);stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.db{fill:var(--run)}.flo{stroke:var(--line);stroke-width:1.5}.stepb{fill:light-dark(#cfcac2,#4a4744)}.mat{fill:light-dark(#d9d4cc,#3a3836)}
+.arw{fill:none;stroke:var(--sta);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:3 3}.arh{fill:var(--sta)}
 
 /* progreso */
 .pg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:start}
@@ -204,6 +221,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 
 @media(max-width:900px){.reg,.pg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}.fig .v{font-size:38px}.hero{padding-bottom:22px}.week{margin-bottom:18px}}
+@media(max-width:420px){.tabs .wrap{gap:0}.tabs a{padding:0 9px;font-size:15px}}
 @media(max-width:560px){.imp-g{grid-template-columns:minmax(0,1fr)}.imp .g3>label:first-child{grid-column:1/-1}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.item{grid-template-columns:46px minmax(0,1fr)}.ia{grid-column:2;flex-direction:row;justify-content:flex-start;margin-left:-10px}.lbls span:not(:nth-child(4n)){visibility:hidden}.day{min-height:90px}.day b{font-size:21px}.m{width:20px;height:20px}.m svg{width:14px;height:14px}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -233,6 +251,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     <a href="#registrar" data-v="registrar">Registrar</a>
     <a href="#historial" data-v="historial">Historial</a>
     <a href="#progreso" data-v="progreso">Progreso</a>
+    <a href="#ejercicios" data-v="ejercicios">Ejercicios</a>
   </div>
 </nav>
 <div id="note" class="note" hidden><div class="wrap notein"><span id="note-txt"></span><button type="button" class="btn sm" id="note-act" hidden></button><button type="button" class="x big" id="note-x" aria-label="Cerrar aviso">×</button></div></div>
@@ -354,6 +373,15 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           </div>
         </div>
       </div>
+    </div>
+  </section>
+  <section id="v-ejercicios" class="view" hidden>
+    <div class="wrap">
+      <h2>Ejercicios con mancuernas</h2>
+      <p class="lead">Para hacer en casa con tus mancuernas y el step. Cada ficha muestra la posición de inicio y la final, y con «Añadir a mi sesión» lo anotas en Registrar.</p>
+      <div class="hbar" role="group" aria-label="Filtrar por zona" id="lib-g"></div>
+      <div id="lib" class="lib"></div>
+      <p class="mut" style="margin-top:22px">Guía general de técnica. Si un ejercicio te produce dolor (no el esfuerzo normal), para. Si tienes una lesión o un problema de salud, consulta antes a un profesional.</p>
     </div>
   </section>
 </main>
@@ -484,10 +512,146 @@ function build(){
  return{s:{...base,km,secs:Math.round(secs),min:Math.round(secs/60),kind:KIND[d.rkind]?d.rkind:'rodaje',hr:num(d.rhr),elev:num(d.relev)}};
 }
 
+/* biblioteca de ejercicios con mancuernas: fichas con dibujos de inicio y final */
+const nk=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const LIB=[
+ {id:'sentadilla-goblet',n:'Sentadilla goblet',g:'Piernas',m:'Cuádriceps, glúteos y abdomen',sug:{sets:3,r:10,kg:5},st:'3 series de 10 a 12 con una mancuerna',one:true,
+  A:{torso:0,arm:[25,155],leg:[0,0],db:'v'},
+  B:{torso:40,head:25,arm:[15,165],leg:[80,-25],db:'v',arrow:[24,50,24,70]},
+  steps:['Sujeta una mancuerna en vertical contra el pecho, con las dos manos bajo la cabeza de la pesa.','Pies un poco más abiertos que la cadera y puntas algo hacia fuera.','Baja llevando la cadera atrás y abajo, con el pecho alto, hasta que los muslos queden paralelos al suelo o hasta donde llegues sin molestias.','Empuja el suelo con todo el pie para subir.'],
+  errs:['levantar los talones','dejar que las rodillas se cierren hacia dentro','redondear la espalda']},
+ {id:'peso-muerto-rumano',n:'Peso muerto rumano',al:['Peso muerto rumano con mancuernas'],g:'Piernas',m:'Isquiotibiales, glúteos y espalda baja',sug:{sets:3,r:10,kg:5},st:'3 series de 10 a 12, una mancuerna en cada mano',
+  A:{torso:0,arm:[0,0],leg:[0,0],db:'end'},
+  B:{torso:62,head:58,arm:[-12,-12],leg:[35,-3],db:'end',arrow:[34,50,20,50]},
+  steps:['De pie, con una mancuerna en cada mano delante de los muslos.','Dobla un poco las rodillas y mantenlas así todo el ejercicio.','Lleva la cadera hacia atrás y baja las pesas rozando las piernas, con la espalda recta, hasta notar tensión detrás de los muslos.','Sube empujando la cadera hacia delante y apretando los glúteos.'],
+  errs:['redondear la espalda','doblar mucho las rodillas, como en una sentadilla','alejar las pesas de las piernas']},
+ {id:'zancada-atras',n:'Zancada hacia atrás',al:['Zancadas','Zancada','Zancada atrás'],g:'Piernas',m:'Cuádriceps y glúteos',sug:{sets:3,r:8,kg:5},st:'3 series de 8 a 10 con cada pierna',
+  A:{torso:0,arm:[0,0],leg:[0,0],db:'end'},
+  B:{torso:4,arm:[0,0],leg:[80,0],leg2:[-20,-75],foot2:[5,2.5],at:[64,91],db:'end',arrow:[84,52,84,70]},
+  steps:['De pie, con una mancuerna en cada mano a los lados.','Da un paso largo hacia atrás y baja hasta que la rodilla de atrás casi toque el suelo.','La rodilla de delante queda encima del tobillo y el torso erguido.','Empuja con el talón de delante para volver a la posición inicial.'],
+  errs:['que la rodilla de delante se vaya hacia dentro','inclinar el torso hacia delante','dar un paso demasiado corto']},
+ {id:'subida-step',n:'Subida al step',al:['Step up','Subida al cajón'],g:'Piernas',m:'Cuádriceps y glúteos',sug:{sets:3,r:10,kg:5},st:'3 series de 10 con cada pierna',
+  step:[48,85.5,36,8.5],
+  A:{torso:12,head:8,arm:[0,0],leg:[55,-12],leg2:[-10,-10],anchor:'a2',at:[34,91],db:'end'},
+  B:{torso:0,arm:[0,0],leg:[0,0],anchor:'a',at:[58,82.5],db:'end',arrow:[32,80,32,62]},
+  steps:['Pon un pie entero sobre el step, con una mancuerna en cada mano.','Empuja con esa pierna para subir hasta quedar de pie encima, sin impulsarte con la de abajo.','Baja despacio con la misma pierna y repite.','Antes de empezar, comprueba que el step no se mueve.'],
+  errs:['impulsarse con el pie de abajo','apoyar solo la punta del pie en el step']},
+ {id:'puente-gluteo',n:'Puente de glúteo',al:['Puente de gluteos','Glute bridge'],g:'Piernas',m:'Glúteos e isquiotibiales',sug:{sets:3,r:12,kg:5},st:'3 series de 12 a 15 con una mancuerna sobre la cadera',one:true,mat:true,
+  A:{torso:-90,head:-85,arm:[90,90],leg:[150,10],anchor:'hp',at:[62,88.5],db:'end',dbAt:['hp',0,-7]},
+  B:{torso:-110,head:-85,arm:[110,110],leg:[115,-12],anchor:'n',at:[36,88.5],db:'end',dbAt:['hp',0,-7],arrow:[67,92,67,80]},
+  steps:['Túmbate boca arriba con las rodillas dobladas y los pies apoyados en el suelo.','Sujeta una mancuerna sobre la cadera con las dos manos.','Sube la cadera apretando los glúteos hasta formar una línea recta de los hombros a las rodillas.','Aguanta un segundo arriba y baja despacio.'],
+  errs:['arquear la zona lumbar en lugar de usar los glúteos','empujar con las puntas en vez de con los talones']},
+ {id:'elevacion-talones',n:'Elevación de talones en el step',al:['Elevación de gemelos','Elevacion de talones','Gemelos'],g:'Piernas',m:'Gemelos',sug:{sets:3,r:15,kg:5},st:'3 series de 15, con o sin mancuernas',
+  step:[56,85.5,30,8.5],
+  A:{torso:0,arm:[0,0],leg:[0,0],foot:[7,-3],anchor:'t',at:[60,83],db:'end'},
+  B:{torso:0,arm:[0,0],leg:[0,0],foot:[6,4],anchor:'t',at:[60,83],db:'end',arrow:[40,84,40,70]},
+  steps:['Ponte con la parte delantera de los pies en el borde del step y los talones fuera.','Baja los talones despacio por debajo del nivel del step.','Sube de puntillas lo más alto que puedas y aguanta un segundo.','Si lo necesitas, apoya una mano en la pared para mantener el equilibrio.'],
+  errs:['rebotar abajo','doblar las rodillas']},
+ {id:'remo-inclinado',n:'Remo inclinado con mancuernas',al:['Remo con mancuerna','Remo con mancuernas','Remo inclinado'],g:'Espalda',m:'Dorsales, romboides y bíceps',sug:{sets:3,r:10,kg:5},st:'3 series de 10 a 12',
+  A:{torso:50,head:55,arm:[0,0],leg:[25,-10],at:[52,91],db:'end'},
+  B:{torso:50,head:55,arm:[-60,0],leg:[25,-10],at:[52,91],db:'end',arrow:[78,52,66,46]},
+  steps:['Inclina el torso hacia delante desde la cadera, con la espalda recta y las rodillas algo dobladas.','Deja colgar los brazos con una mancuerna en cada mano.','Lleva los codos hacia atrás, cerca del cuerpo, hasta que las pesas lleguen a la cintura.','Baja despacio hasta estirar los brazos.'],
+  errs:['encoger los hombros','tirar con impulso del cuerpo','redondear la espalda'],
+  tip:'Si te molesta la espalda, apoya una mano en una silla y hazlo con un brazo cada vez.'},
+ {id:'press-suelo',n:'Press de pecho en el suelo',al:['Press de banca','Press de pecho','Floor press'],g:'Pecho',m:'Pectorales, tríceps y hombros',sug:{sets:3,r:10,kg:5},st:'3 series de 10 a 12',mat:true,
+  A:{torso:-90,head:-85,arm:[0,180,4,14],leg:[150,10],anchor:'hp',at:[62,88.5],db:'end'},
+  B:{torso:-90,head:-85,arm:[180,180],leg:[150,10],anchor:'hp',at:[62,88.5],db:'end',arrow:[50,80,50,62]},
+  steps:['Túmbate boca arriba con las rodillas dobladas y una mancuerna en cada mano.','Apoya los codos en el suelo, a unos 45° del cuerpo, con los antebrazos verticales.','Empuja las pesas hacia arriba hasta estirar los brazos, sin chocarlas.','Baja despacio hasta que los codos rocen el suelo.'],
+  errs:['abrir los codos en cruz, a 90° del cuerpo','arquear mucho la espalda'],
+  tip:'Si el step es largo y estable, puedes hacerlo tumbado encima para bajar un poco más.'},
+ {id:'press-hombros',n:'Press de hombros de pie',al:['Press militar','Press de hombros'],g:'Hombros',m:'Hombros y tríceps',sug:{sets:3,r:10,kg:5},st:'3 series de 8 a 12',view:'front',
+  A:{arm:[80,180],db:'h'},
+  B:{arm:[165,175],db:'h',arrow:[90,24,90,6]},
+  steps:['De pie, con las mancuernas a la altura de los hombros y las palmas hacia delante.','Aprieta glúteos y abdomen para no arquear la espalda.','Empuja hacia arriba hasta estirar los brazos sobre la cabeza.','Baja con control hasta los hombros.'],
+  errs:['arquear la zona lumbar','bajar solo a medias']},
+ {id:'elevaciones-laterales',n:'Elevaciones laterales',al:['Elevacion lateral','Vuelos laterales'],g:'Hombros',m:'Hombros (deltoides)',sug:{sets:3,r:12,kg:5},st:'3 series de 12 a 15',view:'front',
+  A:{arm:[8,8],db:'end'},
+  B:{arm:[88,95],db:'end',arrow:[76,64,92,48,92,38]},
+  steps:['De pie, con una mancuerna en cada mano a los lados y los codos un poco doblados.','Sube los brazos hacia los lados hasta la altura de los hombros, no más arriba.','Baja despacio, en dos o tres segundos.'],
+  errs:['balancear el cuerpo para subir','subir los hombros hacia las orejas'],
+  tip:'Es normal que 5 kg cuesten aquí: si pierdes la técnica, haz menos repeticiones o usa menos peso.'},
+ {id:'curl-biceps',n:'Curl de bíceps',al:['Curl biceps','Curl con mancuernas'],g:'Brazos',m:'Bíceps',sug:{sets:3,r:10,kg:5},st:'3 series de 10 a 12',
+  A:{torso:0,arm:[0,0],leg:[0,0],db:'end'},
+  B:{torso:0,arm:[0,160],leg:[0,0],db:'end',arrow:[68,66,76,54,66,42]},
+  steps:['De pie, con una mancuerna en cada mano y las palmas hacia delante.','Pega los codos a los costados.','Dobla los codos para subir las pesas hacia los hombros.','Baja hasta estirar los brazos del todo.'],
+  errs:['mover los codos hacia delante','balancearte para subir la pesa']},
+ {id:'extension-triceps',n:'Extensión de tríceps sobre la cabeza',al:['Extensión de tríceps','Extension de triceps','Triceps sobre la cabeza'],g:'Brazos',m:'Tríceps',sug:{sets:3,r:10,kg:5},st:'3 series de 10 a 12 con una mancuerna',one:true,
+  A:{torso:0,arm:[175,-35],leg:[0,0],db:'v',back:true},
+  B:{torso:0,arm:[178,178],leg:[0,0],db:'v',arrow:[66,24,66,6]},
+  steps:['Sujeta una mancuerna con las dos manos por encima de la cabeza.','Baja la pesa por detrás de la cabeza doblando solo los codos.','Mantén los codos apuntando hacia arriba y cerca de la cabeza.','Estira los brazos para volver arriba.'],
+  errs:['abrir los codos hacia los lados','arquear la espalda'],
+  tip:'También puedes hacerlo sentado en el step.'},
+ {id:'caminata-granjero',n:'Caminata del granjero',al:['Farmer walk','Paseo del granjero'],g:'Cuerpo completo',m:'Agarre, abdomen y espalda alta',sug:{sets:3,s:45,kg:5},st:'3 series de 30 a 60 segundos',t:true,
+  A:{torso:0,arm:[0,0],leg:[0,0],db:'end'},
+  B:{torso:2,arm:[0,0],leg:[22,5],leg2:[-18,-8],at:[60,91],db:'end',arrow:[74,40,90,40]},
+  steps:['Coge una mancuerna en cada mano, con los brazos estirados a los lados.','Lleva los hombros atrás y abajo y aprieta el abdomen.','Camina erguido con pasos cortos, sin inclinarte hacia ningún lado.'],
+  errs:['inclinarse hacia un lado','encoger los hombros','mirar al suelo']}
+];
+const LIBIX=new Map();for(const x of LIB)for(const a of[x.n,...(x.al||[])])LIBIX.set(nk(a),x);
+const libOf=v=>LIBIX.get(nk(v));
+const LIBG=['Todos',...new Set(LIB.map(x=>x.g))];
+
+/* dibujo: figura de perfil (o de frente) con articulaciones calculadas a partir de ángulos */
+const rad=d=>d*Math.PI/180,dn=(d,l)=>[Math.sin(rad(d))*l,Math.cos(rad(d))*l],up=(d,l)=>[Math.sin(rad(d))*l,-Math.cos(rad(d))*l];
+const ad=(p,v)=>[p[0]+v[0],p[1]+v[1]];
+const pf=p=>p[0].toFixed(1)+','+p[1].toFixed(1);
+const ln=(pts,w,halo)=>{const P=pts.map(pf).join(' ');return(halo?`<polyline class="halo" stroke-width="${w+3}" points="${P}"/>`:'')+`<polyline class="fl" stroke-width="${w}" points="${P}"/>`};
+function sidePose(P){
+ const hp=[0,0],n=up(P.torso,26),hd=ad(n,up(P.head??P.torso,9));
+ const arm=A=>{const e=ad(n,dn(A[0],A[2]??15));return{e,w:ad(e,dn(A[1],A[3]??14))}};
+ const leg=(L,f)=>{const k=ad(hp,dn(L[0],20)),a=ad(k,dn(L[1],20));return{k,a,t:ad(a,f||[7,0])}};
+ const a1=arm(P.arm),a2=arm(P.arm2||P.arm),l1=leg(P.leg,P.foot),l2=leg(P.leg2||P.leg,P.foot2||P.foot);
+ const J={hp,n,hd,e:a1.e,w:a1.w,e2:a2.e,w2:a2.w,k:l1.k,a:l1.a,t:l1.t,k2:l2.k,a2:l2.a,t2:l2.t};
+ const ref=J[P.anchor||'a'],at=P.at||[50,91],dx=at[0]-ref[0],dy=at[1]-ref[1];
+ for(const k in J)J[k]=[J[k][0]+dx,J[k][1]+dy];
+ const off=(p,same)=>same?[p[0]-2.5,p[1]]:p;
+ J.sameA=!P.arm2;J.sameL=!P.leg2&&!P.foot2;
+ return J;
+}
+function dbAt(p,kind){
+ const [x,y]=p;
+ if(kind==='v')return`<g class="db"><rect x="${(x-1.2).toFixed(1)}" y="${(y-6).toFixed(1)}" width="2.4" height="12" rx="1"/><rect x="${(x-4.5).toFixed(1)}" y="${(y-9.5).toFixed(1)}" width="9" height="4.5" rx="1.2"/><rect x="${(x-4.5).toFixed(1)}" y="${(y+5).toFixed(1)}" width="9" height="4.5" rx="1.2"/></g>`;
+ if(kind==='h')return`<g class="db"><rect x="${(x-6).toFixed(1)}" y="${(y-1.2).toFixed(1)}" width="12" height="2.4" rx="1"/><rect x="${(x-9.5).toFixed(1)}" y="${(y-4.5).toFixed(1)}" width="4.5" height="9" rx="1.2"/><rect x="${(x+5).toFixed(1)}" y="${(y-4.5).toFixed(1)}" width="4.5" height="9" rx="1.2"/></g>`;
+ const r=4.3,pts=[0,1,2,3,4,5].map(i=>pf([x+r*Math.cos(rad(60*i)),y+r*Math.sin(rad(60*i))])).join(' ');
+ return`<polygon class="db" points="${pts}"/>`;
+}
+function arrowSVG(a){
+ if(!a)return'';
+ const q=a.length===6,[x1,y1]=a,[x2,y2]=q?[a[4],a[5]]:[a[2],a[3]],[cx,cy]=q?[a[2],a[3]]:[x1,y1];
+ const ang=Math.atan2(y2-cy,x2-cx),h=4.5,p1=[x2-h*Math.cos(ang-0.5),y2-h*Math.sin(ang-0.5)],p2=[x2-h*Math.cos(ang+0.5),y2-h*Math.sin(ang+0.5)];
+ return`<path class="arw" d="M${x1} ${y1} ${q?`Q${cx} ${cy} `:'L'}${x2} ${y2}"/><polygon class="arh" points="${pf([x2,y2])} ${pf(p1)} ${pf(p2)}"/>`;
+}
+function figSide(x,P){
+ const J=sidePose(P),s=2.5,fa=J.sameA?-s:0,fl=J.sameL?-s:0,sh=(p,d)=>[p[0]+d,p[1]];
+ let o='';
+ if(x.mat)o+=`<rect class="mat" x="10" y="94" width="84" height="2.5" rx="1.2"/>`;
+ if(x.step)o+=`<rect class="stepb" x="${x.step[0]}" y="${x.step[1]}" width="${x.step[2]}" height="${x.step[3]}" rx="2"/>`;
+ o+=`<line class="flo" x1="4" y1="94" x2="96" y2="94"/>`;
+ o+=`<g class="far">${ln([J.hp,J.k2,J.a2].map(p=>sh(p,fl)),7.5)}${ln([J.a2,J.t2].map(p=>sh(p,fl)),5)}${ln([J.n,J.e2,J.w2].map(p=>sh(p,fa)),6)}${P.db&&!x.one&&!P.dbAt?dbAt(sh(J.w2,fa),P.db):''}</g>`;
+ const armDb=ln([J.n,J.e,J.w],6,true)+(P.db?dbAt(P.dbAt?[J[P.dbAt[0]][0]+P.dbAt[1],J[P.dbAt[0]][1]+P.dbAt[2]]:J.w,P.db):'');
+ if(P.back)o+=armDb;
+ o+=ln([J.hp,J.n],10)+`<circle class="hd" cx="${J.hd[0].toFixed(1)}" cy="${J.hd[1].toFixed(1)}" r="6.5"/>`;
+ o+=ln([J.hp,J.k,J.a],7.5,true)+ln([J.a,J.t],5);
+ if(!P.back)o+=armDb;
+ return o+arrowSVG(P.arrow);
+}
+function figFront(x,P){
+ const sR=[61,28],sL=[39,28],hR=[55.5,52],hL=[44.5,52];
+ const arm=(s,m)=>{const e=ad(s,[m*Math.sin(rad(P.arm[0]))*15,Math.cos(rad(P.arm[0]))*15]);return[s,e,ad(e,[m*Math.sin(rad(P.arm[1]))*14,Math.cos(rad(P.arm[1]))*14])]};
+ const R=arm(sR,1),L=arm(sL,-1);
+ let o=`<line class="flo" x1="4" y1="94" x2="96" y2="94"/>`;
+ o+=`<polygon class="torso" points="${[sL,sR,hR,hL].map(pf).join(' ')}"/>`+ln([[50,24],[50,29]],6)+`<circle class="hd" cx="50" cy="16" r="6.5"/>`;
+ o+=ln([hR,[56.5,71.5],[57,91]],7.5)+ln([[57,91],[61.5,92]],5)+ln([hL,[43.5,71.5],[43,91]],7.5)+ln([[43,91],[38.5,92]],5);
+ o+=ln(R,6,true)+ln(L,6,true);
+ if(P.db)o+=dbAt(R[2],P.db)+dbAt(L[2],P.db);
+ return o+arrowSVG(P.arrow);
+}
+const figSVG=(x,P,label)=>`<svg viewBox="0 -16 100 114" role="img" aria-label="${esc(label)}">${(x.view==='front'?figFront:figSide)(x,P)}</svg>`;
+
 /* formulario */
 const FUERZA=`<div class="timer"><span class="tl">Descanso</span><output id="rest-out" aria-live="polite">—</output><button type="button" class="btn sm ghost" id="rest-stop">Parar</button><div class="presets">${[60,90,120,180].map(s=>`<button type="button" class="btn sm" data-rest="${s}">${hms(s)}</button>`).join('')}</div></div>
 <div id="ex-list"></div>
-<div class="row"><button type="button" class="btn" data-act="ex-add">Añadir ejercicio</button><button type="button" class="btn ghost" data-act="ex-copy">Copiar ejercicios de la última sesión</button></div>
+<div class="row"><button type="button" class="btn" data-act="ex-add">Añadir ejercicio</button><button type="button" class="btn ghost" data-act="ex-copy">Copiar ejercicios de la última sesión</button><a class="btn ghost" href="#ejercicios">Ver ejercicios con mancuernas</a></div>
 <p class="calc" id="calc"></p>`;
 const ESC=`<div class="seg" role="group" aria-label="Dónde subiste"><button type="button" data-mode="edificio">Edificio</button><button type="button" data-mode="maquina">Máquina escaladora</button><button type="button" data-mode="cinta">Cinta inclinada</button></div>
 <div class="g3" id="s-ci">
@@ -529,6 +693,7 @@ function renderEx(){
  const L=$('ex-list');if(!L)return;
  L.innerHTML=S.draft.ex.map((e,i)=>`<fieldset class="ex" data-i="${i}">
 <div class="exh"><input id="ex-${i}-n" data-f="n" list="ex-presets" placeholder="Ejercicio, p. ej. Sentadilla" value="${esc(e.n)}" aria-label="Ejercicio ${i+1}" autocomplete="off"><button type="button" class="x" data-act="ex-del">Quitar</button></div>
+${libOf(e.n)?`<a class="how" href="#ej-${libOf(e.n).id}">Ver cómo se hace</a>`:''}
 <div class="seg sm" role="group" aria-label="Medir el ejercicio ${i+1} por"><button type="button" data-act="by-reps" aria-pressed="${!e.t}">Repeticiones</button><button type="button" data-act="by-time" aria-pressed="${!!e.t}">Tiempo</button></div>
 <div class="sh${e.t?' t':''}"><span>Serie</span>${e.t?'<span>Minutos</span><span>Segundos</span>':'<span>Repeticiones</span>'}<span>Kilos</span><span></span></div>
 ${e.sets.map((x,j)=>`<div class="set${e.t?' t':''}"><span class="sn">${j+1}</span>${e.t?`<input id="ex-${i}-${j}-mi" data-f="mi" data-j="${j}" inputmode="numeric" value="${esc(x.mi)}" placeholder="1" aria-label="Minutos, serie ${j+1}"><input id="ex-${i}-${j}-se" data-f="se" data-j="${j}" inputmode="numeric" value="${esc(x.se)}" placeholder="30" aria-label="Segundos, serie ${j+1}">`:`<input id="ex-${i}-${j}-r" data-f="r" data-j="${j}" inputmode="numeric" value="${esc(x.r)}" placeholder="8" aria-label="Repeticiones, serie ${j+1}">`}<input id="ex-${i}-${j}-kg" data-f="kg" data-j="${j}" inputmode="decimal" value="${esc(x.kg)}" placeholder="—" aria-label="Kilos, serie ${j+1}"><button type="button" class="x big" data-act="set-del" data-j="${j}" aria-label="Quitar serie ${j+1}">×</button></div>`).join('')}
@@ -676,16 +841,17 @@ function draw(){
  renderHero(L);renderRecent(L);
  if(S.view==='historial')renderHist(L);
  if(S.view==='progreso')renderProg(L);
- const names=[...new Set([...PRESETS,...L.flatMap(s=>(s.ex||[]).map(e=>String(e.n||'').trim())).filter(Boolean)])];
+ const names=[...new Set([...PRESETS,...LIB.map(x=>x.n),...L.flatMap(s=>(s.ex||[]).map(e=>String(e.n||'').trim())).filter(Boolean)])];
  const dl=names.map(n=>`<option value="${esc(n)}"></option>`).join('');
  if($('ex-presets').dataset.o!==dl){$('ex-presets').innerHTML=dl;$('ex-presets').dataset.o=dl}
 }
-const VIEWS=['registrar','historial','progreso'];
+const VIEWS=['registrar','historial','progreso','ejercicios'];
 function route(){
- const h=location.hash.slice(1);S.view=VIEWS.includes(h)?h:'registrar';
+ const h=location.hash.slice(1);S.view=VIEWS.includes(h)?h:/^ej-[a-z-]+$/.test(h)?'ejercicios':'registrar';
  for(const v of VIEWS)$('v-'+v).hidden=v!==S.view;
  for(const a of document.querySelectorAll('.tabs a'))a.dataset.v===S.view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  render();
+ if(S.view==='ejercicios'){renderLib();if(h.startsWith('ej-'))requestAnimationFrame(()=>{const c=document.getElementById(h);if(c)c.scrollIntoView({block:'start'})})}
 }
 function go(v){if(location.hash!=='#'+v)location.hash=v;else route();$('tabs').scrollIntoView({block:'start'})}
 
@@ -819,6 +985,33 @@ $('imp-file').addEventListener('change',async e=>{
 $('imp-range').onchange=$('imp-unit').onchange=()=>{if(impText&&!importing)parseImport()};
 $('imp-prev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='imp-go')runImport();else if(b.id==='imp-cancel')impReset()});
 
+/* ejercicios: fichas y añadir a la sesión */
+let libDone='';
+function renderLib(){
+ const g=S.lg||'Todos';if(libDone===g)return;libDone=g;
+ $('lib-g').innerHTML=LIBG.map(x=>`<button type="button" class="chip" data-g="${esc(x)}" aria-pressed="${x===g}">${esc(x)}</button>`).join('');
+ $('lib').innerHTML=LIB.filter(x=>g==='Todos'||x.g===g).map(x=>`<article class="card" id="ej-${x.id}">
+<div><h3>${esc(x.n)}</h3><span class="mut">${esc(x.m)}</span></div>
+<div class="poses"><figure>${figSVG(x,x.A,x.n+': posición inicial')}<figcaption>1 · Inicio</figcaption></figure><figure>${figSVG(x,x.B,x.n+': posición final')}<figcaption>2 · Final</figcaption></figure></div>
+<ol class="stp">${x.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
+<p class="avoid"><b>Evita:</b> ${esc(x.errs.join(', '))}.${x.tip?` ${esc(x.tip)}`:''}</p>
+<div class="cf"><span class="sug">${esc(x.st)}</span><button type="button" class="btn primary sm" data-add="${x.id}">Añadir a mi sesión</button></div>
+</article>`).join('');
+}
+$('lib-g').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;S.lg=b.dataset.g;renderLib()});
+$('lib').addEventListener('click',e=>{
+ const b=e.target.closest('[data-add]');if(!b)return;
+ const x=LIB.find(l=>l.id===b.dataset.add);if(!x)return;
+ if(S.editId&&S.type!=='fuerza'){S.editId=null;S.draft=blank()}
+ S.type='fuerza';
+ const g=x.sug,set=()=>x.t?{r:'',kg:str(g.kg||''),mi:str(Math.floor(g.s/60)||''),se:str(g.s%60)}:{r:str(g.r),kg:str(g.kg||''),mi:'',se:''};
+ const ex={n:x.n,t:!!x.t,sets:Array.from({length:g.sets},set)};
+ const D=S.draft,i=D.ex.findIndex(e=>!String(e.n||'').trim()&&e.sets.every(s=>!s.r&&!s.kg&&!s.mi&&!s.se));
+ if(i>=0)D.ex[i]=ex;else D.ex.push(ex);
+ go('registrar');renderForm();
+ toast(`${x.n} añadido: ajusta series y kilos a lo que hagas`);
+});
+
 /* eventos */
 addEventListener('hashchange',route);
 document.querySelector('.types').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b||b.disabled||b.dataset.t===S.type)return;S.type=b.dataset.t;renderForm()});
@@ -846,8 +1039,10 @@ form.addEventListener('click',e=>{
 });
 form.addEventListener('change',e=>{
  const t=e.target;if(t.dataset.f!=='n')return;
- const ex=S.draft.ex[+t.closest('.ex').dataset.i];
- if(ex&&!ex.t&&TIMED.test(t.value)&&ex.sets.every(x=>!x.r&&!x.kg)){ex.t=true;renderEx();calc();saveDraft()}
+ const box=t.closest('.ex'),ex=S.draft.ex[+box.dataset.i];if(!ex)return;
+ const L=libOf(t.value),toT=!ex.t&&(TIMED.test(t.value)||L&&L.t)&&ex.sets.every(x=>!x.r&&!x.kg);
+ if(toT)ex.t=true;
+ if(toT||!!box.querySelector('.how')!==!!L){renderEx();calc();saveDraft()}
 });
 let saving=false;
 form.addEventListener('submit',async e=>{
