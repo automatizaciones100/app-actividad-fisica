@@ -1,5 +1,5 @@
 // Guarda la app para que abra sin conexión. Sube el número de V al publicar cambios.
-const V = 'entreno-v24', FONTS = 'entreno-fuentes';
+const V = 'entreno-v25', FONTS = 'entreno-fuentes';
 const CORE = ['./', 'index.html', 'privacidad.html', 'manifest.webmanifest', 'strava/connect-orange.svg', 'strava/compatible-black.svg', 'strava/compatible-white.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
