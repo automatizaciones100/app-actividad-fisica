@@ -332,10 +332,20 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .svmsg{background:var(--acc);color:#1a1404;border-radius:12px;padding:10px 14px;font-weight:600;margin:8px 0}
 .svok{background:var(--bg);border:2px solid var(--str);border-radius:12px;padding:12px 14px;margin:8px 0 14px}
 .svfoot{margin-top:18px;font-size:14px;color:var(--mut)}.svfoot a{color:inherit}
+.figs.rings{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px;text-align:center}
+.rings .fig{display:grid;justify-items:center;gap:2px}
+.rgw{position:relative;width:min(100%,92px);aspect-ratio:1}.rgw svg{width:100%;height:100%;display:block}
+.rgw .v{position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(22px,3vw,30px)/1 var(--fc);margin:0}
+.rg circle{fill:none;stroke-width:7}.rg .rt{stroke:rgba(255,255,255,.25)}.rg .ra{stroke:var(--acc);stroke-linecap:round}
+.rings .fig .k{font-size:15px;margin-top:4px}.rings .fig .u{font-size:13.5px;line-height:1.25}.rings .fig .u.met{color:var(--acc);font-weight:700}
+.hth{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;text-decoration:none}.hth svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:10px}
+.mst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:2px 0}.mst div{background:var(--card);border-radius:12px;padding:8px 10px}.mst b{display:block;font:700 24px/1.1 var(--fc)}.mst span{font-size:13px;color:var(--mut)}
+.qk button{flex-direction:row;justify-content:center;gap:8px;min-height:58px;padding:8px 6px;font-size:19px}.qk button small{display:none}
 .svc{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:14px;display:grid;gap:6px}
 .svc .svhh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .svc .svhh a{font-weight:700}
-.svc .svs{margin-top:4px}
+.svc .svs{margin-top:4px}.svc .svs p{display:none}.svc .svs b{font-size:15px}
+@media(max-width:560px){.figs.rings{gap:8px 8px}.rings .fig .k{font-size:14px}.rings .fig .u{font-size:12.5px}.mst{gap:6px}.mst div{padding:6px 8px}.mst b{font-size:21px}.mst span{font-size:12px}.qk button{font-size:17px;gap:6px}}
 .bkp{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;display:grid;gap:8px;justify-items:start}
 @media(max-width:560px){.svf{grid-template-columns:repeat(2,minmax(0,1fr))}.svf b{font-size:26px}.sv{padding:14px}}
 @media(max-width:900px){.reg,.pg,.home{grid-template-columns:minmax(0,1fr)}}
@@ -384,7 +394,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     <div class="hrow"><h1>Esta semana</h1><span id="streak" class="pill" hidden></span></div>
     <p id="wk-range" class="sub">&nbsp;</p>
     <div id="week" class="week" aria-label="Días de esta semana"></div>
-    <div id="figs" class="figs"></div>
+    <div id="figs" class="figs rings"></div>
   </div>
 </div>
     <div class="wrap home">
@@ -607,7 +617,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 /* Protege tus datos al estrenar una versión: antes de que arranque la app guarda una copia exacta
    de lo que hay en este dispositivo. Si la app falla al abrir, deja tus datos como estaban. */
 (()=>{
- const LS='diario-entreno-v1',LSB='diario-entreno-version',LSC='diario-entreno-copia-previa',BUILD='21';
+ const LS='diario-entreno-v1',LSB='diario-entreno-version',LSC='diario-entreno-copia-previa',BUILD='22';
  let raw=null;try{raw=localStorage.getItem(LS)}catch{}
  try{const prev=localStorage.getItem(LSB);if(prev!==BUILD){if(raw!=null)localStorage.setItem(LSC,JSON.stringify({motivo:'al estrenar la versión nueva',de:prev||'anterior',a:BUILD,fecha:Date.now(),datos:raw}));localStorage.setItem(LSB,BUILD)}}catch{}
  const A=window.__arranque={ok:false};
@@ -1224,7 +1234,9 @@ function renderHero(L){
   {k:'Running',v:nf(km,1),u:`km de ${nf(G.goalKm)} · ${runs.length} salida${runs.length===1?'':'s'}`,a:km,g:G.goalKm},
   {k:'Escaleras',v:nf(es,0),u:`escalones de ${nf(G.goalE,0)} · ≈ ${nf(es*STEPM,0)} m`,a:es,g:G.goalE},
   {k:'Fuerza',v:nf(v/1000,1),u:`toneladas · ${fz.length} sesión${fz.length===1?'':'es'}`,a:0,g:0}];
- $('figs').innerHTML=F.map(f=>`<div class="fig"><div class="k">${f.k}</div><div class="v">${f.v}</div><div class="u">${f.u}</div>${f.g>0?`<div class="bar"><i style="width:${Math.min(100,f.a/f.g*100)}%"></i></div>${f.a>=f.g?'<div class="ok">Meta cumplida</div>':''}`:''}</div>`).join('');
+ F[0].s=`de ${nf(G.goalS,0)}`;F[1].s=`km de ${nf(G.goalKm)}`;F[2].s=`de ${nf(G.goalE,0)}`;F[3].s='toneladas';
+ const ring=(a,g)=>{const r=26,c=2*Math.PI*r,p=g>0?Math.min(1,a/g):0;return `<svg class="rg" viewBox="0 0 64 64" aria-hidden="true"><circle class="rt" cx="32" cy="32" r="${r}"/>${p>0?`<circle class="ra" cx="32" cy="32" r="${r}" stroke-dasharray="${(p*c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 32 32)"/>`:''}</svg>`};
+ $('figs').innerHTML=F.map(f=>{const met=f.g>0&&f.a>=f.g;return `<div class="fig" role="group" aria-label="${esc(`${f.k}: ${f.v} ${f.u}${met?'. Meta cumplida':''}`)}"><div class="rgw" aria-hidden="true">${ring(f.a,f.g)}<b class="v">${f.v}</b></div><div class="k" aria-hidden="true">${f.k}</div><div class="u${met?' met':''}" aria-hidden="true">${met?'✓ meta cumplida':f.s}</div></div>`}).join('');
  $('wk-range').textContent=`${m0.getDate()} ${MES[m0.getMonth()]} – ${sun.getDate()} ${MES[sun.getMonth()]} · `+(wk.length?`${nf(mn,0)} min de actividad${sum(wk,s=>s.kcal)?` · ${nf(sum(wk,s=>s.kcal),0)} kcal`:''}`:'aún sin sesiones: registra la primera');
  const n=streak(L);$('streak').hidden=!n;$('streak').textContent=`Racha: ${n} semana${n===1?'':'s'} cumpliendo tu meta`;
 }
@@ -1249,7 +1261,7 @@ function renderHist(L){
   return `<h3 class="month">${MESL[m-1][0].toUpperCase()+MESL[m-1].slice(1)} ${y}<span>${ss.length} sesión${ss.length===1?'':'es'} · ${nf(sum(ss,mins)/60,1)} h</span></h3>`+ss.map(s=>itemHTML(s)).join('')}).join('')+(F.length>S.hn?`<button type="button" class="btn" id="h-more">Mostrar más (${F.length-S.hn} restantes)</button>`:'');
 }
 function renderRecent(L){
- $('recent').innerHTML=L.length?L.slice(0,4).map(s=>itemHTML(s,true)).join(''):'<p class="mut">Aquí verás tus sesiones más recientes en cuanto guardes la primera.</p>';
+ $('recent').innerHTML=L.length?L.slice(0,3).map(s=>itemHTML(s,true)).join(''):'<p class="mut">Aquí verás tus sesiones más recientes en cuanto guardes la primera.</p>';
  $('recent-all').hidden=L.length<=4;
 }
 
@@ -1783,7 +1795,7 @@ function renderToday(){
  const last={};for(const s of list())if(s.type==='fuerza')for(const e of s.ex||[]){const k=rmKey(e.n);if(!last[k]||s.date>last[k])last[k]=s.date}
  const when=R=>R.ex.map(id=>last[id]||'').sort().pop()||'';
  const hard=svHard(),R=RUTINAS.filter(x=>x.id!=='gym-piernas'&&!(hard&&SV_LEGR.has(x.id))).sort((a,b)=>when(a).localeCompare(when(b)))[0],w=when(R),lv=(lsRead(LSL)||{})[R.id]||3;
- el.innerHTML=`<span class="mut">Entreno sugerido para hoy</span><h3>${esc(R.n)}</h3><p class="mut">${R.ex.length} ejercicios · nivel ${['I','II','III'][lv-3]||'I'} (${lv} series) · ${R.rest} s de descanso. ${w?`Hiciste ejercicios de esta rutina ${sayAgo(w)}.`:'Aún no la has hecho.'}</p>${hard?`<p class="svadj">Ajustada con Strava: ${svDay(hard)===today()?'hoy':'ayer'} hiciste ${esc(svHardTxt(hard))}, así que hoy toca tren superior.</p>`:''}<div class="actions"><button type="button" class="btn primary" data-today="${R.id}">Empezar ahora</button><a class="btn ghost" href="#ejercicios">Elegir otra rutina</a></div>`;
+ el.innerHTML=`<span class="mut">Entreno sugerido para hoy</span><h3>${esc(R.n)}</h3><a class="hth" href="#rutina-${R.id}" aria-label="Ver los ejercicios de la rutina">${rutEx(R).slice(0,6).map(x=>thumb(x,true)).join('')}</a><p class="mut">${R.ex.length} ejercicios · nivel ${['I','II','III'][lv-3]||'I'} (${lv} series) · ${R.rest} s de descanso · ${w?`la hiciste ${sayAgo(w)}`:'aún no la has hecho'}</p>${hard?`<p class="svadj">Ajustada con Strava: ${svDay(hard)===today()?'hoy':'ayer'} hiciste ${esc(svHardTxt(hard))}, así que hoy toca tren superior.</p>`:''}<div class="actions"><button type="button" class="btn primary" data-today="${R.id}">Empezar ahora</button><a class="btn ghost" href="#ejercicios">Elegir otra rutina</a></div>`;
 }
 $('today').addEventListener('click',e=>{const b=e.target.closest('[data-today]');if(!b)return;const R=RUTINAS.find(x=>x.id===b.dataset.today);if(!R)return;addRut(R,(lsRead(LSL)||{})[R.id]||3,true);toast(`${R.n}: marca cada repetición y cada serie`)});
 document.querySelector('.qk').addEventListener('click',e=>{const b=e.target.closest('[data-quick]');if(!b)return;if(S.editId&&S.type!==b.dataset.quick){S.editId=null;S.draft=blank()}S.type=b.dataset.quick;go('registrar');renderForm()});
@@ -2172,7 +2184,7 @@ function svHome(){
  if(!svOn()){el.innerHTML=`<p class="mut"><b>¿Tu reloj sube tus actividades a Strava?</b> Conéctalo para ver aquí tus totales y sugerencias. <a href="#strava">Conectar Strava</a></p>`;return}
  if(!svFresh()){el.innerHTML=`<div class="svhh"><span class="mut">Strava</span><a href="#strava" class="mut">Ver</a></div><p>${svBusy?'Actualizando con Strava…':'Tus datos de Strava necesitan actualizarse.'}</p>${svBusy?'':'<div class="actions"><button type="button" class="btn sm" data-svup="1">Actualizar</button></div>'}`;return}
  const m0=monday(new Date()),w=svAgg(svIn(SV.acts||[],m0,addDays(m0,7))),sg=svSug(),top=sg.find(s=>s.c==='warn'&&!s.rut)||sg.find(s=>s.goal);
- el.innerHTML=`<div class="svhh"><span class="mut">Strava esta semana</span><a href="#strava" class="mut">Ver todo</a></div><p><b>${w.n}</b> actividad${w.n===1?'':'es'} · <b>${nf(w.km)}</b> km · <b>${svT(w.mt)}</b>${w.kc?` · <b>${nf(w.kc,0)}</b> kcal`:''}</p>${top?`<div class="svs">${svSugHTML([top])}</div>`:''}`;
+ el.innerHTML=`<div class="svhh"><span class="mut">Strava esta semana</span><a href="#strava" class="mut">Ver todo</a></div><div class="mst"><div><b>${w.n}</b><span>actividad${w.n===1?'':'es'}</span></div><div><b>${nf(w.km)}</b><span>km</span></div><div><b>${svHM(w.mt)}</b><span>horas</span></div><div><b>${w.kc?nf(w.kc,0):'—'}</b><span>kcal</span></div></div>${top?`<div class="svs">${svSugHTML([top])}</div>`:''}`;
 }
 document.addEventListener('change',e=>{if(e.target.id==='sv-ok'){svAgree=e.target.checked;if(svAgree&&/casilla/.test(svMsgTxt))svSay('')}});
 document.addEventListener('click',async e=>{
