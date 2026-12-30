@@ -434,6 +434,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .esn{display:grid;gap:1px;min-width:0}.esn b{font:700 19px/1.15 var(--fc)}.esn>.mut{font-size:14px;line-height:1.3}
 .esd summary{cursor:pointer;font-size:14px;font-weight:600;text-decoration:underline;width:max-content;list-style:none;padding:2px 0}.esd summary::-webkit-details-marker{display:none}
 .esd ol{margin:6px 0 2px;padding-left:20px;font-size:15px;display:grid;gap:4px}
+.esd .media{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.esd .vid{margin-top:6px}.esd .vid video{max-height:55vh}
+.es:has(.esd[open]){align-items:start}.es .vid{margin-left:-68px}.es .vid .row{margin-left:0}   /* tu video abierto en la lista: usa también el ancho del dibujo */
+.espf.hasv{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:3/4;max-height:260px}.espf.hasv video{display:block;width:100%;height:100%;object-fit:cover}.espf .vtag{position:absolute;left:6px;bottom:6px;background:rgb(0 0 0/.6);color:#fff;font-size:12px;font-weight:600;padding:2px 7px;border-radius:999px}
 .esk{width:44px;height:44px;border-radius:50%;border:2px solid var(--mn);background:var(--bg);font:700 22px/1 var(--f);color:var(--on-flx);cursor:pointer;display:grid;place-items:center;padding:0}
 .esk[aria-pressed=true]{background:var(--flx);border-color:var(--flx)}
 .esto{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
@@ -452,7 +455,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .calk{display:flex;align-items:center;gap:10px;margin:2px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:15px}.calk svg{width:24px;height:24px;flex:none;color:var(--cal)}.calk span{flex:1}
 #v-registrar[data-ty=calentamiento] .live.est,#v-registrar[data-ty=calentamiento] .es.cur{border-color:var(--cal)}#v-registrar[data-ty=calentamiento] .pill[aria-pressed=true],#v-registrar[data-ty=calentamiento] .esk[aria-pressed=true],#v-registrar[data-ty=calentamiento] .eside{background:var(--cal);border-color:var(--cal);color:var(--on-cal)}#v-registrar[data-ty=calentamiento] .esk{color:var(--on-cal)}
 .reg .types{gap:6px}@media(min-width:561px){.reg .types button{font-size:18px;gap:6px}}
-@media(max-width:560px){.reg .types button,.qk button{flex-direction:column;gap:3px;font-size:14px;min-height:62px;padding:7px 1px}.reg .types svg,.qk svg{width:22px;height:22px}.es{grid-template-columns:52px minmax(0,1fr) auto auto}.esth svg{width:52px}.esct .lw{font-size:50px}.estf{display:grid;grid-template-columns:1fr 1fr}.pill{padding:0 8px}}
+@media(max-width:560px){.reg .types button,.qk button{flex-direction:column;gap:3px;font-size:14px;min-height:62px;padding:7px 1px}.reg .types svg,.qk svg{width:22px;height:22px}.es{grid-template-columns:52px minmax(0,1fr) auto auto}.esth svg{width:52px}.es .vid{margin-left:-60px}.esct .lw{font-size:50px}.estf{display:grid;grid-template-columns:1fr 1fr}.pill{padding:0 8px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -735,7 +738,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 /* Protege tus datos al estrenar una versión: antes de que arranque la app guarda una copia exacta
    de lo que hay en este dispositivo. Si la app falla al abrir, deja tus datos como estaban. */
 (()=>{
- const LS='diario-entreno-v1',LSB='diario-entreno-version',LSC='diario-entreno-copia-previa',BUILD='25';
+ const LS='diario-entreno-v1',LSB='diario-entreno-version',LSC='diario-entreno-copia-previa',BUILD='26';
  let raw=null;try{raw=localStorage.getItem(LS)}catch{}
  try{const prev=localStorage.getItem(LSB);if(prev!==BUILD){if(raw!=null)localStorage.setItem(LSC,JSON.stringify({motivo:'al estrenar la versión nueva',de:prev||'anterior',a:BUILD,fecha:Date.now(),datos:raw}));localStorage.setItem(LSB,BUILD)}}catch{}
  const A=window.__arranque={ok:false};
@@ -1225,7 +1228,7 @@ function renderForm(){
  $('f-spec').innerHTML=t==='fuerza'?FUERZA:t==='escaleras'?ESC:MOVT.has(t)?MOVTPL:RUN;
  $('v-registrar').dataset.ty=t;movStop();
  if(t==='fuerza'){renderEx();notifUI()}
- if(MOVT.has(t))renderMov();
+ if(MOVT.has(t)){renderMov();vInit()}
  $('f-rpe').closest('label').hidden=$('f-watch').hidden=MOVT.has(t);$('f-min').placeholder=MOVT.has(t)?'auto':'45';
  for(const el of document.querySelectorAll('#form [data-k]'))el.value=d[el.dataset.k]??'';
  for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===d.sm);
@@ -2045,7 +2048,8 @@ const movHold=t=>{const v=+((lsRead(MOVC[t].ls)||{}).hold);return[20,30,45,60].i
 const movToday=()=>listAll().filter(s=>s.date===today()&&!MOVT.has(s.type));
 const movAnd=a=>a.length>1?a.slice(0,-1).join(', ')+' y '+a[a.length-1]:a[0]||'';
 const movMin=(L,H,t)=>Math.max(1,Math.round((sum(L,x=>x.lados*H)+L.length*(t==='calentamiento'?5:8))/60));
-const movSteps=x=>`<details class="esd"><summary>Cómo se hace</summary><ol>${x.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>`;
+const mvKey=id=>'mv:'+id;   // tus videos de calentar y estirar, aparte de los de las fichas
+const movSteps=x=>`<details class="esd"><summary>Cómo se hace</summary><ol>${x.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="media"><button type="button" class="btn sm" data-act="mv-vid" data-id="${x.id}">${vHave.has(mvKey(x.id))?'Ver tu video':'Añadir tu video'}</button><a class="btn sm" href="https://www.youtube.com/results?search_query=${encodeURIComponent('cómo hacer '+x.n)}" target="_blank" rel="noopener">Ver en YouTube</a></div><div class="vid" hidden></div></details>`;
 const movSt=t=>{const D=S.draft;t=t||S.type;if(!D.mv||typeof D.mv!=='object')D.mv={};const s=D.mv[t]||(D.mv[t]={});if(!Array.isArray(s.l))s.l=[];return s};
 /* lo que vas a hacer: los ejercicios de Fuerza que tienes apuntados o, si no hay, la rutina sugerida para hoy */
 function movPlan(){
@@ -2147,7 +2151,7 @@ function movAdvance(){
  if(x.lados>1&&!st.sd){st.sd=1;movPhase('prep',MOVC[S.type].p2);renderMovLive();return}
  e.ok=true;movMove(movNext(st.i+1));
 }
-function movFin(){const st=movSt();movStop();st.ph='fin';letSleep();chime();saveDraft();renderMov();toast(`${MOVC[S.type].fin.replace(/[¡!]/g,'')}: guárdalo para que quede en tu historial`)}
+function movFin(){const st=movSt();movStop();mvVidFree();st.ph='fin';letSleep();chime();saveDraft();renderMov();toast(`${MOVC[S.type].fin.replace(/[¡!]/g,'')}: guárdalo para que quede en tu historial`)}
 function ding(){try{if(actx){const t=actx.currentTime+.02;tone(988,t,.18,.6);tone(1319,t+.16,.32,.6)}}catch{}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch{}}
 function movBegin(){
  const st=movSt();if(!st.l.length){toast('Añade primero alguno a la lista');return}
@@ -2166,12 +2170,24 @@ function renderMovLive(){
  L.className='live est'+(ps?' paused':'');
  L.innerHTML=`<div class="esp${st.sd?' mir':''}"><div class="espf">${figSVG(x,{...x.B,_mus:musSeg(x)},'Cómo se hace: '+x.n)}</div><div class="espi"><span class="mut">${prep?st.sd?'Cambia de lado':'Prepárate':C.act} · ${st.i+1} de ${tot}${ps?' · en pausa':''}</span><p class="lt">${esc(x.n)}</p>${x.lados>1?`<span class="eside">${st.sd?'Lado izquierdo':'Lado derecho'}</span>`:''}<p class="cue">${esc(x.cue)}</p><div class="esct"><output class="lw" id="mv-out">${movLeft(st)}</output><span class="mut">${prep?'s para empezar':'segundos'}</span></div></div></div>
 <div class="lc"><button type="button" class="btn${ps?' primary':''}" data-act="mv-pause">${ps?'Seguir':'Pausa'}</button><button type="button" class="btn" data-act="mv-done">✓ Hecho</button><button type="button" class="btn ghost" data-act="mv-skip">Saltar</button></div>${movSteps(x)}${prog}`;
- if(!ps&&(prep||C.anim)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const f=L.querySelector('.espf');AN.set(f,{x,svg:f.querySelector('svg'),t0:performance.now(),vis:true,sp:!prep&&x.sp||1});anKick()}
+ if(vHave.has(mvKey(x.id)))movVid(L.querySelector('.espf'),x);
+ else if(!ps&&(prep||C.anim)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const f=L.querySelector('.espf');AN.set(f,{x,svg:f.querySelector('svg'),t0:performance.now(),vis:true,sp:!prep&&x.sp||1});anKick()}
  if((st.ph==='prep'||st.ph==='hold')&&!movI)movI=setInterval(movTick,250);
+}
+/* tu video en la guía: en bucle y sin sonido, en lugar del dibujo */
+let mvVU={k:null,url:null};
+function mvVidFree(){if(mvVU.url)URL.revokeObjectURL(mvVU.url);mvVU={k:null,url:null}}
+async function movVid(f,x){
+ const k=mvKey(x.id);
+ if(mvVU.k!==k){let r;try{r=await vReq('readonly',s=>s.get(k))}catch{}if(!r||!(r.b instanceof Blob)||!f.isConnected)return;mvVidFree();mvVU={k,url:URL.createObjectURL(r.b)}}
+ if(!f.isConnected)return;
+ f.classList.add('hasv');f.innerHTML=`<video muted loop playsinline autoplay preload="auto" src="${mvVU.url}" aria-label="Tu video: ${esc(x.n)}"></video><span class="vtag">Tu video</span>`;
+ const v=f.querySelector('video');v.muted=true;const pl=v.play();if(pl&&pl.catch)pl.catch(()=>{});
 }
 function movClick(b){
  const st=movSt(),a=b.dataset.act,li=b.closest('.es'),i=li?+li.dataset.i:-1,H=movHold(S.type);
  if(b.dataset.mfoc){st.f=b.dataset.mfoc;movEnsure(true);saveDraft();renderMov();return}
+ if(a==='mv-vid'){const k=mvKey(b.dataset.id),box=b.closest('.esd');if(vHave.has(k)){if(box.querySelector('.vid').hidden)vOpen(box,k);else vClose()}else vPick(k);return}
  if(a==='mv-go'){movBegin();return}
  if(a==='mv-end'){movStop();form.requestSubmit();return}
  if(a==='mv-pause'){if(st.ph==='pause'){audio();keepAwake();movPhase(st.pp==='prep'?'prep':'hold',movLeft(st))}else if(st.ph==='prep'||st.ph==='hold'){st.left=movLeft(st);st.pp=st.ph;st.ph='pause';movStop();saveDraft()}renderMovLive();return}
@@ -2214,10 +2230,11 @@ const VDB='diario-entreno-videos',VMAX=150*1024*1024;
 let vdbP=null,vHave=new Set(),vLoaded=false,vFor=null,vUrl=null;
 function vdb(){return vdbP||(vdbP=new Promise((res,rej)=>{const r=indexedDB.open(VDB,1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>res(r.result);r.onerror=()=>{vdbP=null;rej(r.error)}}))}
 function vReq(mode,fn){return vdb().then(db=>new Promise((res,rej)=>{const tx=db.transaction('v',mode),q=fn(tx.objectStore('v'));tx.oncomplete=()=>res(q?q.result:undefined);tx.onerror=tx.onabort=()=>rej(tx.error)}))}
-async function vInit(){if(vLoaded||!window.indexedDB)return;vLoaded=true;try{vHave=new Set(await vReq('readonly',s=>s.getAllKeys()));vBtns()}catch{vLoaded=false}}
-function vBtns(){document.querySelectorAll('#ej-det [data-vid]').forEach(b=>{const open=!b.closest('.card').querySelector('.vid').hidden;b.textContent=open?'Ocultar tu video':vHave.has(b.dataset.vid)?'Ver tu video':'Añadir tu video'})}
+async function vInit(){if(vLoaded||!window.indexedDB)return;vLoaded=true;try{vHave=new Set(await vReq('readonly',s=>s.getAllKeys()));vBtns();if(MOVT.has(S.type)&&[...vHave].some(k=>String(k).startsWith('mv:'))&&movSt().ws)renderMovLive()}catch{vLoaded=false}}
+function vBtns(){document.querySelectorAll('#ej-det [data-vid]').forEach(b=>{const open=!b.closest('.card').querySelector('.vid').hidden;b.textContent=open?'Ocultar tu video':vHave.has(b.dataset.vid)?'Ver tu video':'Añadir tu video'});
+ document.querySelectorAll('[data-act="mv-vid"]').forEach(b=>{const open=!b.closest('.esd').querySelector('.vid').hidden;b.textContent=open?'Ocultar tu video':vHave.has(mvKey(b.dataset.id))?'Ver tu video':'Añadir tu video'})}
 function vClose(){
- document.querySelectorAll('#ej-det .vid:not([hidden])').forEach(v=>{const el=v.querySelector('video');if(el){el.pause();el.removeAttribute('src');el.load()}v.innerHTML='';v.hidden=true});
+ document.querySelectorAll('#ej-det .vid:not([hidden]),.esd .vid:not([hidden])').forEach(v=>{const el=v.querySelector('video');if(el){el.pause();el.removeAttribute('src');el.load()}v.innerHTML='';v.hidden=true});
  if(vUrl){URL.revokeObjectURL(vUrl);vUrl=null}vBtns();
 }
 const vMB=n=>nf(n/1048576,n<10485760?1:0)+' MB';
@@ -2236,12 +2253,14 @@ $('vid-in').addEventListener('change',async()=>{
  try{const e=navigator.storage&&navigator.storage.estimate&&await navigator.storage.estimate();if(e&&e.quota&&e.quota-e.usage<f.size*1.1){toast('No queda espacio para guardar este video');return}}catch{}
  try{await vReq('readwrite',s=>s.put({b:f,at:Date.now()},id))}catch{toast('No pude guardar el video: puede que no quede espacio');return}
  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}
- vHave.add(id);const card=document.getElementById('ej-'+id);if(card)await vOpen(card,id);toast('Video guardado en este teléfono');
+ vHave.add(id);
+ if(id.startsWith('mv:')){if(mvVU.k===id)mvVidFree();vBtns();const b=document.querySelector(`[data-act="mv-vid"][data-id="${CSS.escape(id.slice(3))}"]`),box=b&&b.closest('.esd');if(box){box.open=true;await vOpen(box,id)}const st=movSt();if(st.ws&&st.ph!=='fin')renderMovLive();toast('Video guardado en este teléfono: la guía lo mostrará en lugar del dibujo');return}
+ const card=document.getElementById('ej-'+id);if(card)await vOpen(card,id);toast('Video guardado en este teléfono');
 });
 async function vDel(id){
  if(!confirm('¿Quitar tu video de esta ficha?\n\nSe borra de la app. El original de tus Fotos no se toca.'))return;
  try{await vReq('readwrite',s=>s.delete(id))}catch{toast('No pude quitar el video');return}
- vHave.delete(id);vClose();toast('Video quitado');
+ vHave.delete(id);vClose();if(mvVU.k===id){mvVidFree();if(MOVT.has(S.type)&&movSt().ws)renderMovLive()}toast('Video quitado');
 }
 function addRut(R,n,start){
  addToDraft(R.ex.map(id=>LIB.find(x=>x.id===id)).filter(Boolean).map(x=>exFromLib(x,n,(R.rx&&R.rx[x.id])||R.r)));
@@ -2298,6 +2317,8 @@ form.addEventListener('click',e=>{
  if(b.id==='rest-stop'){stopRest();return}
  if(b.id==='rest-test'){audio();chime();return}
  if(b.dataset.mode){S.draft.sm=b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',x===b);escMode();calc();saveDraft();return}
+ if(b.dataset.vchg){vPick(b.dataset.vchg);return}
+ if(b.dataset.vdel){vDel(b.dataset.vdel);return}
  if(b.dataset.mfoc||/^mv-/.test(b.dataset.act||'')){movClick(b);return}
  const a=b.dataset.act;if(!a)return;
  const D=S.draft,fs=b.closest('.ex'),i=fs?+fs.dataset.i:-1;
