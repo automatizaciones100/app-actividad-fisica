@@ -216,6 +216,9 @@ input[type=file]{padding:9px 10px}
 .poses figcaption{font-size:13px;font-weight:700;color:var(--mut)}
 .stp{margin:0;padding-left:22px}.stp li{margin-bottom:4px}
 .avoid{font-size:15px;color:var(--mut)}.avoid b{color:var(--ink)}
+.media{display:flex;flex-wrap:wrap;gap:8px}
+.anim{margin:0;background:var(--card);border-radius:12px;padding:4px 4px 8px;text-align:center}.anim svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}.anim figcaption{font-size:13px;font-weight:700;color:var(--mut)}
+.vid{display:grid;gap:8px}.vid video{width:100%;max-height:70vh;border-radius:12px;background:#000}.vid .row{display:flex;flex-wrap:wrap;gap:8px;margin:0}
 .cf{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-top:auto;padding-top:4px}
 .sug{font-weight:700;font-size:15px}
 .ruts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin:6px 0 18px}
@@ -560,6 +563,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
         <div id="z-ruts" class="ruts"></div>
         <div class="hbar" role="group" aria-label="Filtrar por material" id="lib-g"></div>
         <div id="lib" class="lib"></div>
+        <input type="file" id="vid-in" accept="video/*" hidden>
       </div>
       <p class="mut" style="margin-top:22px">Guía general de técnica. Si un ejercicio te produce dolor (no el esfuerzo normal), para. Si tienes una lesión o un problema de salud, consulta antes a un profesional.</p>
     </div>
@@ -572,7 +576,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 /* Protege tus datos al estrenar una versión: antes de que arranque la app guarda una copia exacta
    de lo que hay en este dispositivo. Si la app falla al abrir, deja tus datos como estaban. */
 (()=>{
- const LS='diario-entreno-v1',LSB='diario-entreno-version',LSC='diario-entreno-copia-previa',BUILD='18';
+ const LS='diario-entreno-v1',LSB='diario-entreno-version',LSC='diario-entreno-copia-previa',BUILD='19';
  let raw=null;try{raw=localStorage.getItem(LS)}catch{}
  try{const prev=localStorage.getItem(LSB);if(prev!==BUILD){if(raw!=null)localStorage.setItem(LSC,JSON.stringify({motivo:'al estrenar la versión nueva',de:prev||'anterior',a:BUILD,fecha:Date.now(),datos:raw}));localStorage.setItem(LSB,BUILD)}}catch{}
  const A=window.__arranque={ok:false};
@@ -970,7 +974,7 @@ function arrowSVG(a){
  return`<path class="arw" d="M${x1} ${y1} ${q?`Q${cx} ${cy} `:'L'}${x2} ${y2}"/><polygon class="arh" points="${pf([x2,y2])} ${pf(p1)} ${pf(p2)}"/>`;
 }
 function figSide(x,P){
- const J=sidePose(P),s=2.5,fa=J.sameA?-s:0,fl=J.sameL?-s:0,sh=(p,d)=>[p[0]+d,p[1]];
+ const J=P._J||sidePose(P),s=2.5,fa=J.sameA?-s:0,fl=(P._sl??(J.sameL?1:0))*-s,sh=(p,d)=>[p[0]+d,p[1]];
  let o='';
  if(x.mat)o+=`<rect class="mat" x="10" y="94" width="84" height="2.5" rx="1.2"/>`;
  if(x.step)o+=`<rect class="stepb" x="${x.step[0]}" y="${x.step[1]}" width="${x.step[2]}" height="${x.step[3]}" rx="2"/>`;
@@ -1508,9 +1512,13 @@ function renderLib(){
  $('z-title').textContent=Z.n;$('z-sub').textContent=Z.d;
  $('z-ruts').innerHTML=RUTINAS.filter(R=>(RZ[R.id]||[]).includes(Z.id)).map(R=>rutHTML(R,'z')).join('');
  $('lib-g').innerHTML=eqs.length>2?eqs.map(x=>`<button type="button" class="chip" data-g="${esc(x)}" aria-pressed="${x===eq}">${esc(x)}</button>`).join(''):'';
+ vClose();vInit();
  $('lib').innerHTML=exs.filter(x=>eq==='Todo'||eqOf(x)===eq).map(x=>`<article class="card" id="ej-${x.id}">
 <div><h3>${esc(x.n)}</h3><span class="mut">${esc(x.m)} · ${esc(eqOf(x))}</span></div>
 <div class="poses"><figure>${figSVG(x,x.A,x.n+': posición inicial')}<figcaption>${esc(x.cap?x.cap[0]:'1 · Inicio')}</figcaption></figure><figure>${figSVG(x,x.B,x.n+': posición final')}<figcaption>${esc(x.cap?x.cap[1]:'2 · Final')}</figcaption></figure></div>
+<figure class="anim" hidden><svg viewBox="${x.vb||'0 -16 100 114'}" role="img" aria-label="${esc(x.n)}: movimiento de inicio a final, en bucle"></svg><figcaption>Movimiento en bucle</figcaption></figure>
+<div class="media"><button type="button" class="btn sm" data-anim="${x.id}" aria-pressed="false">▶ Ver movimiento</button><button type="button" class="btn sm" data-vid="${x.id}">${vHave.has(x.id)?'Ver tu video':'Añadir tu video'}</button><a class="btn sm" href="https://www.youtube.com/results?search_query=${encodeURIComponent('cómo hacer '+x.n)}" target="_blank" rel="noopener">Ver en YouTube</a></div>
+<div class="vid" hidden></div>
 <ol class="stp">${x.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
 <p class="avoid"><b>Evita:</b> ${esc(x.errs.join(', '))}.${x.tip?` ${esc(x.tip)}`:''}</p>
 ${x.t||x.bw?'':(()=>{const R=recFor(x.n);return R?`<p class="mine"><b>Tu peso ideal:</b> ${esc(R.txt)}</p>`:'<p class="mine mut">Haz la prueba de RM para saber tu peso ideal.</p>'})()}
@@ -1519,6 +1527,12 @@ ${x.t||x.bw?'':(()=>{const R=recFor(x.n);return R?`<p class="mine"><b>Tu peso id
 }
 $('lib-g').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;S.eq=b.dataset.g;renderLib()});
 $('lib').addEventListener('click',e=>{
+ const an=e.target.closest('[data-anim]');
+ if(an){const x=LIB.find(l=>l.id===an.dataset.anim);if(x)anToggle(an.closest('.card'),x,an);return}
+ const vb=e.target.closest('[data-vid]');
+ if(vb){const id=vb.dataset.vid,card=vb.closest('.card');if(vHave.has(id)){if(card.querySelector('.vid').hidden)vOpen(card,id);else vClose()}else vPick(id);return}
+ const vc=e.target.closest('[data-vchg]');if(vc){vPick(vc.dataset.vchg);return}
+ const vd=e.target.closest('[data-vdel]');if(vd){vDel(vd.dataset.vdel);return}
  const m=e.target.closest('[data-rm]');
  if(m){const x=LIB.find(l=>l.id===m.dataset.rm);if(!x)return;goRm(x.n);return}
  const b=e.target.closest('[data-add]');if(!b)return;
@@ -1526,6 +1540,87 @@ $('lib').addEventListener('click',e=>{
  addToDraft([exFromLib(x)]);
  toast(`${x.n} añadido: ajusta series y kilos a lo que hagas`);
 });
+/* animación del movimiento: solo en las fichas que la piden y solo mientras se ven */
+const AN=new Map(),AN_SKIP=new Set(['arrow','arrows']);
+let anRaf=0,anLast=0;
+const anEase=v=>v*v*(3-2*v);
+function anPhase(ms){const p=ms%3800;return p<400?0:p<1800?anEase((p-400)/1400):p<2400?1:1-anEase((p-2400)/1400)}
+function poseNorm(P,o){
+ const q={...P};
+ if(q.head==null&&q.torso!=null)q.head=q.torso;
+ if(o.l2){q.leg2=q.leg2||q.leg;q.foot2=q.foot2||q.foot||[7,0]}
+ if(o.ft&&!q.foot)q.foot=[7,0];
+ if(q.arm&&q.arm.length<4)q.arm=[q.arm[0],q.arm[1],q.arm[2]??15,q.arm[3]??14];
+ return q;
+}
+function lerpPose(x,t){
+ const A0=x.A,B0=x.B,o={l2:!!(A0.leg2||A0.foot2||B0.leg2||B0.foot2),ft:!!(A0.foot||B0.foot)};
+ const A=poseNorm(A0,o),B=poseNorm(B0,o),P={};
+ for(const k of new Set([...Object.keys(A),...Object.keys(B)])){
+  if(AN_SKIP.has(k))continue;const a=A[k],b=B[k];
+  if(typeof a==='number'&&typeof b==='number')P[k]=a+(b-a)*t;
+  else if(Array.isArray(a)&&Array.isArray(b)&&a.length===b.length)P[k]=a.map((v,i)=>typeof v==='number'&&typeof b[i]==='number'?v+(b[i]-v)*t:t<.5?v:b[i]);
+  else P[k]=t<.5?a:b;   // lo que no se puede mezclar (pesa delante o detrás…) cambia a mitad del movimiento
+ }
+ const sl=Q=>!Q.leg2&&!Q.foot2?1:0;P._sl=sl(A0)+(sl(B0)-sl(A0))*t;
+ if(x.view!=='front'&&x.view!=='seat'&&((A0.anchor||'a')!==(B0.anchor||'a')||String(A0.at)!==String(B0.at))){
+  // cada extremo se apoya en su punto (pie, cadera…): se mezclan las dos colocaciones
+  const Ja=sidePose({...P,anchor:A0.anchor,at:A0.at}),Jb=sidePose({...P,anchor:B0.anchor,at:B0.at});P._J={...Ja};
+  for(const k in Ja)if(Array.isArray(Ja[k]))P._J[k]=[Ja[k][0]+(Jb[k][0]-Ja[k][0])*t,Ja[k][1]+(Jb[k][1]-Ja[k][1])*t];
+ }
+ return P;
+}
+const figAt=(x,t)=>(x.view==='front'?figFront:x.view==='seat'?figSeat:figSide)(x,lerpPose(x,t));
+function anTick(now){
+ anRaf=0;
+ if(now-anLast>=33){anLast=now;for(const [c,a] of AN){if(!c.isConnected){AN.delete(c);continue}if(a.vis)a.svg.innerHTML=figAt(a.x,anPhase(now-a.t0))}}
+ anKick();
+}
+function anKick(){if(!anRaf&&!document.hidden&&[...AN.values()].some(a=>a.vis))anRaf=requestAnimationFrame(anTick)}
+const anIO='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es){const a=AN.get(e.target);if(a)a.vis=e.isIntersecting}anKick()}):null;
+document.addEventListener('visibilitychange',anKick);
+function anToggle(card,x,btn){
+ const on=!AN.has(card),fig=card.querySelector('.anim'),svg=fig.querySelector('svg');
+ fig.hidden=!on;card.querySelector('.poses').hidden=on;
+ if(on){svg.innerHTML=figAt(x,0);AN.set(card,{x,svg,t0:performance.now(),vis:true});anIO&&anIO.observe(card)}
+ else{AN.delete(card);anIO&&anIO.unobserve(card)}
+ btn.setAttribute('aria-pressed',on);btn.textContent=on?'Ver posiciones':'▶ Ver movimiento';anKick();
+}
+
+/* tus videos: solo en este dispositivo (IndexedDB), aparte de tus datos; se cargan solo al verlos */
+const VDB='diario-entreno-videos',VMAX=150*1024*1024;
+let vdbP=null,vHave=new Set(),vLoaded=false,vFor=null,vUrl=null;
+function vdb(){return vdbP||(vdbP=new Promise((res,rej)=>{const r=indexedDB.open(VDB,1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>res(r.result);r.onerror=()=>{vdbP=null;rej(r.error)}}))}
+function vReq(mode,fn){return vdb().then(db=>new Promise((res,rej)=>{const tx=db.transaction('v',mode),q=fn(tx.objectStore('v'));tx.oncomplete=()=>res(q?q.result:undefined);tx.onerror=tx.onabort=()=>rej(tx.error)}))}
+async function vInit(){if(vLoaded||!window.indexedDB)return;vLoaded=true;try{vHave=new Set(await vReq('readonly',s=>s.getAllKeys()));vBtns()}catch{vLoaded=false}}
+function vBtns(){document.querySelectorAll('#lib [data-vid]').forEach(b=>{const open=!b.closest('.card').querySelector('.vid').hidden;b.textContent=open?'Ocultar tu video':vHave.has(b.dataset.vid)?'Ver tu video':'Añadir tu video'})}
+function vClose(){
+ document.querySelectorAll('#lib .vid:not([hidden])').forEach(v=>{const el=v.querySelector('video');if(el){el.pause();el.removeAttribute('src');el.load()}v.innerHTML='';v.hidden=true});
+ if(vUrl){URL.revokeObjectURL(vUrl);vUrl=null}vBtns();
+}
+const vMB=n=>nf(n/1048576,n<10485760?1:0)+' MB';
+async function vOpen(card,id){
+ vClose();let r;try{r=await vReq('readonly',s=>s.get(id))}catch{}
+ if(!r||!(r.b instanceof Blob)){toast('No pude abrir tu video');return}
+ vUrl=URL.createObjectURL(r.b);const box=card.querySelector('.vid');
+ box.innerHTML=`<video controls playsinline preload="metadata" src="${vUrl}"></video><div class="row"><button type="button" class="btn sm" data-vchg="${id}">Cambiar video</button><button type="button" class="btn sm" data-vdel="${id}">Quitar video</button></div><p class="mut">Guardado solo en este teléfono (${vMB(r.b.size)}). No entra en la copia de seguridad: el original sigue en tus Fotos.</p>`;
+ box.hidden=false;vBtns();
+}
+function vPick(id){if(!window.indexedDB){toast('Este navegador no permite guardar videos');return}vFor=id;$('vid-in').value='';$('vid-in').click()}
+$('vid-in').addEventListener('change',async()=>{
+ const f=$('vid-in').files[0],id=vFor;vFor=null;if(!f||!id)return;
+ if(!/^video\//.test(f.type)){toast('Elige un video');return}
+ if(f.size>VMAX){toast(`El video pesa ${vMB(f.size)}: elige uno más corto (hasta ${vMB(VMAX)})`);return}
+ try{const e=navigator.storage&&navigator.storage.estimate&&await navigator.storage.estimate();if(e&&e.quota&&e.quota-e.usage<f.size*1.1){toast('No queda espacio para guardar este video');return}}catch{}
+ try{await vReq('readwrite',s=>s.put({b:f,at:Date.now()},id))}catch{toast('No pude guardar el video: puede que no quede espacio');return}
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}
+ vHave.add(id);const card=document.getElementById('ej-'+id);if(card)await vOpen(card,id);toast('Video guardado en este teléfono');
+});
+async function vDel(id){
+ if(!confirm('¿Quitar tu video de esta ficha?\n\nSe borra de la app. El original de tus Fotos no se toca.'))return;
+ try{await vReq('readwrite',s=>s.delete(id))}catch{toast('No pude quitar el video');return}
+ vHave.delete(id);vClose();toast('Video quitado');
+}
 function addRut(R,n,start){
  addToDraft(R.ex.map(id=>LIB.find(x=>x.id===id)).filter(Boolean).map(x=>exFromLib(x,n,(R.rx&&R.rx[x.id])||R.r)));
  S.draft.rest=String(R.rest);
