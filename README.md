@@ -11,6 +11,7 @@ Cinco pestañas: **Inicio** (tablero con la semana, el entreno sugerido y regist
 - Running con distancia, tiempo y ritmo calculado.
 - Calorías, FC media y FC máxima opcionales en cada sesión (del reloj o de apps como Strava o Adidas Running), también al importar CSV.
 - Fichas de ejercicios con mancuernas, step, TRX y máquinas de abductores y aductores, con dibujos de la posición inicial y final, pasos y errores comunes, y rutinas de brazos y hombros, piernas y glúteos, y tríceps por niveles.
+- En cada ficha, un mapa del cuerpo (frente y espalda) con los músculos principales y los que ayudan.
 - En cada ficha: «Ver movimiento» (el dibujo se mueve de la posición inicial a la final, solo mientras se ve), «Añadir tu video» (se guarda solo en el dispositivo, en IndexedDB, y no entra en la copia) y «Ver en YouTube» (abre la búsqueda del ejercicio).
 - Historial con filtros, búsqueda, edición y borrado con deshacer.
 - Prueba de RM por ejercicio (peso y repeticiones hasta el fallo técnico) con peso y repeticiones ideales según el objetivo: fortalecer y tonificar, fuerza o resistencia.

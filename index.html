@@ -24,6 +24,7 @@
 --track:light-dark(#c43c22,#7a2414);--acc:#ffd23f;
 --run:light-dark(#c43c22,#ff7a5c);--sta:light-dark(#c28400,#f5c242);--str:light-dark(#2f4560,#a3bad3);
 --on-run:light-dark(#fff,#170b08);
+--mb:light-dark(#ebe7e1,#2c2a28);--mn:light-dark(#d2ccc4,#4a4642);
 --z1:light-dark(#efb4a4,#6b2a1c);--z2:light-dark(#e58a72,#9c3b25);--z3:light-dark(#d4603f,#d4532f);--z4:light-dark(#b0391f,#f2805f);--z5:light-dark(#7a2111,#ffc0ae);--on-sta:#1a1404;--on-str:light-dark(#fff,#0e151d);
 --f:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;--fc:"Barlow Condensed","Arial Narrow",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -217,6 +218,11 @@ input[type=file]{padding:9px 10px}
 .stp{margin:0;padding-left:22px}.stp li{margin-bottom:4px}
 .avoid{font-size:15px;color:var(--mut)}.avoid b{color:var(--ink)}
 .media{display:flex;flex-wrap:wrap;gap:8px}
+.mus{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:8px 16px;align-items:center}
+@media(max-width:560px){.mus{grid-template-columns:minmax(0,1fr)}.mus .bm{max-width:270px;margin:0 auto}}.mus p{margin:4px 0 0;font-size:15px}.bm{width:100%;height:auto;display:block}
+.bm .b{fill:var(--mb);stroke:var(--mb)}.bm .n{fill:var(--mn);stroke:var(--mn)}.bm .mp{fill:var(--z4);stroke:var(--z4)}.bm .ms{fill:var(--z2);stroke:var(--z2)}.bm text{fill:var(--mut);font:700 11px var(--f);text-anchor:middle;stroke:none}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}.sw.mp{background:var(--z4)}.sw.ms{background:var(--z2)}
+.fmp,.fms{fill:none;stroke-linecap:butt;stroke-linejoin:round}.fmp{stroke:var(--z4)}.fms{stroke:var(--z2)}.fmpf{fill:var(--z4);stroke:var(--z4)}.fmsf{fill:var(--z2);stroke:var(--z2)}
 .anim{margin:0;background:var(--card);border-radius:12px;padding:4px 4px 8px;text-align:center}.anim svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}.anim figcaption{font-size:13px;font-weight:700;color:var(--mut)}
 .vid{display:grid;gap:8px}.vid video{width:100%;max-height:70vh;border-radius:12px;background:#000}.vid .row{display:flex;flex-wrap:wrap;gap:8px;margin:0}
 .cf{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-top:auto;padding-top:4px}
@@ -576,7 +582,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 /* Protege tus datos al estrenar una versión: antes de que arranque la app guarda una copia exacta
    de lo que hay en este dispositivo. Si la app falla al abrir, deja tus datos como estaban. */
 (()=>{
- const LS='diario-entreno-v1',LSB='diario-entreno-version',LSC='diario-entreno-copia-previa',BUILD='19';
+ const LS='diario-entreno-v1',LSB='diario-entreno-version',LSC='diario-entreno-copia-previa',BUILD='20';
  let raw=null;try{raw=localStorage.getItem(LS)}catch{}
  try{const prev=localStorage.getItem(LSB);if(prev!==BUILD){if(raw!=null)localStorage.setItem(LSC,JSON.stringify({motivo:'al estrenar la versión nueva',de:prev||'anterior',a:BUILD,fecha:Date.now(),datos:raw}));localStorage.setItem(LSB,BUILD)}}catch{}
  const A=window.__arranque={ok:false};
@@ -973,6 +979,8 @@ function arrowSVG(a){
  const ang=Math.atan2(y2-cy,x2-cx),h=4.5,p1=[x2-h*Math.cos(ang-0.5),y2-h*Math.sin(ang-0.5)],p2=[x2-h*Math.cos(ang+0.5),y2-h*Math.sin(ang+0.5)];
  return`<path class="arw" d="M${x1} ${y1} ${q?`Q${cx} ${cy} `:'L'}${x2} ${y2}"/><polygon class="arh" points="${pf([x2,y2])} ${pf(p1)} ${pf(p2)}"/>`;
 }
+const mo=(P,k,pts,w)=>P._mus&&P._mus[k]?`<polyline class="fm${P._mus[k]}" stroke-width="${w}" points="${pts.map(pf).join(' ')}"/>`:'';
+const mt=(P,pts)=>P._mus&&P._mus.torso?`<polygon class="fm${P._mus.torso}f" stroke-width="4" stroke-linejoin="round" points="${pts.map(pf).join(' ')}"/>`:'';
 function figSide(x,P){
  const J=P._J||sidePose(P),s=2.5,fa=J.sameA?-s:0,fl=(P._sl??(J.sameL?1:0))*-s,sh=(p,d)=>[p[0]+d,p[1]];
  let o='';
@@ -980,11 +988,11 @@ function figSide(x,P){
  if(x.step)o+=`<rect class="stepb" x="${x.step[0]}" y="${x.step[1]}" width="${x.step[2]}" height="${x.step[3]}" rx="2"/>`;
  o+=`<line class="flo" x1="4" y1="94" x2="96" y2="94"/>`;
  if(x.anc){const A=x.anc;o+=`<rect class="anc" x="${A[0]-5}" y="${A[1]-2}" width="10" height="4" rx="1.5"/>`+(P.tie||x.tie||['w']).map(k=>`<line class="strap" x1="${A[0]}" y1="${A[1]}" x2="${J[k][0].toFixed(1)}" y2="${J[k][1].toFixed(1)}"/>`).join('')}
- o+=`<g class="far">${ln([J.hp,J.k2,J.a2].map(p=>sh(p,fl)),7.5)}${ln([J.a2,J.t2].map(p=>sh(p,fl)),5)}${ln([J.n,J.e2,J.w2].map(p=>sh(p,fa)),6)}${P.db&&!x.one&&!P.dbAt?dbAt(sh(J.w2,fa),P.db):''}</g>`;
- const armDb=ln([J.n,J.e,J.w],6,true)+(P.db?dbAt(P.dbAt?[J[P.dbAt[0]][0]+P.dbAt[1],J[P.dbAt[0]][1]+P.dbAt[2]]:J.w,P.db):'');
+ o+=`<g class="far">${ln([J.hp,J.k2,J.a2].map(p=>sh(p,fl)),7.5)}${mo(P,'thigh',[J.hp,J.k2].map(p=>sh(p,fl)),7.5)}${mo(P,'shin',[J.k2,J.a2].map(p=>sh(p,fl)),7.5)}${ln([J.a2,J.t2].map(p=>sh(p,fl)),5)}${ln([J.n,J.e2,J.w2].map(p=>sh(p,fa)),6)}${mo(P,'arm',[J.n,J.e2].map(p=>sh(p,fa)),6)}${mo(P,'fore',[J.e2,J.w2].map(p=>sh(p,fa)),6)}${P.db&&!x.one&&!P.dbAt?dbAt(sh(J.w2,fa),P.db):''}</g>`;
+ const armDb=ln([J.n,J.e,J.w],6,true)+mo(P,'arm',[J.n,J.e],6)+mo(P,'fore',[J.e,J.w],6)+(P.db?dbAt(P.dbAt?[J[P.dbAt[0]][0]+P.dbAt[1],J[P.dbAt[0]][1]+P.dbAt[2]]:J.w,P.db):'');
  if(P.back)o+=armDb;
- o+=ln([J.hp,J.n],10)+`<circle class="hd" cx="${J.hd[0].toFixed(1)}" cy="${J.hd[1].toFixed(1)}" r="6.5"/>`;
- o+=ln([J.hp,J.k,J.a],7.5,true)+ln([J.a,J.t],5);
+ o+=ln([J.hp,J.n],10)+mo(P,'torso',[J.hp,J.n],10)+`<circle class="hd" cx="${J.hd[0].toFixed(1)}" cy="${J.hd[1].toFixed(1)}" r="6.5"/>`;
+ o+=ln([J.hp,J.k,J.a],7.5,true)+mo(P,'thigh',[J.hp,J.k],7.5)+mo(P,'shin',[J.k,J.a],7.5)+ln([J.a,J.t],5);
  if(!P.back)o+=armDb;
  return o+arrowSVG(P.arrow);
 }
@@ -993,9 +1001,9 @@ function figFront(x,P){
  const arm=(s,m)=>{const e=ad(s,[m*Math.sin(rad(P.arm[0]))*15,Math.cos(rad(P.arm[0]))*15]);return[s,e,ad(e,[m*Math.sin(rad(P.arm[1]))*14,Math.cos(rad(P.arm[1]))*14])]};
  const R=arm(sR,1),L=arm(sL,-1);
  let o=`<line class="flo" x1="4" y1="94" x2="96" y2="94"/>`;
- o+=`<polygon class="torso" points="${[sL,sR,hR,hL].map(pf).join(' ')}"/>`+ln([[50,24],[50,29]],6)+`<circle class="hd" cx="50" cy="16" r="6.5"/>`;
- o+=ln([hR,[56.5,71.5],[57,91]],7.5)+ln([[57,91],[61.5,92]],5)+ln([hL,[43.5,71.5],[43,91]],7.5)+ln([[43,91],[38.5,92]],5);
- o+=ln(R,6,true)+ln(L,6,true);
+ o+=`<polygon class="torso" points="${[sL,sR,hR,hL].map(pf).join(' ')}"/>`+mt(P,[sL,sR,hR,hL])+ln([[50,24],[50,29]],6)+`<circle class="hd" cx="50" cy="16" r="6.5"/>`;
+ o+=ln([hR,[56.5,71.5],[57,91]],7.5)+mo(P,'thigh',[hR,[56.5,71.5]],7.5)+mo(P,'shin',[[56.5,71.5],[57,91]],7.5)+ln([[57,91],[61.5,92]],5)+ln([hL,[43.5,71.5],[43,91]],7.5)+mo(P,'thigh',[hL,[43.5,71.5]],7.5)+mo(P,'shin',[[43.5,71.5],[43,91]],7.5)+ln([[43,91],[38.5,92]],5);
+ o+=ln(R,6,true)+mo(P,'arm',R.slice(0,2),6)+mo(P,'fore',R.slice(1),6)+ln(L,6,true)+mo(P,'arm',L.slice(0,2),6)+mo(P,'fore',L.slice(1),6);
  if(P.db)o+=dbAt(R[2],P.db)+dbAt(L[2],P.db);
  return o+arrowSVG(P.arrow);
 }
@@ -1005,9 +1013,9 @@ function figSeat(x,P){
  let o=`<line class="flo" x1="4" y1="94" x2="96" y2="94"/>`;
  o+=`<rect class="stepb" x="33" y="12" width="34" height="48" rx="5"/><rect class="stepb" x="28" y="60" width="44" height="8" rx="3"/><rect class="stepb" x="47" y="68" width="6" height="26"/><rect class="stepb" x="24" y="90" width="52" height="3" rx="1.5"/>`;
  o+=pad(kL,-1)+pad(kR,1);
- o+=`<polygon class="torso" points="39,30 61,30 56,60 44,60"/>`+ln([[50,24],[50,31]],6)+`<circle class="hd" cx="50" cy="18" r="6.5"/>`;
- o+=ln([[44.5,61],kL,aL],7.5,true)+ln([aL,[aL[0]-4,90.5]],5)+ln([[55.5,61],kR,aR],7.5,true)+ln([aR,[aR[0]+4,90.5]],5);
- o+=ln([[39,31],[34,46],[30,60]],6,true)+ln([[61,31],[66,46],[70,60]],6,true);
+ o+=`<polygon class="torso" points="39,30 61,30 56,60 44,60"/>`+mt(P,[[39,30],[61,30],[56,60],[44,60]])+ln([[50,24],[50,31]],6)+`<circle class="hd" cx="50" cy="18" r="6.5"/>`;
+ o+=ln([[44.5,61],kL,aL],7.5,true)+mo(P,'thigh',[[44.5,61],kL],7.5)+mo(P,'shin',[kL,aL],7.5)+ln([aL,[aL[0]-4,90.5]],5)+ln([[55.5,61],kR,aR],7.5,true)+mo(P,'thigh',[[55.5,61],kR],7.5)+mo(P,'shin',[kR,aR],7.5)+ln([aR,[aR[0]+4,90.5]],5);
+ o+=ln([[39,31],[34,46],[30,60]],6,true)+mo(P,'arm',[[39,31],[34,46]],6)+mo(P,'fore',[[34,46],[30,60]],6)+ln([[61,31],[66,46],[70,60]],6,true)+mo(P,'arm',[[61,31],[66,46]],6)+mo(P,'fore',[[66,46],[70,60]],6);
  return o+(P.arrows||[]).map(arrowSVG).join('');
 }
 const figSVG=(x,P,label)=>`<svg viewBox="${x.vb||'0 -16 100 114'}" role="img" aria-label="${esc(label)}">${(x.view==='front'?figFront:x.view==='seat'?figSeat:figSide)(x,P)}</svg>`;
@@ -1516,7 +1524,8 @@ function renderLib(){
  $('lib').innerHTML=exs.filter(x=>eq==='Todo'||eqOf(x)===eq).map(x=>`<article class="card" id="ej-${x.id}">
 <div><h3>${esc(x.n)}</h3><span class="mut">${esc(x.m)} · ${esc(eqOf(x))}</span></div>
 <div class="poses"><figure>${figSVG(x,x.A,x.n+': posición inicial')}<figcaption>${esc(x.cap?x.cap[0]:'1 · Inicio')}</figcaption></figure><figure>${figSVG(x,x.B,x.n+': posición final')}<figcaption>${esc(x.cap?x.cap[1]:'2 · Final')}</figcaption></figure></div>
-<figure class="anim" hidden><svg viewBox="${x.vb||'0 -16 100 114'}" role="img" aria-label="${esc(x.n)}: movimiento de inicio a final, en bucle"></svg><figcaption>Movimiento en bucle</figcaption></figure>
+<figure class="anim" hidden><svg viewBox="${x.vb||'0 -16 100 114'}" role="img" aria-label="${esc(x.n)}: movimiento de inicio a final, en bucle"></svg><figcaption>Movimiento en bucle · en color, lo que trabaja</figcaption></figure>
+${musHTML(x)}
 <div class="media"><button type="button" class="btn sm" data-anim="${x.id}" aria-pressed="false">▶ Ver movimiento</button><button type="button" class="btn sm" data-vid="${x.id}">${vHave.has(x.id)?'Ver tu video':'Añadir tu video'}</button><a class="btn sm" href="https://www.youtube.com/results?search_query=${encodeURIComponent('cómo hacer '+x.n)}" target="_blank" rel="noopener">Ver en YouTube</a></div>
 <div class="vid" hidden></div>
 <ol class="stp">${x.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
@@ -1540,6 +1549,74 @@ $('lib').addEventListener('click',e=>{
  addToDraft([exFromLib(x)]);
  toast(`${x.n} añadido: ajusta series y kilos a lo que hagas`);
 });
+/* músculos que trabaja cada ejercicio: p = principal, s = ayuda */
+const MUSN={pecho:'pectorales',hombros:'hombros',biceps:'bíceps',triceps:'tríceps',antebrazo:'antebrazos',abdomen:'abdomen',oblicuos:'oblicuos',espalda:'espalda alta',dorsales:'dorsales',lumbar:'zona lumbar',gluteos:'glúteos',abductores:'glúteo medio',cuadriceps:'cuádriceps',isquios:'isquiotibiales',aductores:'aductores',gemelos:'gemelos'};
+const MUS={
+ 'sentadilla-goblet':{p:['cuadriceps','gluteos'],s:['aductores','abdomen']},
+ 'peso-muerto-rumano':{p:['isquios','gluteos'],s:['lumbar','antebrazo']},
+ 'zancada-atras':{p:['cuadriceps','gluteos'],s:['isquios','aductores']},
+ 'subida-step':{p:['cuadriceps','gluteos'],s:['isquios','gemelos']},
+ 'puente-gluteo':{p:['gluteos'],s:['isquios','lumbar']},
+ 'elevacion-talones':{p:['gemelos'],s:[]},
+ 'remo-inclinado':{p:['dorsales','espalda'],s:['biceps','hombros','lumbar']},
+ 'press-suelo':{p:['pecho'],s:['triceps','hombros']},
+ 'press-hombros':{p:['hombros'],s:['triceps','espalda']},
+ 'elevaciones-laterales':{p:['hombros'],s:['espalda']},
+ 'vuelos-frontales':{p:['hombros'],s:['pecho']},
+ 'curl-biceps':{p:['biceps'],s:['antebrazo']},
+ 'curl-martillo':{p:['biceps','antebrazo'],s:[]},
+ 'curl-concentrado':{p:['biceps'],s:['antebrazo']},
+ 'extension-triceps':{p:['triceps'],s:[]},
+ 'press-frances':{p:['triceps'],s:[]},
+ 'patada-triceps':{p:['triceps'],s:['hombros']},
+ 'fondos-step':{p:['triceps'],s:['hombros','pecho']},
+ 'flexiones-cerradas':{p:['triceps','pecho'],s:['hombros','abdomen']},
+ 'plancha':{p:['abdomen'],s:['oblicuos','hombros','gluteos']},
+ 'trx-sentadilla':{p:['cuadriceps','gluteos'],s:['isquios']},
+ 'trx-remo':{p:['dorsales','espalda'],s:['biceps','abdomen']},
+ 'trx-press':{p:['pecho'],s:['triceps','hombros','abdomen']},
+ 'trx-y':{p:['hombros','espalda'],s:['abdomen']},
+ 'trx-triceps':{p:['triceps'],s:['abdomen','hombros']},
+ 'trx-curl':{p:['biceps'],s:['antebrazo','espalda']},
+ 'trx-zancada':{p:['gluteos','cuadriceps'],s:['isquios','abductores']},
+ 'trx-femoral':{p:['isquios','gluteos'],s:['gemelos','abdomen']},
+ 'trx-rodillas':{p:['abdomen'],s:['oblicuos','hombros']},
+ 'caminata-granjero':{p:['antebrazo','espalda'],s:['abdomen','oblicuos']},
+ 'abductores-maquina':{p:['abductores'],s:['gluteos']},
+ 'aductores-maquina':{p:['aductores'],s:[]}
+};
+const MSEGK={hombros:'arm',biceps:'arm',triceps:'arm',antebrazo:'fore',pecho:'torso',espalda:'torso',dorsales:'torso',lumbar:'torso',abdomen:'torso',oblicuos:'torso',gluteos:'thigh',abductores:'thigh',cuadriceps:'thigh',isquios:'thigh',aductores:'thigh',gemelos:'shin'};
+function musSeg(x){const M=MUS[x.id];if(!M)return null;const o={};for(const k of M.s)o[MSEGK[k]]='s';for(const k of M.p)o[MSEGK[k]]='p';return o}
+/* mapa del cuerpo, de frente y de espalda */
+const bmM=x=>118-x;
+const bmE=(c,x,y,rx,ry)=>`<ellipse class="${c}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
+const bmC=(c,x1,y1,x2,y2,w)=>`<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${w}" stroke-linecap="round"/>`;
+const bmP=(c,pts)=>`<polygon class="${c}" stroke-width="3" stroke-linejoin="round" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+const bmBoth=(f,c,...a)=>f(c,...a)+(f===bmE?f(c,bmM(a[0]),...a.slice(1)):f===bmC?f(c,bmM(a[0]),a[1],bmM(a[2]),a[3],a[4]):f(c,a[0].map(([x,y])=>[bmM(x),y])));
+function bmBase(){
+ return `<circle class="b" cx="59" cy="16" r="10"/><rect class="b" x="54.5" y="24" width="9" height="10"/>`+bmP('b',[[40,35],[78,35],[84,46],[79,80],[78,110],[80,124],[60,131],[58,131],[38,124],[40,110],[39,80],[34,46]])
+  +bmBoth(bmC,'b',35,44,28,82,11)+bmBoth(bmC,'b',28,84,23,120,9)+bmBoth(bmE,'b',22,126,4.5,5)
+  +bmBoth(bmC,'b',48,122,47,168,16)+bmBoth(bmC,'b',47,172,46,206,11)+bmBoth(bmE,'b',44,212,7,3.5);
+}
+function bmSVG(M){
+ const c=id=>M.p.includes(id)?'mp':M.s.includes(id)?'ms':'n';
+ const front=bmBoth(bmE,c('hombros'),37,45,7,8)+bmBoth(bmP,c('pecho'),[[44,42],[57,40],[58,45],[58,58],[50,62],[43,57]])
+  +bmBoth(bmC,c('biceps'),32,56,29,78,8)+bmBoth(bmC,c('antebrazo'),27,90,24,114,7)
+  +`<rect class="${c('abdomen')}" x="52" y="63" width="14" height="40" rx="5"/>`+bmBoth(bmC,c('oblicuos'),46,68,47,98,6)
+  +bmBoth(bmC,c('cuadriceps'),47,133,47,162,11)+bmBoth(bmC,c('aductores'),55,129,54,149,5);
+ const back=bmP(c('espalda'),[[50,30],[68,30],[76,42],[66,62],[59,67],[52,62],[42,42]])+bmBoth(bmE,c('hombros'),37,45,7,8)
+  +bmBoth(bmP,c('dorsales'),[[41,50],[52,63],[56,84],[46,93],[42,78]])+bmBoth(bmC,c('triceps'),32,56,29,80,8)+bmBoth(bmC,c('antebrazo'),27,90,24,114,7)
+  +`<rect class="${c('lumbar')}" x="52" y="85" width="14" height="19" rx="4"/>`+bmBoth(bmE,c('abductores'),43,110,4.5,6)+bmBoth(bmE,c('gluteos'),51,119,8.5,9)
+  +bmBoth(bmC,c('aductores'),55,135,54,150,4)+bmBoth(bmC,c('isquios'),48,138,47,164,11)+bmBoth(bmC,c('gemelos'),47,180,46,198,9);
+ return `<g>${bmBase()}${front}<text x="59" y="230">Frente</text></g><g transform="translate(118 0)">${bmBase()}${back}<text x="59" y="230">Espalda</text></g>`;
+}
+const musList=a=>a.map(k=>MUSN[k]).join(', ');
+function musHTML(x){
+ const M=MUS[x.id];if(!M)return '';
+ const lbl=`Músculos que trabaja. Principal: ${musList(M.p)}${M.s.length?`. Ayuda: ${musList(M.s)}`:''}.`;
+ return `<div class="mus"><svg class="bm" viewBox="0 0 236 236" role="img" aria-label="${esc(lbl)}">${bmSVG(M)}</svg><div><b>Músculos que trabaja</b><p><i class="sw mp" aria-hidden="true"></i>Principal: ${esc(musList(M.p))}</p>${M.s.length?`<p><i class="sw ms" aria-hidden="true"></i>Ayuda: ${esc(musList(M.s))}</p>`:''}</div></div>`;
+}
+
 /* animación del movimiento: solo en las fichas que la piden y solo mientras se ven */
 const AN=new Map(),AN_SKIP=new Set(['arrow','arrows']);
 let anRaf=0,anLast=0;
@@ -1570,7 +1647,7 @@ function lerpPose(x,t){
  }
  return P;
 }
-const figAt=(x,t)=>(x.view==='front'?figFront:x.view==='seat'?figSeat:figSide)(x,lerpPose(x,t));
+const figAt=(x,t)=>{const P=lerpPose(x,t);P._mus=musSeg(x);return(x.view==='front'?figFront:x.view==='seat'?figSeat:figSide)(x,P)};
 function anTick(now){
  anRaf=0;
  if(now-anLast>=33){anLast=now;for(const [c,a] of AN){if(!c.isConnected){AN.delete(c);continue}if(a.vis)a.svg.innerHTML=figAt(a.x,anPhase(now-a.t0))}}
