@@ -102,6 +102,26 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 
 /* formulario */
 .reg{max-width:780px}
+.reg .types{margin:10px 0 16px}.reg .types button{flex-direction:row;justify-content:center;gap:8px;min-height:58px;padding:8px 6px;font-size:19px}.reg .types svg{width:26px;height:26px}.reg .types small{display:none}
+.fcard{background:var(--card);border-radius:16px;padding:14px 14px 6px;margin:6px 0 12px}.fh{font-size:19px;margin-bottom:8px}.fcard .g3{margin-bottom:4px}
+.watch{margin:2px 0 8px}.watch>summary{cursor:pointer;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px}.watch>summary .mut{font-weight:400}.watch>summary::-webkit-details-marker,.talert>summary::-webkit-details-marker{display:none}.watch>summary::after,.talert>summary::after{content:"▾";color:var(--mut);margin-left:4px}.watch[open]>summary::after,.talert[open]>summary::after{content:"▴"}
+.talert{grid-column:1/-1}.talert>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--mut);min-height:36px;display:flex;align-items:center}.talert>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.inlive .timer{display:none}
+#qstart{margin-bottom:16px}#qstart h3{font-size:19px;margin-bottom:8px}#qstart p{font-size:15px;margin-top:8px}
+.qsr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr));gap:8px}
+.qsb{display:grid;gap:2px;text-align:left;border:2px solid var(--line);background:var(--card);color:inherit;font:inherit;border-radius:14px;padding:8px 10px 10px;cursor:pointer}.qsb:hover{border-color:var(--ink)}
+.qsf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-bottom:4px}.qsf svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:8px}
+.qsb b{font:700 17px/1.15 var(--fc)}.qsb small{font-size:13px;color:var(--mut)}
+.ex.excur{border:2px solid var(--run)}.ex.fold{padding:8px 12px}.ex.fold .exh{margin-bottom:4px}
+.exh{gap:10px}.exth{flex:none;width:52px;height:52px;border-radius:10px;overflow:hidden;background:var(--bg);display:grid;place-items:center;color:var(--mut)}.exth svg{width:52px;height:52px;display:block}.exth.ph svg{width:24px;height:24px}
+.exn{flex:1;min-width:0;display:grid;gap:3px}.exsub{font-size:14px;color:var(--mut);line-height:1.3}.exsub .how{margin:0;font-size:14px}.exsub .ideal{display:inline;margin:0;font-size:14px}
+.exp{flex:none;font:700 15px/1 var(--fc);background:var(--bg);border-radius:20px;padding:6px 9px;color:var(--mut)}.exp.ok{background:var(--str);color:var(--on-str)}
+.exf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:6px}.exf .seg{margin:0}
+.exo{margin:2px 0 2px 62px}
+.lrest{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:var(--card);border-radius:12px;padding:10px 12px}.lrest span{font-weight:700}.lrest output{font:700 40px/1 var(--fc);flex:1}.lrest.done{background:var(--acc);color:#1a1404}
+.lrs{flex-direction:row;align-items:center;gap:6px;font-size:15px;font-weight:600}.lrs select{width:auto;min-height:40px;padding:4px 30px 4px 10px}
+.calc small{display:block;font-size:14px;margin-top:2px}
+@media(max-width:560px){.reg .types button{font-size:17px;gap:6px;min-height:54px}.exo{margin-left:0}}
 .types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 18px}
 .types button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 12px;border:2px solid var(--line);border-radius:14px;background:var(--card);font:700 20px/1 var(--fc);cursor:pointer}
 .types svg{width:32px;height:32px}
@@ -465,18 +485,22 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
         </div>
         <form id="form" novalidate>
           <div id="f-spec"></div>
+          <div class="fcard">
+          <h3 class="fh">Detalles de la sesión</h3>
           <div class="g3">
             <label>Fecha<input type="date" id="f-date" data-k="date"></label>
             <label id="f-min-l">Duración (min)<input id="f-min" data-k="min" inputmode="numeric" placeholder="45"></label>
             <label>Esfuerzo percibido<select id="f-rpe" data-k="rpe"><option value="">Sin indicar</option></select></label>
           </div>
-          <p class="sub2">Datos de tu reloj o app (opcional)</p>
+          <details class="watch" id="f-watch"><summary>Datos de tu reloj o app <span class="mut">(opcional)</span></summary>
           <div class="g3">
             <label>Calorías<input id="f-kcal" data-k="kcal" inputmode="numeric" placeholder="kcal"></label>
             <label>FC media<input id="f-hr" data-k="hr" inputmode="numeric" placeholder="ppm"></label>
             <label>FC máxima<input id="f-hrmax" data-k="hrmax" inputmode="numeric" placeholder="ppm"></label>
           </div>
+          </details>
           <label class="full">Notas<textarea id="f-notes" data-k="notes" rows="2" placeholder="Cómo te sentiste, molestias, clima, calzado…"></textarea></label>
+          </div>
           <p id="f-err" class="err" role="alert"></p>
           <div class="actions">
             <button type="submit" class="btn primary" id="f-save">Guardar sesión</button>
@@ -667,7 +691,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 /* Protege tus datos al estrenar una versión: antes de que arranque la app guarda una copia exacta
    de lo que hay en este dispositivo. Si la app falla al abrir, deja tus datos como estaban. */
 (()=>{
- const LS='diario-entreno-v1',LSB='diario-entreno-version',LSC='diario-entreno-copia-previa',BUILD='23';
+ const LS='diario-entreno-v1',LSB='diario-entreno-version',LSC='diario-entreno-copia-previa',BUILD='24';
  let raw=null;try{raw=localStorage.getItem(LS)}catch{}
  try{const prev=localStorage.getItem(LSB);if(prev!==BUILD){if(raw!=null)localStorage.setItem(LSC,JSON.stringify({motivo:'al estrenar la versión nueva',de:prev||'anterior',a:BUILD,fecha:Date.now(),datos:raw}));localStorage.setItem(LSB,BUILD)}}catch{}
  const A=window.__arranque={ok:false};
@@ -1106,10 +1130,11 @@ function figSeat(x,P){
 const figSVG=(x,P,label)=>`<svg viewBox="${x.vb||'0 -16 100 114'}" role="img" aria-label="${esc(label)}">${(x.view==='front'?figFront:x.view==='seat'?figSeat:figSide)(x,P)}</svg>`;
 
 /* formulario */
-const FUERZA=`<div class="timer"><span class="tl">Descanso</span><output id="rest-out" aria-live="polite">—</output><button type="button" class="btn sm ghost" id="rest-stop">Parar</button><div class="presets">${[30,45,60,90,120,180].map(s=>`<button type="button" class="btn sm" data-rest="${s}">${hms(s)}</button>`).join('')}</div><div class="talert"><button type="button" class="btn sm ghost" id="rest-test">Probar sonido</button><label class="chk" id="rest-nl"><input type="checkbox" id="rest-notif"> Avisarme también con una notificación</label><span class="mut" id="rest-nh" hidden></span></div></div>
+const FUERZA=`<div id="qstart" hidden></div>
+<div class="timer"><span class="tl">Descanso</span><output id="rest-out" aria-live="polite">—</output><button type="button" class="btn sm ghost" id="rest-stop">Parar</button><div class="presets">${[30,45,60,90,120,180].map(s=>`<button type="button" class="btn sm" data-rest="${s}">${hms(s)}</button>`).join('')}</div><details class="talert"><summary>Sonido y avisos</summary><div><button type="button" class="btn sm ghost" id="rest-test">Probar sonido</button><label class="chk" id="rest-nl"><input type="checkbox" id="rest-notif"> Avisarme también con una notificación</label><span class="mut" id="rest-nh" hidden></span></div></details></div>
 <div id="live" class="live idle"></div>
 <div id="ex-list"></div>
-<div class="row"><button type="button" class="btn" data-act="ex-add">Añadir ejercicio</button><button type="button" class="btn ghost" data-act="ex-copy">Copiar ejercicios de la última sesión</button><a class="btn ghost" href="#ejercicios">Ver ejercicios con mancuernas</a></div>
+<div class="row"><button type="button" class="btn" data-act="ex-add">+ Añadir ejercicio</button><button type="button" class="btn ghost" data-act="ex-copy">Copiar la última sesión</button><a class="btn ghost" href="#ejercicios">Elegir una rutina</a></div>
 <p class="calc" id="calc"></p>`;
 const ESC=`<div class="seg" role="group" aria-label="Máquina"><button type="button" data-mode="maquina">Máquina escaladora</button><button type="button" data-mode="cinta">Caminadora</button></div>
 <div class="g3" id="s-ci">
@@ -1135,6 +1160,7 @@ function renderForm(){
  for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===d.sm);
  if(t==='escaleras')escMode();
  $('f-min-l').hidden=t==='running';
+ if(d.kcal||d.hr||d.hrmax)$('f-watch').open=true;
  const ed=S.editId&&all().find(x=>x.id===S.editId);
  $('edit-note').hidden=!S.editId;
  if(ed)$('edit-txt').textContent=`Editando ${T[ed.type].n.toLowerCase()} del ${fdate(ed.date)}`;
@@ -1143,16 +1169,19 @@ function renderForm(){
  calc();tick();saveDraft();
 }
 function escMode(){const c=S.draft.sm==='cinta';if($('s-ci')){$('s-ci').hidden=!c;$('s-st').hidden=c}}
+const exOpen=new Set();
 function renderEx(){
  const L=$('ex-list');if(!L)return;const cur=S.draft.ws?curSet():null;
- L.innerHTML=S.draft.ex.map((e,i)=>`<fieldset class="ex" data-i="${i}">
-<div class="exh"><input id="ex-${i}-n" data-f="n" list="ex-presets" placeholder="Ejercicio, p. ej. Sentadilla" value="${esc(e.n)}" aria-label="Ejercicio ${i+1}" autocomplete="off"><button type="button" class="x" data-act="ex-del">Quitar</button></div>
-${libOf(e.n)?`<a class="how" href="#ej-${libOf(e.n).id}">Ver cómo se hace</a>`:''}${!e.t&&e.n&&recFor(e.n)?`<span class="ideal">Tu peso ideal: ${esc(recFor(e.n).short)}</span>`:''}
-<div class="seg sm" role="group" aria-label="Medir el ejercicio ${i+1} por"><button type="button" data-act="by-reps" aria-pressed="${!e.t}">Repeticiones</button><button type="button" data-act="by-time" aria-pressed="${!!e.t}">Tiempo</button></div>
-<div class="sh${e.t?' t':''}"><span>Serie</span>${e.t?'<span>Minutos</span><span>Segundos</span>':'<span>Repeticiones</span>'}<span>${libOf(e.n)&&libOf(e.n).maq?'Kg de la máquina':'Kg por mancuerna'}</span><span></span><span></span></div>
+ const live=!!S.draft.ws;
+ const Q=$('qstart');if(Q){const named=S.draft.ex.some(e=>String(e.n||'').trim());Q.hidden=named||!!S.editId||live;
+  if(!Q.hidden)Q.innerHTML=`<h3>Empieza con una rutina</h3><div class="qsr">${RUTINAS.map(R=>`<button type="button" class="qsb" data-qrut="${R.id}"><span class="qsf" aria-hidden="true">${rutEx(R).slice(0,3).map(x=>thumb(x,true)).join('')}</span><b>${esc(R.n)}</b><small>${R.ex.length} ejercicios</small></button>`).join('')}</div><p class="mut">O anota tus ejercicios a mano aquí abajo.</p>`}
+ L.innerHTML=S.draft.ex.map((e,i)=>{const X=libOf(e.n),rec=!e.t&&e.n&&recFor(e.n),nm=String(e.n||'').trim(),dn=e.sets.filter(x=>x.done).length,all=!!nm&&e.sets.length>0&&dn===e.sets.length,fold=live&&all&&!exOpen.has(i);
+ return `<fieldset class="ex${fold?' fold':''}${cur&&cur.i===i?' excur':''}" data-i="${i}">
+<div class="exh">${X?`<a class="exth" href="#ej-${X.id}" aria-label="Ver cómo se hace: ${esc(X.n)}">${thumb(X,true)}</a>`:`<span class="exth ph" aria-hidden="true">${ICON.str}</span>`}<div class="exn"><input id="ex-${i}-n" data-f="n" list="ex-presets" placeholder="Ejercicio, p. ej. Sentadilla" value="${esc(e.n)}" aria-label="Ejercicio ${i+1}" autocomplete="off">${X||rec?`<span class="exsub">${X?`<a class="how" href="#ej-${X.id}">Cómo se hace</a>`:''}${X&&rec?' · ':''}${rec?`<span class="ideal">Tu peso ideal: ${esc(rec.short)}</span>`:''}</span>`:''}</div>${live&&nm?`<span class="exp${all?' ok':''}">${all?'✓ ':''}${dn}/${e.sets.length}</span>`:''}<button type="button" class="x big" data-act="ex-del" aria-label="Quitar ${nm?esc(e.n):'el ejercicio '+(i+1)}">×</button></div>
+${fold?`<button type="button" class="btn sm ghost exo" data-act="ex-open">Ver o cambiar sus series</button>`:`<div class="sh${e.t?' t':''}"><span>Serie</span>${e.t?'<span>Minutos</span><span>Segundos</span>':'<span>Repeticiones</span>'}<span>${libOf(e.n)&&libOf(e.n).maq?'Kg de la máquina':'Kg por mancuerna'}</span><span></span><span></span></div>
 ${e.sets.map((x,j)=>`<div class="set${e.t?' t':''}${x.done?(x.skip?' skip':' done'):''}${cur&&cur.i===i&&cur.j===j?' cur':''}"><span class="sn">${j+1}</span>${e.t?`<input id="ex-${i}-${j}-mi" data-f="mi" data-j="${j}" inputmode="numeric" value="${esc(x.mi)}" placeholder="1" aria-label="Minutos, serie ${j+1}"><input id="ex-${i}-${j}-se" data-f="se" data-j="${j}" inputmode="numeric" value="${esc(x.se)}" placeholder="30" aria-label="Segundos, serie ${j+1}">`:`<input id="ex-${i}-${j}-r" data-f="r" data-j="${j}" inputmode="numeric" value="${esc(x.r)}" placeholder="8" aria-label="Repeticiones, serie ${j+1}">`}<input id="ex-${i}-${j}-kg" data-f="kg" data-j="${j}" inputmode="decimal" value="${esc(x.kg)}" placeholder="—" aria-label="${libOf(e.n)&&libOf(e.n).maq?'Kg de la máquina':'Kg por mancuerna'}, serie ${j+1}"><button type="button" class="x ok" data-act="set-check" data-j="${j}" aria-pressed="${!!x.done&&!x.skip}" aria-label="Serie ${j+1} hecha">✓</button><button type="button" class="x big" data-act="set-del" data-j="${j}" aria-label="Quitar serie ${j+1}">×</button></div>`).join('')}
-<button type="button" class="btn sm" data-act="set-add">Añadir serie</button>
-</fieldset>`).join('');
+<div class="exf"><button type="button" class="btn sm" data-act="set-add">Añadir serie</button><div class="seg sm" role="group" aria-label="Medir el ejercicio ${i+1} por"><button type="button" data-act="by-reps" aria-pressed="${!e.t}">Repeticiones</button><button type="button" data-act="by-time" aria-pressed="${!!e.t}">Tiempo</button></div></div>`}
+</fieldset>`}).join('');
  renderLive();
 }
 /* entreno en curso: repeticiones y series marcadas a medida que se hacen */
@@ -1162,17 +1191,18 @@ function liveStats(){let tot=0,done=0;for(const e of S.draft.ex){if(!String(e.n|
 const setSecs=x=>(num(x.mi)||0)*60+(num(x.se)||0);
 function renderLive(){
  const L=$('live');if(!L)return;const D=S.draft;
+ $('f-spec').classList.toggle('inlive',!!D.ws);L.hidden=!D.ws&&!D.ex.some(e=>String(e.n||'').trim());
  if(!D.ws){L.className='live idle';L.innerHTML='<button type="button" class="btn primary" data-act="live-start">Empezar entreno</button><span class="mut">Ve marcando cada repetición y cada serie mientras entrenas. El descanso empieza solo al terminar cada serie.</span>';return}
  const c=curSet(),st=liveStats(),mins=Math.max(1,Math.round((Date.now()-D.ws)/60000));
- const rest=`<label class="rutv">Descanso entre series<select id="live-rest">${[30,45,60,90,120].map(v=>`<option value="${v}"${+D.rest===v?' selected':''}>${hms(v)}</option>`).join('')}</select></label>`;
- const prog=`<div class="lp"><span><b>${st.done}</b> de ${st.tot} series hechas · ${mins} min</span><button type="button" class="btn sm ghost" data-act="live-end">Terminar y guardar</button></div>`;
+ const rest='',rb=restI?`<div class="lrest"><span>Descansa</span><output id="live-rest-out">${hms(Math.max(0,Math.ceil((restEnd-Date.now())/1000)))}</output><button type="button" class="btn sm" data-act="rest-skip">Saltar descanso</button></div>`:restFin&&Date.now()-restFin<6000?`<div class="lrest done"><span>Descanso terminado</span><b>¡A por la siguiente serie!</b></div>`:'';
+ const prog=`<div class="lp"><span><b>${st.done}</b> de ${st.tot} series · ${mins} min</span><label class="lrs">Descanso<select id="live-rest">${[30,45,60,90,120].map(v=>`<option value="${v}"${+D.rest===v?' selected':''}>${hms(v)}</option>`).join('')}</select></label><button type="button" class="btn sm ghost" data-act="live-end">Terminar y guardar</button></div>`;
  if(!c){L.className='live fin';L.innerHTML=`<div class="lh"><p class="lt">Entreno completado</p><span class="mut">Has terminado todas las series. Revisa los datos y guarda la sesión.</span></div><button type="button" class="btn primary big" data-act="live-end">Guardar sesión</button>${prog}`;return}
  const tgt=c.e.t?0:Math.round(num(c.x.r)||0),kg=num(c.x.kg),cnt=D.cnt|0,kgT=kg?` · ${nf(kg)} kg por mancuerna`:'';
  const head=`<div class="lh"><span class="mut">Ahora</span><p class="lt">${esc(c.e.n)}</p><span>Serie ${c.j+1} de ${c.e.sets.length} · ${c.e.t?hms(setSecs(c.x)):tgt?tgt+' repeticiones':'repeticiones libres'}${esc(kgT)}</span></div>`;
  L.className='live';
- if(c.e.t){L.innerHTML=head+`<output class="lw" id="live-w">${hms(workI?Math.max(0,Math.ceil((workEnd-Date.now())/1000)):setSecs(c.x))}</output><div class="lc"><button type="button" class="btn primary big" data-act="work-go"${workI?' disabled':''}>${workI?'Serie en marcha':'Empezar la serie'}</button></div><div class="lc"><button type="button" class="btn" data-act="set-done">Serie hecha</button><button type="button" class="btn ghost" data-act="set-skip">Saltar</button></div>`+rest+prog;return}
+ if(c.e.t){L.innerHTML=rb+head+`<output class="lw" id="live-w">${hms(workI?Math.max(0,Math.ceil((workEnd-Date.now())/1000)):setSecs(c.x))}</output><div class="lc"><button type="button" class="btn primary big" data-act="work-go"${workI?' disabled':''}>${workI?'Serie en marcha':'Empezar la serie'}</button></div><div class="lc"><button type="button" class="btn" data-act="set-done">Serie hecha</button><button type="button" class="btn ghost" data-act="set-skip">Saltar</button></div>`+rest+prog;return}
  const n=Math.max(tgt,cnt);
- L.innerHTML=head+`<div class="dots" role="img" aria-label="${cnt} de ${tgt||cnt} repeticiones">${Array.from({length:n},(_,k)=>`<i class="${k<cnt?'on':''}"></i>`).join('')}</div><button type="button" class="btn primary big" data-act="rep-plus"><span>+1 repetición</span><span class="cnt">${cnt}${tgt?' / '+tgt:''}</span></button><div class="lc"><button type="button" class="btn" data-act="rep-minus" aria-label="Quitar una repetición">−1</button><button type="button" class="btn${tgt&&cnt>=tgt?' primary':''}" data-act="set-done">Serie hecha${cnt?` (${cnt})`:''}</button><button type="button" class="btn ghost" data-act="set-skip">Saltar</button></div>`+rest+prog;
+ L.innerHTML=rb+head+`<div class="dots" role="img" aria-label="${cnt} de ${tgt||cnt} repeticiones">${Array.from({length:n},(_,k)=>`<i class="${k<cnt?'on':''}"></i>`).join('')}</div><button type="button" class="btn primary big" data-act="rep-plus"><span>+1 repetición</span><span class="cnt">${cnt}${tgt?' / '+tgt:''}</span></button><div class="lc"><button type="button" class="btn" data-act="rep-minus" aria-label="Quitar una repetición">−1</button><button type="button" class="btn${tgt&&cnt>=tgt?' primary':''}" data-act="set-done">Serie hecha${cnt?` (${cnt})`:''}</button><button type="button" class="btn ghost" data-act="set-skip">Saltar</button></div>`+rest+prog;
 }
 function markDone(skip){
  const c=curSet();if(!c)return;const D=S.draft;
@@ -1201,17 +1231,17 @@ function calc(){
  if(S.type==='fuerza'){let n=0,r=0,v=0,tt=0;const hasT=d.ex.some(e=>e.t),anyDone=d.ex.some(e=>e.sets.some(x=>x.done&&!x.skip));
   for(const e of d.ex)for(const x of e.sets){if(anyDone&&!(x.done&&!x.skip))continue;if(e.t){const ss=(num(x.mi)||0)*60+(num(x.se)||0);if(ss>0){n++;tt+=ss}}else{const rr=num(x.r)||0,kk=num(x.kg)||0;if(rr>0){n++;r+=rr;v+=rr*kk}}}
   const P=[];if(r)P.push(`<b>${nf(v,0)} kg</b> de volumen`,`${nf(r,0)} repeticiones`);if(tt)P.push(r?`${hms(tt)} por tiempo`:`<b>${hms(tt)}</b> por tiempo`);if(n)P.push(`${n} series`);
-  o.innerHTML=(n?P.join(' · '):'Anota cada serie: repeticiones y kilos, o minutos, segundos y kilos si eliges «Tiempo». Con peso corporal, deja los kilos vacíos.')+'<br>Los kilos son los de una sola mancuerna, aunque lleves una en cada mano'+(d.ex.some(e=>{const L=libOf(e.n);return L&&L.maq})?'; en las máquinas, el peso que marca la máquina.':'.');}
+  o.innerHTML=(n?P.join(' · '):'Anota repeticiones y kilos de cada serie, o el tiempo si eliges «Tiempo». Con peso corporal, deja los kilos vacíos.')+'<small>Kilos de una sola mancuerna, aunque lleves una en cada mano'+(d.ex.some(e=>{const L=libOf(e.n);return L&&L.maq})?'; en las máquinas, el peso que marca la máquina.':'.')+'</small>';}
  else if(S.type==='escaleras'&&d.sm==='cinta'){const i=num(d.ci)||0,m=num(d.min)||0,k=num(d.ck)||0,up=k*1000*Math.sin(Math.atan(i/100));
-  o.innerHTML=m>0?`<b>${nf(m,0)} min</b> al ${nf(i,1)} %${k>0?` · ${nf(k/(m/60),1)} km/h · ≈ ${nf(up,0)} m de desnivel (≈ ${nf(up/STEPM,0)} escalones)`:''}`:'Pon la inclinación y la duración más abajo. Si Strava te da la distancia, añádela para calcular el desnivel. Las calorías y la frecuencia cardiaca puedes anotarlas o traerlas de Strava.';}
- else if(S.type==='escaleras'){const e=num(d.stp)||0,m=num(d.min)||0;o.innerHTML=e>0?`<b>${nf(e,0)} escalones</b> · ≈ ${nf(e*STEPM,0)} m de desnivel (20 cm por escalón)${m>0?` · ${nf(e/m,0)} escalones/min`:''}`:'Pon los escalones totales que marca la máquina y la duración más abajo. Las calorías y la frecuencia cardiaca puedes anotarlas o traerlas de Strava.';}
+  o.innerHTML=m>0?`<b>${nf(m,0)} min</b> al ${nf(i,1)} %${k>0?` · ${nf(k/(m/60),1)} km/h · ≈ ${nf(up,0)} m de desnivel (≈ ${nf(up/STEPM,0)} escalones)`:''}`:'Pon la inclinación y, abajo, la duración. Si Strava te da la distancia, añádela para calcular el desnivel.';}
+ else if(S.type==='escaleras'){const e=num(d.stp)||0,m=num(d.min)||0;o.innerHTML=e>0?`<b>${nf(e,0)} escalones</b> · ≈ ${nf(e*STEPM,0)} m de desnivel (20 cm por escalón)${m>0?` · ${nf(e/m,0)} escalones/min`:''}`:'Pon los escalones que marca la máquina y, abajo, la duración.';}
  else if(false){const f=(num(d.sf)||0)*(num(d.sr)||0);o.innerHTML=f?`<b>${nf(f,0)} pisos</b> · ≈ ${nf(f*3,0)} m de desnivel (3 m por piso)`:'Multiplica pisos por subidas: 10 pisos × 6 subidas = 60 pisos. Si tu máquina o tu app no da pisos, pon solo la duración más abajo.';}
  else{const km=num(d.rk)||0,s=(num(d.rh)||0)*3600+(num(d.rm)||0)*60+(num(d.rs)||0);o.innerHTML=km>0&&s>0?`<b>${pace(s,km)} /km</b> · ${nf(km/(s/3600),1)} km/h · ${hms(s)}`:'El ritmo y la velocidad se calculan solos.';}
 }
 
 /* temporizador de descanso */
 const LSNOT='diario-entreno-aviso';
-let restEnd=0,restI=null,actx=null,wake=null,restDone=true,lastBlip=0,flashT=0;
+let restFin=0,restEnd=0,restI=null,actx=null,wake=null,restDone=true,lastBlip=0,flashT=0;
 function audio(){
  try{if(navigator.audioSession)navigator.audioSession.type='transient'}catch{}
  try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume()}catch{}
@@ -1233,11 +1263,12 @@ function flash(on){const t=document.querySelector('.timer');if(t)t.classList.tog
 function finishRest(){
  clearInterval(restI);restI=null;const o=$('rest-out');if(o)o.textContent='Listo';
  if(restDone)return;restDone=true;chime();flash(true);notify();letSleep();
+ restFin=Date.now();if(S.draft.ws){renderLive();setTimeout(()=>{if(S.draft.ws)renderLive()},6100)}
 }
 function tick(){
  const o=$('rest-out');if(!restI){if(o&&restEnd&&Date.now()>=restEnd)o.textContent='Listo';return}
  const left=Math.max(0,Math.ceil((restEnd-Date.now())/1000));
- if(o)o.textContent=hms(left);
+ if(o)o.textContent=hms(left);const lo=$('live-rest-out');if(lo)lo.textContent=hms(left);
  if(left>0&&left<=3&&left!==lastBlip){lastBlip=left;blip()}
  if(left<=0)finishRest();
 }
@@ -1889,12 +1920,15 @@ form.addEventListener('input',e=>{
 form.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.rest){startRest(+b.dataset.rest);return}
+ if(b.dataset.qrut){const R=RUTINAS.find(x=>x.id===b.dataset.qrut);if(R){addRut(R,(lsRead(LSL)||{})[R.id]||3,false);renderEx();calc();saveDraft();toast(`${R.n}: toca «Empezar entreno» para ir marcando cada serie`);$('live').scrollIntoView({block:'nearest'})}return}
  if(b.id==='rest-stop'){stopRest();return}
  if(b.id==='rest-test'){audio();chime();return}
  if(b.dataset.mode){S.draft.sm=b.dataset.mode;for(const x of document.querySelectorAll('[data-mode]'))x.setAttribute('aria-pressed',x===b);escMode();calc();saveDraft();return}
  const a=b.dataset.act;if(!a)return;
  const D=S.draft,fs=b.closest('.ex'),i=fs?+fs.dataset.i:-1;
- if(a==='live-start'){if(!D.ex.some(e=>String(e.n||'').trim())){toast('Añade primero un ejercicio o una rutina');return}D.ws=Date.now();D.cnt=0;audio();renderEx();saveDraft();$('live').scrollIntoView({block:'nearest'});return}
+ if(a==='live-start'){if(!D.ex.some(e=>String(e.n||'').trim())){toast('Añade primero un ejercicio o una rutina');return}D.ws=Date.now();D.cnt=0;exOpen.clear();audio();renderEx();saveDraft();$('live').scrollIntoView({block:'nearest'});return}
+ if(a==='rest-skip'){stopRest();restFin=0;renderLive();return}
+ if(a==='ex-open'){exOpen.add(i);renderEx();return}
  if(a==='rep-plus'){D.cnt=(D.cnt|0)+1;try{navigator.vibrate&&navigator.vibrate(15)}catch{}renderLive();saveDraft();return}
  if(a==='rep-minus'){D.cnt=Math.max(0,(D.cnt|0)-1);renderLive();saveDraft();return}
  if(a==='set-done'){markDone(false);return}
