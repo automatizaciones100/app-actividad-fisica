@@ -218,6 +218,23 @@ input[type=file]{padding:9px 10px}
 .stp{margin:0;padding-left:22px}.stp li{margin-bottom:4px}
 .avoid{font-size:15px;color:var(--mut)}.avoid b{color:var(--ink)}
 .media{display:flex;flex-wrap:wrap;gap:8px}
+.srch{display:block;margin:4px 0 6px}.srch input{border-radius:14px;min-height:50px;padding-left:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,180px),1fr));gap:12px;margin-top:12px}
+.tile{position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:16px;padding:8px 12px 12px;text-decoration:none;color:inherit;border:2px solid transparent}
+.tile:hover,.rc:hover,.row-ej:hover{border-color:var(--line)}
+.tile svg{width:100%;height:auto;max-height:150px}
+.tile b{font:700 19px/1.1 var(--fc);margin-top:6px}.tile span{font-size:14px;color:var(--mut);margin-top:3px;line-height:1.3}
+.tile .tg{align-self:flex-start;margin-top:8px;font:700 11px/1 var(--f);font-style:normal;letter-spacing:.03em;text-transform:uppercase;color:var(--mut);background:var(--bg);border-radius:20px;padding:5px 8px}
+.rcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:12px}
+.rc{display:grid;gap:3px;background:var(--card);border-radius:16px;padding:12px 14px 14px;text-decoration:none;color:inherit;border:2px solid transparent}
+.rcf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:6px}.rcf svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:10px}
+.rc b{font:700 21px/1.1 var(--fc)}.rc span{font-size:14px;color:var(--mut)}.rc .go{color:var(--run);font-weight:700;font-size:15px;margin-top:4px}
+.ejrows{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.row-ej{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:6px 14px 6px 6px;text-decoration:none;color:inherit;border:2px solid transparent}
+.row-ej svg{width:64px;height:auto;display:block;background:var(--bg);border-radius:10px}.row-ej b{display:block;font:700 18px/1.15 var(--fc)}.row-ej small{display:block;color:var(--mut);font-size:14px;line-height:1.3}.row-ej>span:last-child{font-size:22px;color:var(--mut)}
+.rut.rutp{background:none;padding:0}.rutp .actions{margin-top:4px}
+.det{max-width:760px;border:0;padding:0}.det h2{margin:0}.det h3{margin-top:8px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:18px;max-width:760px;border-top:1px solid var(--line);padding-top:6px}.pn a{font-weight:700;text-decoration:none;color:var(--mut);min-height:44px;display:inline-flex;align-items:center}.pn a:last-child{text-align:right}
 .mus{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:8px 16px;align-items:center}
 @media(max-width:560px){.mus{grid-template-columns:minmax(0,1fr)}.mus .bm{max-width:270px;margin:0 auto}}.mus p{margin:4px 0 0;font-size:15px}.bm{width:100%;height:auto;display:block}
 .bm .b{fill:var(--mb);stroke:var(--mb)}.bm .n{fill:var(--mn);stroke:var(--mn)}.bm .mp{fill:var(--z4);stroke:var(--z4)}.bm .ms{fill:var(--z2);stroke:var(--z2)}.bm text{fill:var(--mut);font:700 11px var(--f);text-anchor:middle;stroke:none}
@@ -556,21 +573,29 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     <div class="wrap">
       <div id="ej-home">
         <h2>Ejercicios</h2>
-        <p class="lead">Elige qué quieres trabajar. Cada zona tiene sus ejercicios con dibujos, para mancuernas, step, TRX y máquinas, y sus rutinas listas.</p>
-        <div id="zonas" class="zonas"></div>
-        <h3 class="sec">Rutinas listas</h3>
-        <div id="ruts" class="ruts"></div>
-        <p class="mut" style="margin-top:14px">¿Qué peso usar? Haz la prueba en <a href="#progreso" data-gorm="1">Progreso › Mi RM y peso ideal</a>.</p>
+        <p class="lead">Elige una zona, busca un ejercicio o empieza una rutina.</p>
+        <label class="srch"><span class="vh">Buscar ejercicio</span><input id="ej-q" type="search" placeholder="Buscar ejercicio o músculo" autocomplete="off" enterkeyhint="search"></label>
+        <div id="ej-res" hidden></div>
+        <div id="ej-main">
+          <h3 class="sec">Zonas</h3>
+          <div id="zonas" class="zonas"></div>
+          <h3 class="sec">Rutinas listas</h3>
+          <div id="ruts" class="rcs"></div>
+          <p class="mut" style="margin-top:14px">¿Qué peso usar? Haz la prueba en <a href="#progreso" data-gorm="1">Progreso › Mi RM y peso ideal</a>.</p>
+        </div>
       </div>
       <div id="ej-zona" hidden>
         <a class="back" href="#ejercicios">← Todas las zonas</a>
         <h2 id="z-title"></h2>
         <p id="z-sub" class="lead"></p>
-        <div id="z-ruts" class="ruts"></div>
         <div class="hbar" role="group" aria-label="Filtrar por material" id="lib-g"></div>
-        <div id="lib" class="lib"></div>
-        <input type="file" id="vid-in" accept="video/*" hidden>
+        <div id="lib" class="tiles"></div>
+        <h3 class="sec" id="z-ruts-h">Rutinas de esta zona</h3>
+        <div id="z-ruts" class="rcs"></div>
       </div>
+      <div id="ej-det" hidden></div>
+      <div id="ej-rut" hidden></div>
+      <input type="file" id="vid-in" accept="video/*" hidden>
       <p class="mut" style="margin-top:22px">Guía general de técnica. Si un ejercicio te produce dolor (no el esfuerzo normal), para. Si tienes una lesión o un problema de salud, consulta antes a un profesional.</p>
     </div>
   </section>
@@ -582,7 +607,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 /* Protege tus datos al estrenar una versión: antes de que arranque la app guarda una copia exacta
    de lo que hay en este dispositivo. Si la app falla al abrir, deja tus datos como estaban. */
 (()=>{
- const LS='diario-entreno-v1',LSB='diario-entreno-version',LSC='diario-entreno-copia-previa',BUILD='20';
+ const LS='diario-entreno-v1',LSB='diario-entreno-version',LSC='diario-entreno-copia-previa',BUILD='21';
  let raw=null;try{raw=localStorage.getItem(LS)}catch{}
  try{const prev=localStorage.getItem(LSB);if(prev!==BUILD){if(raw!=null)localStorage.setItem(LSC,JSON.stringify({motivo:'al estrenar la versión nueva',de:prev||'anterior',a:BUILD,fecha:Date.now(),datos:raw}));localStorage.setItem(LSB,BUILD)}}catch{}
  const A=window.__arranque={ok:false};
@@ -1298,15 +1323,16 @@ function draw(){
 }
 const VIEWS=['inicio','registrar','ejercicios','historial','progreso'];
 function route(){
- const h=location.hash.slice(1),ej=/^ej-[a-z-]+$/.test(h)&&LIB.find(x=>'ej-'+x.id===h),zn=/^zona-[a-z-]+$/.test(h)&&ZONAS.find(z=>'zona-'+z.id===h);
- S.view=VIEWS.includes(h)?h:h==='strava'?'progreso':ej||zn?'ejercicios':'inicio';
- const nz=ej?zoneOf(ej):zn?zn.id:h==='ejercicios'?'':S.zona||'';if(nz!==S.zona){S.zona=nz;S.eq='Todo'}
+ const h=location.hash.slice(1),ej=/^ej-[a-z-]+$/.test(h)&&LIB.find(x=>'ej-'+x.id===h),zn=/^zona-[a-z-]+$/.test(h)&&ZONAS.find(z=>'zona-'+z.id===h),rt=/^rutina-[a-z-]+$/.test(h)&&RUTINAS.find(R=>'rutina-'+R.id===h);
+ S.view=VIEWS.includes(h)?h:h==='strava'?'progreso':ej||zn||rt?'ejercicios':'inicio';
+ if(S.view==='ejercicios'){S.ej=ej?ej.id:'';S.rut=rt?rt.id:''}
+ const nz=ej?zoneOf(ej):zn?zn.id:h==='ejercicios'||rt?'':S.zona||'';if(nz!==S.zona){S.zona=nz;S.eq='Todo'}
  for(const v of VIEWS)$('v-'+v).hidden=v!==S.view;
  for(const a of document.querySelectorAll('.tabs a'))a.dataset.v===S.view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  render();
  if(S.view==='inicio')renderToday();
  if(h==='strava')requestAnimationFrame(()=>$('sv').scrollIntoView({block:'start'}));
- if(S.view==='ejercicios'){renderLib();if(ej)requestAnimationFrame(()=>{const c=document.getElementById(h);if(c)c.scrollIntoView({block:'start'})});else if(zn||h==='ejercicios')window.scrollTo(0,0)}
+ if(S.view==='ejercicios'){renderLib();if(ej||zn||rt||h==='ejercicios')window.scrollTo(0,0)}
 }
 function go(v){if(location.hash!=='#'+v)location.hash=v;else route();window.scrollTo(0,0)}
 
@@ -1502,40 +1528,73 @@ function addToDraft(list){
  for(const ex of list){const i=D.ex.findIndex(e=>!String(e.n||'').trim()&&e.sets.every(s=>!s.r&&!s.kg&&!s.mi&&!s.se));if(i>=0)D.ex[i]=ex;else D.ex.push(ex)}
  go('registrar');renderForm();
 }
-const rutHTML=(R,where)=>{const lv=(lsRead(LSL)||{})[R.id]||3;return `<section class="rut" data-r="${R.id}" aria-labelledby="rut-h-${where}-${R.id}">
-<h3 id="rut-h-${where}-${R.id}">${esc(R.n)}</h3>
-<p class="mut">${R.ex.length} ejercicios de ${R.r} repeticiones${R.rx?' (salvo donde se indica)':''}, con ${R.rest} segundos de descanso entre series. Empieza por el nivel I.${R.note?' '+esc(R.note):''}</p>
-<ol class="rutl">${R.ex.map(id=>LIB.find(x=>x.id===id)).filter(Boolean).map(x=>`<li><a href="#ej-${x.id}">${esc(x.n)}</a>${R.rx&&R.rx[x.id]?` · ${R.rx[x.id]}${R.per&&R.per[x.id]?' '+R.per[x.id]:''}`:''}</li>`).join('')}</ol>
+const fold=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const thumb=(x,mus)=>figSVG(x,{...x.B,arrow:null,arrows:null,_mus:mus?musSeg(x):null},'').replace('role="img" aria-label=""','aria-hidden="true"');
+const tileHTML=x=>`<a class="tile" href="#ej-${x.id}">${thumb(x,true)}<b>${esc(x.n)}</b><span>${esc(MUS[x.id]?cap1(musList(MUS[x.id].p)):x.m)}</span><i class="tg">${esc(eqOf(x))}</i></a>`;
+const rutEx=R=>R.ex.map(id=>LIB.find(x=>x.id===id)).filter(Boolean);
+const rutReps=(R,x)=>`${R.rx&&R.rx[x.id]?R.rx[x.id]:R.r} repeticiones${R.per&&R.per[x.id]?' '+R.per[x.id]:''}`;
+function rutCard(R){const ex=rutEx(R);return `<a class="rc" href="#rutina-${R.id}"><span class="rcf" aria-hidden="true">${ex.slice(0,4).map(x=>thumb(x)).join('')}</span><b>${esc(R.n)}</b><span>${ex.length} ejercicios · ${R.rest} s de descanso entre series</span><span class="go">Ver rutina →</span></a>`}
+function rutPage(R){
+ const lv=(lsRead(LSL)||{})[R.id]||3,ex=rutEx(R);
+ return `<a class="back" href="#ejercicios">← Ejercicios</a><section class="rut rutp" data-r="${R.id}" aria-labelledby="rut-h">
+<h2 id="rut-h">${esc(R.n)}</h2>
+<p class="lead">${ex.length} ejercicios de ${R.r} repeticiones${R.rx?' (salvo donde se indica)':''}, con ${R.rest} segundos de descanso entre series. Empieza por el nivel I.${R.note?' '+esc(R.note):''}</p>
 <div class="actions"><label class="rutv">Nivel<select class="rutlv">${[3,4,5].map((v,i)=>`<option value="${v}"${v===lv?' selected':''}>Nivel ${['I','II','III'][i]} · ${v} series</option>`).join('')}</select></label>
-<button type="button" class="btn primary" data-rut="${R.id}">Añadir la rutina a mi sesión</button></div></section>`};
+<button type="button" class="btn primary" data-rut="${R.id}">Añadir la rutina a mi sesión</button></div>
+<ol class="ejrows">${ex.map((x,i)=>`<li><a class="row-ej" href="#ej-${x.id}">${thumb(x,true)}<span><b>${i+1}. ${esc(x.n)}</b><small>${esc(rutReps(R,x))}${MUS[x.id]?' · '+esc(musList(MUS[x.id].p)):''}</small></span><span aria-hidden="true">›</span></a></li>`).join('')}</ol></section>`;
+}
+function detHTML(x){
+ const Z=ZONAS.find(z=>z.id===zoneOf(x))||ZONAS[0],list=LIB.filter(y=>zoneOf(y)===Z.id),i=list.indexOf(x),pv=list[i-1],nx=list[i+1];
+ return `<a class="back" href="#zona-${Z.id}">← ${esc(Z.n)}</a><article class="card det" id="ej-${x.id}">
+<div><h2>${esc(x.n)}</h2><span class="mut">${esc(x.m)} · ${esc(eqOf(x))} · ${esc(x.st)}</span></div>
+<div class="poses"><figure>${figSVG(x,x.A,x.n+': posición inicial')}<figcaption>${esc(x.cap?x.cap[0]:'1 · Inicio')}</figcaption></figure><figure>${figSVG(x,x.B,x.n+': posición final')}<figcaption>${esc(x.cap?x.cap[1]:'2 · Final')}</figcaption></figure></div>
+<figure class="anim" hidden><svg viewBox="${x.vb||'0 -16 100 114'}" role="img" aria-label="${esc(x.n)}: movimiento de inicio a final, en bucle"></svg><figcaption>Movimiento en bucle · en color, lo que trabaja</figcaption></figure>
+<div class="media"><button type="button" class="btn sm" data-anim="${x.id}" aria-pressed="false">▶ Ver movimiento</button><button type="button" class="btn sm" data-vid="${x.id}">${vHave.has(x.id)?'Ver tu video':'Añadir tu video'}</button><a class="btn sm" href="https://www.youtube.com/results?search_query=${encodeURIComponent('cómo hacer '+x.n)}" target="_blank" rel="noopener">Ver en YouTube</a></div>
+<div class="vid" hidden></div>
+${musHTML(x)}
+<h3>Cómo se hace</h3>
+<ol class="stp">${x.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+<p class="avoid"><b>Evita:</b> ${esc(x.errs.join(', '))}.${x.tip?` ${esc(x.tip)}`:''}</p>
+${x.t||x.bw?'':(()=>{const R=recFor(x.n);return R?`<p class="mine"><b>Tu peso ideal:</b> ${esc(R.txt)}</p>`:'<p class="mine mut">Haz la prueba de RM para saber tu peso ideal.</p>'})()}
+<div class="cf"><span class="sug">${esc(x.st)}</span><span class="row" style="margin:0">${x.t||x.bw?'':`<button type="button" class="btn sm" data-rm="${x.id}">Registrar mi RM</button>`}<button type="button" class="btn primary sm" data-add="${x.id}">Añadir a mi sesión</button></span></div>
+</article><nav class="pn" aria-label="Más ejercicios de ${esc(Z.n)}">${pv?`<a href="#ej-${pv.id}">← ${esc(pv.n)}</a>`:'<span></span>'}${nx?`<a href="#ej-${nx.id}">${esc(nx.n)} →</a>`:''}</nav>`;
+}
+function ejSearch(){
+ const q=fold($('ej-q').value.trim()),on=q.length>0;$('ej-res').hidden=!on;$('ej-main').hidden=on;if(!on){$('ej-res').innerHTML='';return}
+ // primero lo que coincide en el nombre, luego en el músculo principal y al final en los que ayudan
+ const sc=x=>{const M=MUS[x.id]||{p:[],s:[]},has=a=>fold(a.join(' ')).includes(q);return has([x.n,...(x.al||[])])?3:has([x.m,eqOf(x),...M.p.map(k=>MUSN[k])])?2:has(M.s.map(k=>MUSN[k]))?1:0};
+ const r=LIB.map(x=>[x,sc(x)]).filter(e=>e[1]).sort((a,b)=>b[1]-a[1]).map(e=>e[0]);
+ $('ej-res').innerHTML=r.length?`<p class="mut">${r.length} ejercicio${r.length===1?'':'s'}</p><div class="tiles">${r.map(tileHTML).join('')}</div>`:'<p class="mut">No encontré ese ejercicio. Prueba con otra palabra, como «bíceps» o «sentadilla».</p>';
+}
+$('ej-q').addEventListener('input',ejSearch);
 function renderLib(){
- const z=S.zona||'',eq=S.eq||'Todo',key=z+'|'+eq;if(libDone===key)return;libDone=key;
- $('ej-home').hidden=!!z;$('ej-zona').hidden=!z;
- if(!z){
-  $('zonas').innerHTML=ZONAS.map(Z=>{const n=LIB.filter(x=>zoneOf(x)===Z.id).length,r=RUTINAS.filter(R=>(RZ[R.id]||[]).includes(Z.id)).length,P=LIB.find(x=>x.id===Z.pic);return `<a class="zona" href="#zona-${Z.id}">${P?figSVG(P,P.B,''):''}<div><b>${esc(Z.n)}</b><br><span>${n} ejercicio${n===1?'':'s'}${r?` · ${r} rutina${r===1?'':'s'}`:''}</span></div></a>`}).join('');
-  $('ruts').innerHTML=RUTINAS.map(R=>rutHTML(R,'h')).join('');
+ const z=S.zona||'',eq=S.eq||'Todo',key=[z,eq,S.ej||'',S.rut||''].join('|');if(libDone===key)return;libDone=key;
+ const x=S.ej&&LIB.find(l=>l.id===S.ej),R=S.rut&&RUTINAS.find(r=>r.id===S.rut),mode=x?'det':R?'rut':z?'zona':'home';
+ $('ej-home').hidden=mode!=='home';$('ej-zona').hidden=mode!=='zona';$('ej-det').hidden=mode!=='det';$('ej-rut').hidden=mode!=='rut';
+ vClose();vInit();
+ if(mode!=='det')$('ej-det').innerHTML='';
+ if(mode!=='rut')$('ej-rut').innerHTML='';
+ if(mode==='det'){
+  $('ej-det').innerHTML=detHTML(x);
+  const card=$('ej-det').querySelector('.det');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)anToggle(card,x,card.querySelector('[data-anim]'));
+  return;
+ }
+ if(mode==='rut'){$('ej-rut').innerHTML=rutPage(R);return}
+ if(mode==='home'){
+  $('zonas').innerHTML=ZONAS.map(Z=>{const n=LIB.filter(x=>zoneOf(x)===Z.id).length,r=RUTINAS.filter(R=>(RZ[R.id]||[]).includes(Z.id)).length,P=LIB.find(x=>x.id===Z.pic);return `<a class="zona" href="#zona-${Z.id}">${P?thumb(P,true):''}<div><b>${esc(Z.n)}</b><br><span>${n} ejercicio${n===1?'':'s'}${r?` · ${r} rutina${r===1?'':'s'}`:''}</span></div></a>`}).join('');
+  $('ruts').innerHTML=RUTINAS.map(rutCard).join('');ejSearch();
   return;
  }
  const Z=ZONAS.find(x=>x.id===z)||ZONAS[0],exs=LIB.filter(x=>zoneOf(x)===Z.id),eqs=['Todo',...new Set(exs.map(eqOf))];
  $('z-title').textContent=Z.n;$('z-sub').textContent=Z.d;
- $('z-ruts').innerHTML=RUTINAS.filter(R=>(RZ[R.id]||[]).includes(Z.id)).map(R=>rutHTML(R,'z')).join('');
+ const zr=RUTINAS.filter(R=>(RZ[R.id]||[]).includes(Z.id));$('z-ruts').innerHTML=zr.map(rutCard).join('');$('z-ruts-h').hidden=!zr.length;
  $('lib-g').innerHTML=eqs.length>2?eqs.map(x=>`<button type="button" class="chip" data-g="${esc(x)}" aria-pressed="${x===eq}">${esc(x)}</button>`).join(''):'';
- vClose();vInit();
- $('lib').innerHTML=exs.filter(x=>eq==='Todo'||eqOf(x)===eq).map(x=>`<article class="card" id="ej-${x.id}">
-<div><h3>${esc(x.n)}</h3><span class="mut">${esc(x.m)} · ${esc(eqOf(x))}</span></div>
-<div class="poses"><figure>${figSVG(x,x.A,x.n+': posición inicial')}<figcaption>${esc(x.cap?x.cap[0]:'1 · Inicio')}</figcaption></figure><figure>${figSVG(x,x.B,x.n+': posición final')}<figcaption>${esc(x.cap?x.cap[1]:'2 · Final')}</figcaption></figure></div>
-<figure class="anim" hidden><svg viewBox="${x.vb||'0 -16 100 114'}" role="img" aria-label="${esc(x.n)}: movimiento de inicio a final, en bucle"></svg><figcaption>Movimiento en bucle · en color, lo que trabaja</figcaption></figure>
-${musHTML(x)}
-<div class="media"><button type="button" class="btn sm" data-anim="${x.id}" aria-pressed="false">▶ Ver movimiento</button><button type="button" class="btn sm" data-vid="${x.id}">${vHave.has(x.id)?'Ver tu video':'Añadir tu video'}</button><a class="btn sm" href="https://www.youtube.com/results?search_query=${encodeURIComponent('cómo hacer '+x.n)}" target="_blank" rel="noopener">Ver en YouTube</a></div>
-<div class="vid" hidden></div>
-<ol class="stp">${x.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
-<p class="avoid"><b>Evita:</b> ${esc(x.errs.join(', '))}.${x.tip?` ${esc(x.tip)}`:''}</p>
-${x.t||x.bw?'':(()=>{const R=recFor(x.n);return R?`<p class="mine"><b>Tu peso ideal:</b> ${esc(R.txt)}</p>`:'<p class="mine mut">Haz la prueba de RM para saber tu peso ideal.</p>'})()}
-<div class="cf"><span class="sug">${esc(x.st)}</span><span class="row" style="margin:0">${x.t||x.bw?'':`<button type="button" class="btn sm" data-rm="${x.id}">Registrar mi RM</button>`}<button type="button" class="btn primary sm" data-add="${x.id}">Añadir a mi sesión</button></span></div>
-</article>`).join('');
+ $('lib').innerHTML=exs.filter(x=>eq==='Todo'||eqOf(x)===eq).map(tileHTML).join('');
 }
 $('lib-g').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;S.eq=b.dataset.g;renderLib()});
-$('lib').addEventListener('click',e=>{
+$('ej-det').addEventListener('click',e=>{
  const an=e.target.closest('[data-anim]');
  if(an){const x=LIB.find(l=>l.id===an.dataset.anim);if(x)anToggle(an.closest('.card'),x,an);return}
  const vb=e.target.closest('[data-vid]');
@@ -1654,13 +1713,13 @@ function anTick(now){
  anKick();
 }
 function anKick(){if(!anRaf&&!document.hidden&&[...AN.values()].some(a=>a.vis))anRaf=requestAnimationFrame(anTick)}
-const anIO='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es){const a=AN.get(e.target);if(a)a.vis=e.isIntersecting}anKick()}):null;
+const anIO='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es){const a=AN.get(e.target.closest('.card'));if(a)a.vis=e.isIntersecting}anKick()}):null;
 document.addEventListener('visibilitychange',anKick);
 function anToggle(card,x,btn){
  const on=!AN.has(card),fig=card.querySelector('.anim'),svg=fig.querySelector('svg');
  fig.hidden=!on;card.querySelector('.poses').hidden=on;
- if(on){svg.innerHTML=figAt(x,0);AN.set(card,{x,svg,t0:performance.now(),vis:true});anIO&&anIO.observe(card)}
- else{AN.delete(card);anIO&&anIO.unobserve(card)}
+ if(on){svg.innerHTML=figAt(x,0);AN.set(card,{x,svg,t0:performance.now(),vis:true});anIO&&anIO.observe(fig)}
+ else{AN.delete(card);anIO&&anIO.unobserve(fig)}
  btn.setAttribute('aria-pressed',on);btn.textContent=on?'Ver posiciones':'▶ Ver movimiento';anKick();
 }
 
@@ -1670,9 +1729,9 @@ let vdbP=null,vHave=new Set(),vLoaded=false,vFor=null,vUrl=null;
 function vdb(){return vdbP||(vdbP=new Promise((res,rej)=>{const r=indexedDB.open(VDB,1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>res(r.result);r.onerror=()=>{vdbP=null;rej(r.error)}}))}
 function vReq(mode,fn){return vdb().then(db=>new Promise((res,rej)=>{const tx=db.transaction('v',mode),q=fn(tx.objectStore('v'));tx.oncomplete=()=>res(q?q.result:undefined);tx.onerror=tx.onabort=()=>rej(tx.error)}))}
 async function vInit(){if(vLoaded||!window.indexedDB)return;vLoaded=true;try{vHave=new Set(await vReq('readonly',s=>s.getAllKeys()));vBtns()}catch{vLoaded=false}}
-function vBtns(){document.querySelectorAll('#lib [data-vid]').forEach(b=>{const open=!b.closest('.card').querySelector('.vid').hidden;b.textContent=open?'Ocultar tu video':vHave.has(b.dataset.vid)?'Ver tu video':'Añadir tu video'})}
+function vBtns(){document.querySelectorAll('#ej-det [data-vid]').forEach(b=>{const open=!b.closest('.card').querySelector('.vid').hidden;b.textContent=open?'Ocultar tu video':vHave.has(b.dataset.vid)?'Ver tu video':'Añadir tu video'})}
 function vClose(){
- document.querySelectorAll('#lib .vid:not([hidden])').forEach(v=>{const el=v.querySelector('video');if(el){el.pause();el.removeAttribute('src');el.load()}v.innerHTML='';v.hidden=true});
+ document.querySelectorAll('#ej-det .vid:not([hidden])').forEach(v=>{const el=v.querySelector('video');if(el){el.pause();el.removeAttribute('src');el.load()}v.innerHTML='';v.hidden=true});
  if(vUrl){URL.revokeObjectURL(vUrl);vUrl=null}vBtns();
 }
 const vMB=n=>nf(n/1048576,n<10485760?1:0)+' MB';
@@ -1711,7 +1770,7 @@ function onRut(e){
  addRut(R,n,false);
  toast(`${R.n} añadida: ${R.ex.length} ejercicios de ${n} series. Pulsa «Empezar entreno» para ir marcando`);
 }
-$('ruts').addEventListener('click',onRut);$('z-ruts').addEventListener('click',onRut);
+$('ej-rut').addEventListener('click',onRut);
 function goRm(name){go('progreso');if(name)$('rm-n').value=name;$('rm-err').textContent='';requestAnimationFrame(()=>{$('rm').scrollIntoView({block:'start'});if(name)$('rm-kg').focus()})}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-gorm]');if(a){e.preventDefault();goRm('')}});
 
