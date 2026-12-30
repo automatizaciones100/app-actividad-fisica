@@ -179,6 +179,25 @@ textarea{resize:vertical}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .hbar input{flex:1 1 200px;width:auto}
 .month{display:flex;gap:10px;align-items:baseline;margin:24px 0 4px}
+.hh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}.hh h2{margin:0}.hto{display:flex;gap:8px;flex-wrap:wrap}
+.hcal{background:var(--card);border-radius:18px;padding:10px 12px 12px;margin:12px 0 4px;max-width:520px}
+.hch{display:flex;align-items:center;justify-content:space-between;gap:8px}.hch b{font:700 20px/1.1 var(--fc)}.hch .x{font-size:24px;color:var(--ink)}.hch .x:disabled{opacity:.3;cursor:default}
+.hcg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.hcg .dw{font-size:13px;color:var(--mut);font-weight:600;padding:2px 0}
+.hcd{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-height:42px;padding:5px 0 4px;border-radius:10px;border:0;background:none;color:inherit;font:600 15px/1 var(--f)}
+button.hcd{background:var(--bg);cursor:pointer}.hcd.tod{box-shadow:inset 0 0 0 2px var(--ink)}.hcd.fut{opacity:.45}
+.hcd .hdt{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:34px}.hcd .hdt i{width:8px;height:8px;border-radius:50%}
+.hcl{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--mut)}.hcl span{display:inline-flex;align-items:center;gap:5px}.hcl i{width:9px;height:9px;border-radius:50%}
+details.hx{display:block;padding:0}
+.hx>summary{list-style:none;display:grid;grid-template-columns:46px minmax(0,1fr) 18px;gap:12px;align-items:center;padding:12px 0;cursor:pointer;border-radius:10px}
+.hx>summary::-webkit-details-marker{display:none}
+.hx>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);justify-self:center;margin-top:-5px}
+.hx[open]>summary::after{transform:rotate(-135deg);margin-top:5px}
+.hxs{display:block;min-width:0}.hxs .im{display:block}
+.hxd{padding:0 0 14px 58px}.hxd>p{margin:0 0 4px;font-size:15px}
+.hx .ia{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;margin:12px 0 0;align-items:center}
+.hx.fl>summary{animation:fl 1.6s ease-out}@keyframes fl{0%,40%{background:var(--card)}100%{background:transparent}}
+@media(max-width:560px){.hxd{padding-left:0}}
 .month span{color:var(--mut);font-size:15px}
 .item{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
 .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center}
@@ -299,6 +318,22 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .hzr{display:grid;gap:6px;margin:6px 0 2px;max-width:520px}.hzrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.3fr) 54px 44px;gap:10px;align-items:center;font-size:15px}
 .hzrow small{display:block;color:var(--mut);font-size:13px;line-height:1.25}.hzt{height:8px;border-radius:4px;background:var(--line)}.hzt i{display:block;height:8px;border-radius:4px}.hzrow>span:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
 .goals .g3{margin:12px 0}
+.ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--card);border-radius:14px;padding:4px;margin:6px 0 22px;max-width:640px}
+.ptabs a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;color:var(--mut)}
+.ptabs a[aria-current=page]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.pgt{font-size:clamp(25px,3.2vw,32px);line-height:1.15;margin-bottom:6px}
+[data-pp] .block:first-child{margin-top:0}
+.pg2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px;align-items:start}.pg2 #hrz{margin-top:0}.pg2 .rmx{margin:0}
+.exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px;margin-top:12px}
+.exk{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--bg);color:inherit;font:inherit;border-radius:14px;padding:8px 12px 8px 8px;cursor:pointer}
+.exk[aria-pressed=true]{border-color:var(--ink)}
+.exf svg{width:56px;height:56px;display:block;background:var(--card);border-radius:10px}.exf .ic{width:56px;height:56px}
+.exb b{display:block;font-size:16px;line-height:1.25}.exv{display:block;font:700 22px/1.15 var(--fc)}.exb small,.rmc small{display:block;color:var(--mut);font-size:13.5px;line-height:1.3}
+.rml{background:var(--bg);border-radius:14px;padding:0 12px}
+.rmc{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.rmc:first-child{border-top:0}
+.rmc .exf svg{background:var(--card)}.rmc b{font-size:16px}.rmc p{margin:1px 0;font-size:15px}.rmc .exv{display:block}
+@media(max-width:900px){.pg2{grid-template-columns:minmax(0,1fr)}.pg>div+div>.block:first-child{margin-top:32px}}
+@media(max-width:560px){.ptabs a{font-size:15px}}
 
 #toast{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 8px 6px 16px;min-height:52px;border-radius:14px;display:flex;gap:10px;align-items:center;z-index:30;width:max-content;max-width:calc(100% - 32px);box-shadow:0 8px 28px rgba(0,0,0,.28);font-weight:600}
 #toast button{border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:700;min-height:44px;padding:0 10px;cursor:pointer}
@@ -454,7 +489,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 
   <section id="v-historial" class="view" hidden>
     <div class="wrap">
-      <h2>Historial</h2>
+      <div class="hh"><h2>Historial</h2><div class="hto"><button type="button" class="btn sm" id="imp-open">Importar</button><button type="button" class="btn sm" id="bk-open">Copia de seguridad</button></div></div>
       <div class="hbar" role="group" aria-label="Filtrar por tipo">
         <button type="button" class="chip" data-f="todo" aria-pressed="true">Todo</button>
         <button type="button" class="chip" data-f="fuerza" aria-pressed="false">Fuerza</button>
@@ -463,9 +498,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
       </div>
       <div class="hbar">
         <input id="h-q" type="search" placeholder="Buscar ejercicio, tipo de carrera o nota" aria-label="Buscar en el historial">
-        <button type="button" class="btn" id="imp-open">Importar de Strava o Garmin</button>
-        <button type="button" class="btn" id="bk-open">Copia de seguridad y exportar</button>
       </div>
+      <div id="h-cal" class="hcal" hidden></div>
       <section id="bk" class="imp" hidden aria-labelledby="bk-h">
         <div class="imph"><h3 id="bk-h">Copia de seguridad y exportar</h3><button type="button" class="x" id="bk-close">Cerrar</button></div>
         <p class="mut">Tus sesiones se guardan solo en este dispositivo. Descarga una copia de vez en cuando. También sirve para pasar tus datos a otro dispositivo: ábrela allí con «Restaurar copia».</p>
@@ -481,7 +515,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
       <div id="csv-box" hidden><textarea id="csv-ta" readonly aria-label="Historial en formato CSV"></textarea></div>
       </section>
       <section id="imp" class="imp" hidden aria-labelledby="imp-h">
-        <div class="imph"><h3 id="imp-h">Importar actividades</h3><button type="button" class="x" id="imp-close">Cerrar</button></div>
+        <div class="imph"><h3 id="imp-h">Importar de Strava o Garmin</h3><button type="button" class="x" id="imp-close">Cerrar</button></div>
         <div class="imp-g">
           <div><b>Strava</b><p class="mut">En strava.com: Ajustes › Mi cuenta › Descargar o eliminar tu cuenta › Solicitar tu archivo. Te llega un .zip por correo: descomprímelo y elige el archivo activities.csv.</p></div>
           <div><b>Garmin Connect</b><p class="mut">En connect.garmin.com: Actividades › Todas las actividades. Baja hasta que se carguen las que quieras y pulsa Exportar CSV.</p></div>
@@ -500,10 +534,15 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 
   <section id="v-progreso" class="view" hidden>
     <div class="wrap">
+      <h2>Progreso</h2>
+      <nav class="ptabs" aria-label="Secciones de Progreso"><a href="#progreso" data-pt="res">Resumen</a><a href="#progreso-fuerza" data-pt="fz">Fuerza</a><a href="#strava" data-pt="sv">Strava</a><a href="#progreso-metas" data-pt="met">Metas</a></nav>
+      <div data-pp="sv" hidden>
       <section id="sv" class="sv" aria-labelledby="sv-h">
         <div class="svh"><h2 id="sv-h">Tus actividades de Strava</h2><picture><source srcset="strava/compatible-white.svg" media="(prefers-color-scheme: dark)"><img class="cpt" src="strava/compatible-black.svg" alt="Compatible with Strava" width="175" height="15"></picture></div>
         <div id="sv-body" aria-live="polite"></div>
       </section>
+      </div>
+      <div data-pp="res">
       <div id="pg-empty" class="empty" hidden>
         <div class="trio"><span class="str ico" data-i="str"></span><span class="sta ico" data-i="sta"></span><span class="run ico" data-i="run"></span></div>
         <h3>Tu progreso aparecerá aquí</h3>
@@ -512,35 +551,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
       </div>
       <div class="pg">
         <div id="pg-main">
-          <h2 id="pg-title">Tus últimas 12 semanas</h2>
+          <h3 id="pg-title" class="pgt">Tus últimas 12 semanas</h3>
           <p id="pg-sub" class="lead"></p>
           <div id="charts"></div>
-          <div class="block" id="b-recs"><h3>Récords personales</h3><div id="recs" class="recs"></div></div>
-          <div class="block" id="b-str"><h3>Ejercicios de fuerza</h3><p class="mut">La mejor marca es el 1RM estimado (fórmula de Epley, con series de hasta 12 repeticiones) o, en los ejercicios por tiempo, la serie más larga.</p><div id="str-tab"></div></div>
         </div>
         <div>
-          <form id="goals" class="goals" novalidate>
-            <h3>Metas semanales</h3>
-            <p class="mut">Se usan en las barras de «Esta semana» y en la racha.</p>
-            <div class="g3">
-              <label>Sesiones<input id="g-s" inputmode="numeric"></label>
-              <label>Km de running<input id="g-km" inputmode="decimal"></label>
-              <label>Escalones<input id="g-f" inputmode="numeric"></label>
-            </div>
-            <button type="submit" class="btn primary">Guardar metas</button>
-          </form>
-          <form id="hrz" class="goals" novalidate>
-            <h3>Zonas de frecuencia cardiaca</h3>
-            <p class="mut" id="hrz-txt"></p>
-            <label class="g1">FC máxima (ppm)<input id="g-hrmax" inputmode="numeric" placeholder="ppm"></label>
-            <ul class="hzk" id="hrz-tab"></ul>
-            <button type="submit" class="btn primary">Guardar FC máxima</button>
-          </form>
-          <div class="block" id="b-ex">
-            <h3>Evolución de un ejercicio</h3>
-            <label class="full" style="margin-top:10px">Ejercicio<select id="p-ex"></select></label>
-            <div id="ex-prog"></div>
-          </div>
+          <div class="block" id="b-recs"><h3>Récords personales</h3><div id="recs" class="recs"></div></div>
           <div class="block" id="b-runs">
             <h3>Ritmo de tus últimas carreras</h3>
             <p class="mut">Barra más larga, carrera más rápida.</p>
@@ -548,7 +564,18 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           </div>
         </div>
       </div>
-      <div class="block">
+      </div>
+      <div data-pp="fz" hidden>
+        <div class="pg2">
+          <div>
+            <div class="block" id="b-str"><h3>Tus ejercicios de fuerza</h3><p class="mut">Mejor marca de cada uno: el 1RM estimado o, si es por tiempo, la serie más larga. Toca uno para ver cómo ha ido.</p><div id="str-tab"></div></div>
+            <div class="block" id="b-ex">
+            <h3>Evolución de un ejercicio</h3>
+            <label class="full" style="margin-top:10px">Ejercicio<select id="p-ex"></select></label>
+            <div id="ex-prog"></div>
+          </div>
+          </div>
+          <div>
       <section class="rmx" id="rm" aria-labelledby="rm-h">
         <h3 id="rm-h">Mi RM y peso ideal</h3>
         <p class="mut">Tu RM es el peso máximo que podrías levantar una sola vez en un ejercicio. La app lo calcula a partir de una serie hasta que no puedas hacer una repetición más bien hecha, y te dice con qué peso y cuántas repeticiones trabajar según tu objetivo.</p>
@@ -576,6 +603,29 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
         </form>
         <div id="rm-tab" style="margin-top:14px"></div>
       </section>
+          </div>
+        </div>
+      </div>
+      <div data-pp="met" hidden>
+        <div class="pg2">
+          <form id="goals" class="goals" novalidate>
+            <h3>Metas semanales</h3>
+            <p class="mut">Se usan en las barras de «Esta semana» y en la racha.</p>
+            <div class="g3">
+              <label>Sesiones<input id="g-s" inputmode="numeric"></label>
+              <label>Km de running<input id="g-km" inputmode="decimal"></label>
+              <label>Escalones<input id="g-f" inputmode="numeric"></label>
+            </div>
+            <button type="submit" class="btn primary">Guardar metas</button>
+          </form>
+          <form id="hrz" class="goals" novalidate>
+            <h3>Zonas de frecuencia cardiaca</h3>
+            <p class="mut" id="hrz-txt"></p>
+            <label class="g1">FC máxima (ppm)<input id="g-hrmax" inputmode="numeric" placeholder="ppm"></label>
+            <ul class="hzk" id="hrz-tab"></ul>
+            <button type="submit" class="btn primary">Guardar FC máxima</button>
+          </form>
+        </div>
       </div>
     </div>
   </section>
@@ -591,7 +641,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           <div id="zonas" class="zonas"></div>
           <h3 class="sec">Rutinas listas</h3>
           <div id="ruts" class="rcs"></div>
-          <p class="mut" style="margin-top:14px">¿Qué peso usar? Haz la prueba en <a href="#progreso" data-gorm="1">Progreso › Mi RM y peso ideal</a>.</p>
+          <p class="mut" style="margin-top:14px">¿Qué peso usar? Haz la prueba en <a href="#progreso-fuerza" data-gorm="1">Progreso › Fuerza › Mi RM y peso ideal</a>.</p>
         </div>
       </div>
       <div id="ej-zona" hidden>
@@ -617,7 +667,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 /* Protege tus datos al estrenar una versión: antes de que arranque la app guarda una copia exacta
    de lo que hay en este dispositivo. Si la app falla al abrir, deja tus datos como estaban. */
 (()=>{
- const LS='diario-entreno-v1',LSB='diario-entreno-version',LSC='diario-entreno-copia-previa',BUILD='22';
+ const LS='diario-entreno-v1',LSB='diario-entreno-version',LSC='diario-entreno-copia-previa',BUILD='23';
  let raw=null;try{raw=localStorage.getItem(LS)}catch{}
  try{const prev=localStorage.getItem(LSB);if(prev!==BUILD){if(raw!=null)localStorage.setItem(LSC,JSON.stringify({motivo:'al estrenar la versión nueva',de:prev||'anterior',a:BUILD,fecha:Date.now(),datos:raw}));localStorage.setItem(LSB,BUILD)}}catch{}
  const A=window.__arranque={ok:false};
@@ -723,7 +773,7 @@ addEventListener('storage',e=>{if(e.key===LS){loadStore();gDirty=false;libDone='
 const blankSet=()=>({r:'',kg:'',mi:'',se:''});
 const blankEx=()=>({n:'',t:false,sets:[blankSet()]});
 const blank=()=>({date:today(),min:'',rpe:'',notes:'',kcal:'',hr:'',hrmax:'',ws:0,cnt:0,rest:'60',ex:[blankEx()],sm:'maquina',stp:'',ck:'',sf:'',sr:'',sl:'',cv:'',ci:'',cm:'',rk:'',rh:'',rm:'',rs:'',rkind:'rodaje',rhr:'',relev:''});
-const S={view:'registrar',type:'fuerza',editId:null,draft:blank(),filter:'todo',q:'',pex:'',hn:60};
+const S={view:'registrar',type:'fuerza',editId:null,draft:blank(),filter:'todo',q:'',pex:'',hn:60,pt:'res',hcm:0};
 const str=v=>v==null?'':String(v);
 function toDraft(s){
  const d=blank();d.date=s.date;d.min=str(s.min);d.rpe=str(s.rpe);d.notes=s.notes||'';d.kcal=str(s.kcal);d.hr=str(s.hr);d.hrmax=str(s.hrmax);
@@ -1245,20 +1295,40 @@ function renderHero(L){
 function itemHTML(s,mini){
  const l=line(s),c=T[s.type].c;
  const ex=s.type==='fuerza'?`<ul class="exl">${(s.ex||[]).map(e=>`<li><b>${esc(e.n)}</b> ${esc(setsTxt(e))}</li>`).join('')}</ul>`:`<div class="mut">${esc(l.d)}</div>`;
- const extra=[s.type==='fuerza'&&s.min&&nsets(s)?`${nf(s.min,0)} min`:'',s.kcal?`${nf(s.kcal,0)} kcal`:'',s.hr||s.hrmax?`FC ${s.hr?nf(s.hr,0):'—'}${s.hrmax?' / '+nf(s.hrmax,0):''} ppm${s.hr&&hzMax()?` · zona ${hzOf(+s.hr,hzMax().v)} de media`:''}`:'',s.rpe?`esfuerzo ${nf(s.rpe,0)}/10`:'',SRCN[s.src]?`de ${SRCN[s.src]}`:''].filter(Boolean).join(' · ');
+ const extra=itemExtra(s);
  return `<article class="item" data-id="${esc(s.id)}"><span class="ic ${c}">${ICON[c]}</span><div><div class="it"><b>${T[s.type].n}${s.type==='running'?' · '+esc(KIND[s.kind]||'Rodaje'):''}</b><span class="mut">${fdate(s.date)}${extra?' · '+esc(extra):''}</span></div><div class="im">${esc(l.t)}</div>${mini?'':ex+(s.notes?`<div class="in">${esc(s.notes)}</div>`:'')}</div>${mini?'':`<div class="ia"><button type="button" class="x" data-act="edit">Editar</button><button type="button" class="x" data-act="dup">Repetir</button><button type="button" class="x" data-act="del">Borrar</button></div>`}</article>`;
 }
 const EMPTY_TRIO=`<div class="trio"><span class="str">${ICON.str}</span><span class="sta">${ICON.sta}</span><span class="run">${ICON.run}</span></div>`;
+function itemExtra(s){return [s.type==='fuerza'&&s.min&&nsets(s)?`${nf(s.min,0)} min`:'',s.kcal?`${nf(s.kcal,0)} kcal`:'',s.hr||s.hrmax?`FC ${s.hr?nf(s.hr,0):'—'}${s.hrmax?' / '+nf(s.hrmax,0):''} ppm${s.hr&&hzMax()?` · zona ${hzOf(+s.hr,hzMax().v)} de media`:''}`:'',s.rpe?`esfuerzo ${nf(s.rpe,0)}/10`:'',SRCN[s.src]?`de ${SRCN[s.src]}`:''].filter(Boolean).join(' · ')}
+function histItem(s){
+ const l=line(s),c=T[s.type].c,extra=itemExtra(s);
+ const ex=s.type==='fuerza'?`<ul class="exl">${(s.ex||[]).map(e=>`<li><b>${esc(e.n)}</b> ${esc(setsTxt(e))}</li>`).join('')}</ul>`:`<p class="mut">${esc(l.d)}</p>`;
+ return `<details class="item hx" data-id="${esc(s.id)}" data-date="${esc(s.date)}"><summary><span class="ic ${c}">${ICON[c]}</span><span class="hxs"><span class="it"><b>${T[s.type].n}${s.type==='running'?' · '+esc(KIND[s.kind]||'Rodaje'):''}</b><span class="mut">${fdate(s.date)}</span></span><span class="im">${esc(l.t)}</span></span></summary><div class="hxd">${extra?`<p class="mut">${esc(extra)}</p>`:''}${ex}${s.notes?`<div class="in">${esc(s.notes)}</div>`:''}<div class="ia"><button type="button" class="btn sm" data-act="edit">Editar</button><button type="button" class="btn sm" data-act="dup">Repetir</button><button type="button" class="btn sm" data-act="del">Borrar</button></div></div></details>`;
+}
+function histF(L){const q=S.q.trim().toLowerCase(),hay=s=>[T[s.type].n,KIND[s.kind]||'',s.notes||'',...(s.ex||[]).map(e=>e.n)].join(' ').toLowerCase();return L.filter(s=>(S.filter==='todo'||s.type===S.filter)&&(!q||hay(s).includes(q)))}
+const DWL=['L','M','X','J','V','S','D'];
+function histCal(L,F){
+ const el=$('h-cal');el.hidden=!L.length;if(!L.length)return;
+ const now=new Date(),first=parse(L[L.length-1].date),min=(first.getFullYear()-now.getFullYear())*12+first.getMonth()-now.getMonth();
+ S.hcm=Math.max(Math.min(0,S.hcm),Math.min(0,min));
+ const m=new Date(now.getFullYear(),now.getMonth()+S.hcm,1),days=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),lead=(m.getDay()+6)%7,t=today();
+ const by=new Map();for(const s of F){if(!by.has(s.date))by.set(s.date,[]);by.get(s.date).push(s)}
+ let n=0,cells='';
+ for(let i=0;i<lead;i++)cells+='<span></span>';
+ for(let d=1;d<=days;d++){const k=iso(new Date(m.getFullYear(),m.getMonth(),d)),ss=(by.get(k)||[]).slice().reverse(),cls=`hcd${k===t?' tod':''}${k>t?' fut':''}`;
+  if(ss.length){n+=ss.length;cells+=`<button type="button" class="${cls}" data-day="${k}" aria-label="${d} de ${MESL[m.getMonth()]}: ${esc(ss.map(s=>T[s.type].n).join(', '))}">${d}<span class="hdt" aria-hidden="true">${ss.slice(0,4).map(s=>`<i class="${T[s.type].c}"></i>`).join('')}</span></button>`}
+  else cells+=`<span class="${cls}">${d}</span>`}
+ const ty=[...new Set(F.map(s=>s.type))].filter(x=>T[x]);
+ el.innerHTML=`<div class="hch"><button type="button" class="x" data-cm="-1" aria-label="Mes anterior"${S.hcm<=Math.min(0,min)?' disabled':''}>‹</button><b aria-live="polite">${MESL[m.getMonth()][0].toUpperCase()+MESL[m.getMonth()].slice(1)} ${m.getFullYear()}<span class="mut" style="font:400 14px var(--f)"> · ${n} sesión${n===1?'':'es'}</span></b><button type="button" class="x" data-cm="1" aria-label="Mes siguiente"${S.hcm>=0?' disabled':''}>›</button></div><div class="hcg">${DWL.map(x=>`<span class="dw" aria-hidden="true">${x}</span>`).join('')}${cells}</div>${ty.length?`<div class="hcl" aria-hidden="true">${['fuerza','escaleras','running'].filter(x=>ty.includes(x)).map(x=>`<span><i class="${T[x].c}"></i>${T[x].n}</span>`).join('')}<span>Toca un día para verlo</span></div>`:''}`;
+}
 function renderHist(L){
  for(const b of document.querySelectorAll('.chip'))b.setAttribute('aria-pressed',b.dataset.f===S.filter);
- if(!L.length){$('h-list').innerHTML=`<div class="empty">${EMPTY_TRIO}<h3>Tu historial está vacío</h3><p>Cada sesión que guardes aparecerá aquí, agrupada por mes, para editarla, repetirla o borrarla.</p><a class="btn primary" href="#registrar">Registrar una sesión</a></div>`;return}
- const q=S.q.trim().toLowerCase();
- const hay=s=>[T[s.type].n,KIND[s.kind]||'',s.notes||'',...(s.ex||[]).map(e=>e.n)].join(' ').toLowerCase();
- const F=L.filter(s=>(S.filter==='todo'||s.type===S.filter)&&(!q||hay(s).includes(q)));
+ if(!L.length){histCal(L,L);$('h-list').innerHTML=`<div class="empty">${EMPTY_TRIO}<h3>Tu historial está vacío</h3><p>Cada sesión que guardes aparecerá aquí, agrupada por mes, para editarla, repetirla o borrarla.</p><a class="btn primary" href="#registrar">Registrar una sesión</a></div>`;return}
+ const F=histF(L);histCal(L,F);
  if(!F.length){$('h-list').innerHTML='<p class="mut" style="margin-top:20px">No hay sesiones que coincidan con el filtro.</p>';return}
  const g=new Map();for(const s of F.slice(0,S.hn)){const k=s.date.slice(0,7);if(!g.has(k))g.set(k,[]);g.get(k).push(s)}
  $('h-list').innerHTML=[...g].map(([k,ss])=>{const[y,m]=k.split('-').map(Number);
-  return `<h3 class="month">${MESL[m-1][0].toUpperCase()+MESL[m-1].slice(1)} ${y}<span>${ss.length} sesión${ss.length===1?'':'es'} · ${nf(sum(ss,mins)/60,1)} h</span></h3>`+ss.map(s=>itemHTML(s)).join('')}).join('')+(F.length>S.hn?`<button type="button" class="btn" id="h-more">Mostrar más (${F.length-S.hn} restantes)</button>`:'');
+  return `<h3 class="month">${MESL[m-1][0].toUpperCase()+MESL[m-1].slice(1)} ${y}<span>${ss.length} sesión${ss.length===1?'':'es'} · ${nf(sum(ss,mins)/60,1)} h</span></h3>`+ss.map(histItem).join('')}).join('')+(F.length>S.hn?`<button type="button" class="btn" id="h-more">Mostrar más (${F.length-S.hn} restantes)</button>`:'');
 }
 function renderRecent(L){
  $('recent').innerHTML=L.length?L.slice(0,3).map(s=>itemHTML(s,true)).join(''):'<p class="mut">Aquí verás tus sesiones más recientes en cuanto guardes la primera.</p>';
@@ -1302,9 +1372,10 @@ function renderProg(L){
   const reps=Math.max(0,...st.map(x=>Number(x.r)||0));o.hist.push({d:s.date,rm,kg,reps,secs})}
  const EX=[...E.entries()].sort((a,b)=>b[1].c-a[1].c);
  $('b-str').hidden=!EX.length;$('b-ex').hidden=!EX.length;
- $('str-tab').innerHTML=EX.length?`<table class="stack"><thead><tr><th>Ejercicio</th><th class="n">Mejor peso</th><th class="n">Mejor marca</th><th class="n">Sesiones</th><th>Última vez</th></tr></thead><tbody>${EX.map(([,o])=>`<tr><td><b>${esc(o.n)}</b></td><td class="n">${o.kg?nf(o.kg)+' kg':'Peso corporal'}</td><td class="n">${o.rm?'1RM ≈ '+nf(o.rm)+' kg':o.secs?hms(o.secs):'—'}</td><td class="n">${o.c}</td><td>${fdate(o.last)}</td></tr>`).join('')}</tbody></table>`:'';
- const sel=$('p-ex');
+
  if(!E.has(S.pex))S.pex=EX[0]?EX[0][0]:'';
+ $('str-tab').innerHTML=EX.length?`<div class="exs">${EX.map(([k,o])=>{const X=LIB.find(x=>x.id===rmKey(o.n));return `<button type="button" class="exk" data-pex="${esc(k)}" aria-pressed="${k===S.pex}"><span class="exf">${X?thumb(X,true):`<span class="ic str">${ICON.str}</span>`}</span><span class="exb"><b>${esc(o.n)}</b><span class="exv">${o.rm?'1RM ≈ '+nf(o.rm)+' kg':o.secs?hms(o.secs):'—'}</span><small>${o.kg?nf(o.kg)+' kg':'Peso corporal'} · ${o.c} sesión${o.c===1?'':'es'} · ${fdate(o.last)}</small></span></button>`}).join('')}</div>`:'';
+ const sel=$('p-ex');
  const opts=EX.map(([k,o])=>`<option value="${esc(k)}">${esc(o.n)}</option>`).join('');
  if(sel.dataset.o!==opts){sel.innerHTML=opts;sel.dataset.o=opts}
  sel.value=S.pex;
@@ -1320,6 +1391,8 @@ function renderProg(L){
  $('run-prog').innerHTML=rr.map(s=>`<div class="hr"><span class="mut">${parse(s.date).getDate()} ${MES[parse(s.date).getMonth()]}</span><span class="hb"><i class="run" style="width:${ms?s.km/s.secs/ms*100:0}%"></i></span><span class="n">${pace(s.secs,s.km)}</span></div>`).join('');
 }
 
+$('str-tab').addEventListener('click',e=>{const b=e.target.closest('[data-pex]');if(!b)return;S.pex=b.dataset.pex;renderProg(list());$('b-ex').scrollIntoView({block:'nearest'})});
+
 /* render general: agrupa las actualizaciones seguidas en un solo dibujo */
 let rq=0;
 function render(){if(!rq)rq=setTimeout(()=>{rq=0;draw()},30)}
@@ -1334,16 +1407,19 @@ function draw(){
  if($('ex-presets').dataset.o!==dl){$('ex-presets').innerHTML=dl;$('ex-presets').dataset.o=dl}
 }
 const VIEWS=['inicio','registrar','ejercicios','historial','progreso'];
+const PT={progreso:'res','progreso-fuerza':'fz',strava:'sv','progreso-metas':'met'};
+function pgTab(){for(const a of document.querySelectorAll('.ptabs a'))a.dataset.pt===S.pt?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');for(const d of document.querySelectorAll('[data-pp]'))d.hidden=d.dataset.pp!==S.pt}
 function route(){
  const h=location.hash.slice(1),ej=/^ej-[a-z-]+$/.test(h)&&LIB.find(x=>'ej-'+x.id===h),zn=/^zona-[a-z-]+$/.test(h)&&ZONAS.find(z=>'zona-'+z.id===h),rt=/^rutina-[a-z-]+$/.test(h)&&RUTINAS.find(R=>'rutina-'+R.id===h);
- S.view=VIEWS.includes(h)?h:h==='strava'?'progreso':ej||zn||rt?'ejercicios':'inicio';
+ S.view=VIEWS.includes(h)?h:PT[h]?'progreso':ej||zn||rt?'ejercicios':'inicio';
+ if(S.view==='progreso')S.pt=PT[h]||'res';pgTab();
  if(S.view==='ejercicios'){S.ej=ej?ej.id:'';S.rut=rt?rt.id:''}
  const nz=ej?zoneOf(ej):zn?zn.id:h==='ejercicios'||rt?'':S.zona||'';if(nz!==S.zona){S.zona=nz;S.eq='Todo'}
  for(const v of VIEWS)$('v-'+v).hidden=v!==S.view;
  for(const a of document.querySelectorAll('.tabs a'))a.dataset.v===S.view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  render();
  if(S.view==='inicio')renderToday();
- if(h==='strava')requestAnimationFrame(()=>$('sv').scrollIntoView({block:'start'}));
+ if(PT[h])window.scrollTo(0,0);
  if(S.view==='ejercicios'){renderLib();if(ej||zn||rt||h==='ejercicios')window.scrollTo(0,0)}
 }
 function go(v){if(location.hash!=='#'+v)location.hash=v;else route();window.scrollTo(0,0)}
@@ -1494,10 +1570,10 @@ function renderRm(){
  for(const s of all())if(valid(s)&&s.type==='fuerza')for(const e of s.ex||[])if(!e.t&&String(e.n||'').trim()){const k=rmKey(e.n);if(!keys.has(k))keys.set(k,e.n)}
  const rows=[...keys].map(([k,n])=>{const R=rmOf(k);if(!R)return null;const L=LIB.find(x=>x.id===k);return{k,n:L?L.n:n,R,rec:recOf(R.rm,L&&L.maq)}}).filter(Boolean).sort((a,b)=>(b.R.src==='test')-(a.R.src==='test')||a.n.localeCompare(b.n));
  if(!rows.length){$('rm-tab').innerHTML='<p class="mut">Cuando guardes una prueba, aquí verás tu RM y el peso ideal de cada ejercicio.</p>';return}
- $('rm-tab').innerHTML=`<table class="stack"><thead><tr><th>Ejercicio</th><th class="n">RM</th><th>Peso ideal</th><th>Prueba</th><th></th></tr></thead><tbody>${rows.map(({k,n,R,rec})=>{
-  const ch=R.src==='test'&&R.prev?R.rm-R.prev.rm:0;
-  const pr=R.src==='test'?`${nf(R.t.kg)} kg × ${R.t.r}, ${fdate(R.t.date)}${ch?` (${ch>0?'+':'−'}${nf(Math.abs(ch))} kg)`:''}`:`Estimado de tus sesiones`;
-  return `<tr><td><b>${esc(n)}</b></td><td class="n">${R.approx||R.src==='ses'?'≈ ':''}${nf(R.rm)} kg</td><td>${esc(rec.short)}</td><td>${esc(pr)}</td><td>${R.src==='test'?`<button type="button" class="x" data-rmdel="${esc(R.t.id)}" aria-label="Borrar la prueba de ${esc(n)}">Borrar</button>`:''}</td></tr>`}).join('')}</tbody></table>
+ $('rm-tab').innerHTML=`<div class="rml">${rows.map(({k,n,R,rec})=>{
+  const ch=R.src==='test'&&R.prev?R.rm-R.prev.rm:0,X=LIB.find(x=>x.id===k);
+  const pr=R.src==='test'?`Prueba: ${nf(R.t.kg)} kg × ${R.t.r}, ${fdate(R.t.date)}${ch?` (${ch>0?'+':'−'}${nf(Math.abs(ch))} kg)`:''}`:`Estimado de tus sesiones`;
+  return `<div class="rmc"><span class="exf">${X?thumb(X,true):`<span class="ic str">${ICON.str}</span>`}</span><div><b>${esc(n)}</b><span class="exv">RM ${R.approx||R.src==='ses'?'≈ ':''}${nf(R.rm)} kg</span><p>Peso ideal: <b>${esc(rec.short)}</b></p><small>${esc(pr)}</small></div>${R.src==='test'?`<button type="button" class="x" data-rmdel="${esc(R.t.id)}" aria-label="Borrar la prueba de ${esc(n)}">Borrar</button>`:''}</div>`}).join('')}</div>
 <p class="mut" style="margin-top:8px">≈ indica un cálculo aproximado: más de 12 repeticiones, o sacado de tus sesiones de los últimos 90 días.</p>`;
 }
 function rmChanged(){libDone='';renderRm();if(S.view==='ejercicios')renderLib();if(S.type==='fuerza')renderEx()}
@@ -1783,7 +1859,7 @@ function onRut(e){
  toast(`${R.n} añadida: ${R.ex.length} ejercicios de ${n} series. Pulsa «Empezar entreno» para ir marcando`);
 }
 $('ej-rut').addEventListener('click',onRut);
-function goRm(name){go('progreso');if(name)$('rm-n').value=name;$('rm-err').textContent='';requestAnimationFrame(()=>{$('rm').scrollIntoView({block:'start'});if(name)$('rm-kg').focus()})}
+function goRm(name){S.pt='fz';go('progreso-fuerza');pgTab();if(name)$('rm-n').value=name;$('rm-err').textContent='';setTimeout(()=>{$('rm').scrollIntoView({block:'start'});if(name)$('rm-kg').focus({preventScroll:true})},80)}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-gorm]');if(a){e.preventDefault();goRm('')}});
 
 /* inicio: entreno de hoy y registro rápido */
@@ -1861,6 +1937,15 @@ $('h-list').addEventListener('click',async e=>{
  if(b.dataset.act==='edit'){S.editId=id;S.type=s.type;S.draft=toDraft(s);go('registrar');renderForm()}
  else if(b.dataset.act==='dup'){S.editId=null;S.type=s.type;S.draft={...toDraft(s),date:today()};go('registrar');renderForm();toast('Copiada con fecha de hoy: revisa y guarda')}
  else if(b.dataset.act==='del'){if(await del(id)){if(S.editId===id){S.editId=null;S.draft=blank();renderForm()}toast('Sesión borrada',{label:'Deshacer',fn:()=>put(s)})}}
+});
+$('h-cal').addEventListener('click',e=>{
+ const m=e.target.closest('[data-cm]');if(m){S.hcm+=+m.dataset.cm;renderHist(list());return}
+ const d=e.target.closest('[data-day]');if(!d)return;
+ const F=histF(list()),i=F.findIndex(s=>s.date===d.dataset.day);if(i<0)return;
+ if(i>=S.hn){S.hn=i+30;renderHist(list())}
+ const els=[...$('h-list').querySelectorAll('.hx')].filter(x=>x.dataset.date===d.dataset.day);if(!els.length)return;
+ for(const x of els){x.open=true;x.classList.remove('fl');void x.offsetWidth;x.classList.add('fl')}
+ els[0].scrollIntoView({block:'center'});els[0].querySelector('summary').focus({preventScroll:true});
 });
 for(const b of document.querySelectorAll('.chip'))b.onclick=()=>{S.filter=b.dataset.f;S.hn=60;renderHist(list())};
 $('h-q').addEventListener('input',e=>{S.q=e.target.value;S.hn=60;renderHist(list())});
@@ -2133,7 +2218,7 @@ function hzRange(i,M){const c=hzCut(M);return i===0?`menos de ${c[0]} ppm`:i===4
 function hzSecs(h,M){const z=[0,0,0,0,0];for(let i=0;i<h.length;i+=2)z[hzOf(h[i],M)-1]+=h[i+1];return z}
 function hzHTML(x){
  if(!(x.hr>0))return '';
- if(x.hz==null)return '<p class="mut">Zonas de FC pendientes: se completan al actualizar.</p>';
+ if(x.hz==null)return '';
  const m=hzMax();if(!x.hz.length||!m)return '';
  const z=hzSecs(x.hz,m.v),tot=z.reduce((a,b)=>a+b,0);if(!tot)return '';
  const top=z.indexOf(Math.max(...z)),mx=Math.max(...z),mm=s=>svT(s),pc=s=>Math.round(s/tot*100);
@@ -2176,7 +2261,7 @@ function svMain(){
 <h3>Sugerencias</h3><p class="mut">Cálculos de la app con tus datos de Strava, sin IA. Tus metas solo cambian si tocas «Usar…».</p><div class="svs">${svSugHTML(sg)||'<p class="mut">Con unas semanas de actividades verás aquí sugerencias.</p>'}</div>
 <h3>Totales por semana</h3><div class="svt">${SV_HEAD}${weeks}</div>
 <h3>Totales por mes</h3><div class="svt">${SV_HEAD}${months}</div>
-<h3>Actividades</h3><p class="mut">Desde el ${parse(SV.from).getDate()} de ${MESL[parse(SV.from).getMonth()]}: ${acts.length} actividad${acts.length===1?'':'es'}.</p>
+<h3>Actividades</h3><p class="mut">Desde el ${parse(SV.from).getDate()} de ${MESL[parse(SV.from).getMonth()]}: ${acts.length} actividad${acts.length===1?'':'es'}.${shown.some(x=>x.hr>0&&x.hz==null)?' Las zonas de FC que faltan se completan al tocar «Actualizar».':''}</p>
 <div class="mini">${shown.map(svItem).join('')||'<p class="mut">No hay actividades en Strava en estas semanas.</p>'}</div>${acts.length>shown.length?`<button type="button" class="btn ghost" id="sv-more">Ver las ${acts.length} actividades</button>`:''}`+foot;
 }
 function svHome(){
