@@ -84,6 +84,13 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .view.vin{padding-top:0}
 .home{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 36px;padding-top:24px;align-items:start}
 .hoy{background:var(--card);border-radius:18px;padding:18px;display:grid;gap:8px}
+.evc{background:var(--card);border-radius:18px;padding:16px 18px;display:grid;gap:10px;margin-bottom:16px}
+.evt{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.evt h3{font-size:28px;margin:0}.evt p{margin:2px 0 0}
+.evd{flex:none;min-width:70px;text-align:center;background:var(--run);color:var(--on-run);border-radius:14px;padding:7px 8px 6px}.evd b{display:block;font:700 34px/1 var(--fc)}.evd span{font-size:13px;font-weight:600}
+.evg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.evg>div{background:var(--bg);border-radius:12px;padding:8px 10px;display:grid;gap:2px;align-content:start;min-width:0}.evg span{font-size:13px;color:var(--mut);line-height:1.25}.evg b{font:700 23px/1.1 var(--fc)}
+.evn{margin:0;font-size:15px}
+.evp summary{cursor:pointer;font-weight:600;text-decoration:underline;width:max-content}.evp table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}.evp th{font-size:13px;color:var(--mut);font-weight:600;text-align:left;padding:4px}.evp td{padding:7px 4px;border-top:1px solid var(--line)}.evp td:not(:first-child),.evp th:not(:first-child){text-align:right}.evp tr.now td{font-weight:700}.evp tr.race td{font-weight:700}.evp p{margin:8px 0 0;font-size:14px}
+.hcd.hev,.hcd.fut.hev{box-shadow:inset 0 0 0 2px var(--run);opacity:1;font-weight:700}.hcd .hfl{display:block;line-height:0;color:var(--run)}.hcd .hfl svg{width:12px;height:12px}.hcl i.hevk{background:none;border-radius:3px;box-shadow:inset 0 0 0 2px var(--run)}
 .hoy h3{font-size:28px}
 .hoy .actions{margin-top:6px}
 .qk{margin:10px 0 0}
@@ -404,8 +411,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .mst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:2px 0}.mst div{background:var(--card);border-radius:12px;padding:8px 10px}.mst b{display:block;font:700 24px/1.1 var(--fc)}.mst span{font-size:13px;color:var(--mut)}
 .qk button{flex-direction:row;justify-content:center;gap:8px;min-height:58px;padding:8px 6px;font-size:19px}.qk button small{display:none}
 .svc{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:14px;display:grid;gap:6px}
-.svc .svhh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.svc .svhh a{font-weight:700}
+.svc .svhh,.evc .svhh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.svc .svhh a,.evc .svhh a{font-weight:700}
 .svc .svs{margin-top:4px}.svc .svs p{display:none}.svc .svs b{font-size:15px}
 @media(max-width:560px){.figs.rings{gap:8px 8px}.rings .fig .k{font-size:14px}.rings .fig .u{font-size:12.5px}.mst{gap:6px}.mst div{padding:6px 8px}.mst b{font-size:21px}.mst span{font-size:12px}.qk button{font-size:17px;gap:6px}}
 .bkp{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;display:grid;gap:8px;justify-items:start}
@@ -496,6 +503,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 </div>
     <div class="wrap home">
       <div>
+        <section class="evc" id="ev-home" aria-label="Tu evento" hidden></section>
         <section class="esh" id="est-home" aria-label="Estirar" hidden></section>
         <section class="hoy" id="today" aria-live="polite"></section>
         <section class="svc" id="sv-home" aria-label="Strava esta semana" hidden></section>
@@ -693,6 +701,21 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
             </div>
             <button type="submit" class="btn primary">Guardar metas</button>
           </form>
+          <form id="evf" class="goals" novalidate>
+            <h3>Tu próximo evento</h3>
+            <p class="mut">Una carrera con fecha. Verás la cuenta atrás en Inicio, el día marcado en el calendario y qué correr cada semana.</p>
+            <label class="g1">Nombre<input id="ev-n" maxlength="60" autocomplete="off" placeholder="Por ejemplo: Media maratón de mi ciudad"></label>
+            <div class="g3">
+              <label>Fecha<input id="ev-d" type="date"></label>
+              <label>Hora<input id="ev-h" type="time"></label>
+              <label>Distancia (km)<input id="ev-km" inputmode="decimal" list="ev-kms" placeholder="21,1"></label>
+            </div>
+            <datalist id="ev-kms"><option value="5"></option><option value="10"></option><option value="21,1"></option><option value="42,2"></option></datalist>
+            <label class="g1">Tiempo objetivo (opcional)<input id="ev-t" autocomplete="off" placeholder="h:mm:ss, por ejemplo 2:08:00"></label>
+            <p id="ev-pv" class="mut" aria-live="polite"></p>
+            <p id="ev-err" class="err" aria-live="polite"></p>
+            <div class="actions"><button type="submit" class="btn primary">Guardar evento</button><button type="button" class="btn ghost" id="ev-del" hidden>Quitar evento</button></div>
+          </form>
           <form id="hrz" class="goals" novalidate>
             <h3>Zonas de frecuencia cardiaca</h3>
             <p class="mut" id="hrz-txt"></p>
@@ -744,7 +767,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 /* Protege tus datos al estrenar una versión: antes de que arranque la app guarda una copia exacta
    de lo que hay en este dispositivo. Si la app falla al abrir, deja tus datos como estaban. */
 (()=>{
- const LS='diario-entreno-v1',LSB='diario-entreno-version',LSC='diario-entreno-copia-previa',BUILD='29';
+ const LS='diario-entreno-v1',LSB='diario-entreno-version',LSC='diario-entreno-copia-previa',BUILD='30';
  let raw=null;try{raw=localStorage.getItem(LS)}catch{}
  try{const prev=localStorage.getItem(LSB);if(prev!==BUILD){if(raw!=null)localStorage.setItem(LSC,JSON.stringify({motivo:'al estrenar la versión nueva',de:prev||'anterior',a:BUILD,fecha:Date.now(),datos:raw}));localStorage.setItem(LSB,BUILD)}}catch{}
  const A=window.__arranque={ok:false};
@@ -1423,16 +1446,18 @@ const DWL=['L','M','X','J','V','S','D'];
 function histCal(L,F){
  const el=$('h-cal');el.hidden=!L.length;if(!L.length)return;
  const now=new Date(),first=parse(L[L.length-1].date),min=(first.getFullYear()-now.getFullYear())*12+first.getMonth()-now.getMonth();
- S.hcm=Math.max(Math.min(0,S.hcm),Math.min(0,min));
+ const ev=evGet(),evm=ev&&ev.d>=today()?(parse(ev.d).getFullYear()-now.getFullYear())*12+parse(ev.d).getMonth()-now.getMonth():0;   // se puede avanzar hasta el mes de tu evento
+ S.hcm=Math.max(Math.min(evm,S.hcm),Math.min(0,min));
  const m=new Date(now.getFullYear(),now.getMonth()+S.hcm,1),days=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),lead=(m.getDay()+6)%7,t=today();
  const by=new Map();for(const s of F){if(!by.has(s.date))by.set(s.date,[]);by.get(s.date).push(s)}
  let n=0,cells='';
  for(let i=0;i<lead;i++)cells+='<span></span>';
- for(let d=1;d<=days;d++){const k=iso(new Date(m.getFullYear(),m.getMonth(),d)),ss=(by.get(k)||[]).slice().reverse(),cls=`hcd${k===t?' tod':''}${k>t?' fut':''}`;
-  if(ss.length){n+=ss.length;cells+=`<button type="button" class="${cls}" data-day="${k}" aria-label="${d} de ${MESL[m.getMonth()]}: ${esc(ss.map(hN).join(', '))}">${d}<span class="hdt" aria-hidden="true">${ss.slice(0,4).map(s=>`<i class="${hC(s)}"></i>`).join('')}</span></button>`}
-  else cells+=`<span class="${cls}">${d}</span>`}
+ const FL='<span class="hfl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 21V4h1.6l.4 1h11l-2.5 4.5L18 14H7.4v7z"/></svg></span>';
+ for(let d=1;d<=days;d++){const k=iso(new Date(m.getFullYear(),m.getMonth(),d)),ss=(by.get(k)||[]).slice().reverse(),isEv=ev&&k===ev.d,cls=`hcd${k===t?' tod':''}${k>t?' fut':''}${isEv?' hev':''}`;
+  if(ss.length){n+=ss.length;cells+=`<button type="button" class="${cls}" data-day="${k}" aria-label="${d} de ${MESL[m.getMonth()]}: ${esc([...ss.map(hN),...(isEv?[ev.n]:[])].join(', '))}">${d}${isEv?FL:''}<span class="hdt" aria-hidden="true">${ss.slice(0,4).map(s=>`<i class="${hC(s)}"></i>`).join('')}</span></button>`}
+  else cells+=isEv?`<span class="${cls}" role="img" aria-label="${d} de ${MESL[m.getMonth()]}: ${esc(ev.n)}">${d}${FL}</span>`:`<span class="${cls}">${d}</span>`}
  const ty=[...new Set(F.map(s=>s.type))].filter(x=>T[x]);
- el.innerHTML=`<div class="hch"><button type="button" class="x" data-cm="-1" aria-label="Mes anterior"${S.hcm<=Math.min(0,min)?' disabled':''}>‹</button><b aria-live="polite">${MESL[m.getMonth()][0].toUpperCase()+MESL[m.getMonth()].slice(1)} ${m.getFullYear()}<span class="mut" style="font:400 14px var(--f)"> · ${n} ${n===1?'sesión':'sesiones'}</span></b><button type="button" class="x" data-cm="1" aria-label="Mes siguiente"${S.hcm>=0?' disabled':''}>›</button></div><div class="hcg">${DWL.map(x=>`<span class="dw" aria-hidden="true">${x}</span>`).join('')}${cells}</div>${ty.length?`<div class="hcl" aria-hidden="true">${['fuerza','escaleras','running','calentamiento','estiramiento'].filter(x=>ty.includes(x)).map(x=>`<span><i class="${T[x].c}"></i>${T[x].n}</span>`).join('')}${F.some(s=>s.sv&&!T[s.type])?'<span><i class="oth"></i>Otras de Strava</span>':''}<span>Toca un día para verlo</span></div>`:''}`;
+ el.innerHTML=`<div class="hch"><button type="button" class="x" data-cm="-1" aria-label="Mes anterior"${S.hcm<=Math.min(0,min)?' disabled':''}>‹</button><b aria-live="polite">${MESL[m.getMonth()][0].toUpperCase()+MESL[m.getMonth()].slice(1)} ${m.getFullYear()}<span class="mut" style="font:400 14px var(--f)"> · ${n} ${n===1?'sesión':'sesiones'}</span></b><button type="button" class="x" data-cm="1" aria-label="Mes siguiente"${S.hcm>=evm?' disabled':''}>›</button></div><div class="hcg">${DWL.map(x=>`<span class="dw" aria-hidden="true">${x}</span>`).join('')}${cells}</div>${ty.length||ev&&ev.d.slice(0,7)===iso(m).slice(0,7)?`<div class="hcl" aria-hidden="true">${ev&&ev.d.slice(0,7)===iso(m).slice(0,7)?`<span><i class="hevk"></i>${esc(ev.n)}</span>`:''}${['fuerza','escaleras','running','calentamiento','estiramiento'].filter(x=>ty.includes(x)).map(x=>`<span><i class="${T[x].c}"></i>${T[x].n}</span>`).join('')}${F.some(s=>s.sv&&!T[s.type])?'<span><i class="oth"></i>Otras de Strava</span>':''}<span>Toca un día para verlo</span></div>`:''}`;
 }
 function renderHist(L){
  for(const b of document.querySelectorAll('.chip'))b.setAttribute('aria-pressed',b.dataset.f===S.filter);
@@ -1451,7 +1476,7 @@ function renderRecent(L){
 
 /* progreso */
 let gDirty=false;
-function fillGoals(){hzForm();if(gDirty)return;$('g-s').value=settings.goalS;$('g-km').value=settings.goalKm;$('g-f').value=settings.goalE}
+function fillGoals(){hzForm();evFill();if(gDirty)return;$('g-s').value=settings.goalS;$('g-km').value=settings.goalKm;$('g-f').value=settings.goalE}
 function cols(title,unit,vals,c,dec,W){
  const mx=Math.max(0,...vals);
  return `<div class="mc"><div class="mch"><h3>${title}</h3><span class="mut">${unit} por semana</span></div><div class="cols">${vals.map((v,i)=>`<div class="col${i===vals.length-1?' cur':''}" title="Semana del ${W[i].getDate()} ${MES[W[i].getMonth()]}: ${nf(v,dec)} ${unit}"><span class="cv">${v?nf(v,dec):''}</span><i class="${c}" style="height:${mx?(v?Math.max(3,v/mx*100):0):0}%"></i></div>`).join('')}</div></div>`;
@@ -2291,7 +2316,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-gorm]');if
 /* inicio: entreno de hoy y registro rápido */
 const sayAgo=d=>{const n=Math.round((parse(today())-parse(d))/864e5);return n<=0?'hoy':n===1?'ayer':`hace ${n} días`};
 function renderToday(){
- renderEstHome();
+ renderEv();renderEstHome();
  const el=$('today'),D=S.draft;
  if(D.ws&&S.type==='fuerza'){const c=curSet(),st=liveStats();
   el.innerHTML=`<span class="mut">Entreno en curso</span><h3>${c?esc(c.e.n):'Todas las series hechas'}</h3><p>${c?`Serie ${c.j+1} de ${c.e.sets.length} · `:''}${st.done} de ${st.tot} series hechas</p><div class="actions"><a class="btn primary" href="#registrar">Continuar el entreno</a></div>`;return}
@@ -2432,7 +2457,7 @@ $('bk-file').addEventListener('change',async e=>{
  if(!o||o.app!=='diario-entrenamiento'||!Array.isArray(o.sessions)){$('bk-msg').textContent='Este archivo no es una copia de esta app.';return}
  const cur=new Map(store.sessions.map(x=>[x.id,x]));let added=0,upd=0;
  for(const x of o.sessions){if(!valid(x)||!/^[\w.:@+~-]{1,80}$/.test(x.id))continue;const c=cur.get(x.id);if(!c){cur.set(x.id,x);added++}else if((x.updated||0)>(c.updated||0)){cur.set(x.id,x);upd++}}
- if(!Object.keys(store.settings).length&&o.settings&&typeof o.settings==='object'){store.settings={goalS:num(o.settings.goalS)??DEF.goalS,goalKm:num(o.settings.goalKm)??DEF.goalKm,goalE:num(o.settings.goalE)??(num(o.settings.goalF)?Math.round(num(o.settings.goalF)*15):DEF.goalE),goal:GOALS[o.settings.goal]?o.settings.goal:'tono',pesos:String(o.settings.pesos??'5').slice(0,60)};if(num(o.settings.hrMax)>=120&&num(o.settings.hrMax)<=230)store.settings.hrMax=Math.round(num(o.settings.hrMax));settings={...DEF,...store.settings};gDirty=false}
+ if(!Object.keys(store.settings).length&&o.settings&&typeof o.settings==='object'){store.settings={goalS:num(o.settings.goalS)??DEF.goalS,goalKm:num(o.settings.goalKm)??DEF.goalKm,goalE:num(o.settings.goalE)??(num(o.settings.goalF)?Math.round(num(o.settings.goalF)*15):DEF.goalE),goal:GOALS[o.settings.goal]?o.settings.goal:'tono',pesos:String(o.settings.pesos??'5').slice(0,60)};if(num(o.settings.hrMax)>=120&&num(o.settings.hrMax)<=230)store.settings.hrMax=Math.round(num(o.settings.hrMax));if(evOf(o.settings.ev))store.settings.ev=evOf(o.settings.ev);settings={...DEF,...store.settings};gDirty=false}
  let nrm=0;if(Array.isArray(o.rm)){const ids=new Set(store.rm.map(x=>x.id));for(const t of o.rm)if(t&&typeof t.id==='string'&&!ids.has(t.id)&&t.kg>0&&t.r>0&&/^\d{4}-\d{2}-\d{2}$/.test(String(t.date))){store.rm.push({id:t.id,key:String(t.key||rmKey(t.n)),n:String(t.n||'').slice(0,80),date:t.date,kg:+t.kg,r:+t.r,rm:+t.rm||Math.round(epley(+t.kg,+t.r)*10)/10,created:+t.created||0});nrm++}}
  if(commit([...cur.values()])){libDone='';$('bk-msg').textContent=`Copia restaurada: ${added} sesiones nuevas, ${upd} actualizadas${nrm?`, ${nrm} pruebas de RM`:''}.`}
 });
@@ -2450,6 +2475,87 @@ $('bk-undo').onclick=()=>{
  catch{toast('No se pudo cambiar: el almacenamiento está lleno.');return}
  loadStore();gDirty=false;libDone='';render();bkPrev();$('bk-msg').textContent=`Listo: ahora tienes la copia con ${k.n} sesiones.`;
 };
+
+/* tu próximo evento: cuenta atrás, ritmo objetivo, tiempo estimado y semanas hasta la carrera.
+   Cálculos con reglas fijas de la app (sin IA). Se guarda en tus ajustes, así que entra en la copia de seguridad. */
+const evOf=o=>{if(!o||typeof o!=='object')return null;const n=String(o.n||'').trim().slice(0,60),d=String(o.d||''),h=/^\d{2}:\d{2}$/.test(String(o.h||''))?o.h:'',km=+o.km,tt=Math.round(+o.t||0);
+ return n&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&km>=1&&km<=300?{n,d,h,km,t:tt>0&&tt<172800?tt:0}:null};
+const evGet=()=>evOf(settings.ev);
+const evKm=v=>{let k=num(String(v||'').trim().replace(/\s*k(m)?$/i,''));if(!(k>0))return null;if(k>=21&&k<=21.2)k=21.0975;else if(k>=42&&k<=42.3)k=42.195;return k};   // 21,1 y 42,2: las distancias oficiales
+function evT(v){   // «2:08», «2:08:00», «2h08» → segundos; «45:30» → 45 min 30 s; un número solo → minutos
+ const s=String(v||'').trim().replace(/\s*(h|hrs?|horas?|min|minutos?)$/i,'');if(!s)return 0;
+ const p=s.split(/\s*[:h.']\s*/).filter(x=>x!=='');if(!p.length||p.some(x=>!/^\d{1,3}$/.test(x)))return null;const n=p.map(Number);
+ if(n.length===3)return n[1]<60&&n[2]<60&&n[0]+n[1]+n[2]>0?n[0]*3600+n[1]*60+n[2]:null;
+ if(n.length===2)return n[1]<60?(n[0]<=6?n[0]*3600+n[1]*60:n[0]*60+n[1]):null;
+ return n.length===1&&n[0]>0?n[0]*60:null;
+}
+const evHM=sec=>{const m=Math.round(sec/60);return m>=60?`${Math.floor(m/60)}:${pad(m%60)}`:`${m} min`};
+const evRuns=()=>histAll(list()).filter(s=>s.type==='running'&&s.km>0&&s.date<=today());   // tus carreras y las de Strava, sin repetir
+function evEst(ev,R){   // fórmula de Riegel con tu mejor carrera de 3 km o más de las últimas 8 semanas
+ const from=iso(addDays(new Date(),-56));let best=null;
+ for(const s of R){const p=s.secs/s.km;if(s.date<from||!(s.secs>0)||s.km<3||p<150||p>900)continue;const tt=s.secs*Math.pow(ev.km/s.km,1.06);if(!best||tt<best.t)best={t:tt,s}}
+ return best;
+}
+function evPlan(ev,R){
+ const m0=monday(new Date()),n=Math.round((monday(parse(ev.d))-m0)/6048e5)+1;if(n<1)return null;
+ const L0=Math.max(0,...R.filter(s=>s.date>=iso(addDays(new Date(),-28))).map(s=>s.km));
+ const peak=ev.km>=30?32:ev.km>=15?18:Math.round(ev.km+2),tap=n>2?1:0,B=n-1-tap,W=[];
+ let lng=Math.min(Math.max(L0,3),peak),top=lng;
+ for(let i=0;i<n;i++){
+  const r=n-1-i,from=addDays(m0,7*i);let long,tot,k='';
+  if(r===0){long=ev.km;tot=Math.round(ev.km+Math.min(10,ev.km*.5));k='race'}
+  else if(r===1&&tap){long=Math.max(Math.min(5,ev.km),Math.round(top*.65));tot=Math.round(long*1.8)}
+  else{lng=Math.min(peak,Math.max(lng,Math.round(L0))+2);if(L0>=peak)lng=peak;top=Math.max(top,lng);long=lng;tot=Math.round(long*1.8)}
+  W.push({from,long,tot,k,now:i===0});
+ }
+ const warn=ev.km>=10&&top<ev.km*.7?`Con ${n} semana${n===1?'':'s'}, lo prudente es subir la tirada larga 2 km por semana como mucho: llegarás con ${nf(top,0)} km como tirada más larga. Sal suave y camina un poco si lo necesitas.`:'';
+ return{W,top,warn,B};
+}
+function renderEv(){
+ const el=$('ev-home');if(!el)return;const ev=evGet();
+ const t0=parse(today()),dd=ev?Math.round((parse(ev.d)-t0)/864e5):0;
+ if(!ev||dd<-7){el.hidden=true;el.innerHTML='';return}
+ el.hidden=false;
+ const y=parse(ev.d).getFullYear(),when=`${fdate(ev.d)}${y!==t0.getFullYear()?' '+y:''}${ev.h?' · '+ev.h.replace(/^0(\d)/,'$1'):''} · ${nf(ev.km,1)} km`;
+ const head=`<div class="svhh"><span class="mut">Tu evento</span><a href="#progreso-metas" class="mut">Editar</a></div>`,obj=ev.t?`${hms(ev.t)} (${pace(ev.t,ev.km)} /km)`:'';
+ if(dd<0){el.innerHTML=head+`<h3>¿Cómo te fue en ${esc(ev.n)}?</h3><p class="mut">${esc(when)}${obj?' · objetivo '+obj:''}</p><div class="actions"><button type="button" class="btn primary" data-ev="log">Registrar mi carrera</button><button type="button" class="btn ghost" data-ev="del">Quitar evento</button></div>`;return}
+ const R=evRuns(),E=evEst(ev,R),P=evPlan(ev,R),m0=iso(monday(new Date())),wk=sum(R.filter(s=>s.date>=m0),s=>s.km),w0=P&&P.W[0];
+ const dbox=dd===0?`<div class="evd"><b>Hoy</b><span>¡es el día!</span></div>`:`<div class="evd" aria-label="Faltan ${dd} días"><b>${dd}</b><span>día${dd===1?'':'s'}</span></div>`;
+ const cmp=E&&ev.t?(E.t<=ev.t+30?'Con tu ritmo actual vas en camino de tu objetivo.':`Con tu ritmo actual llegarías unos ${Math.max(1,Math.round((E.t-ev.t)/60))} min por encima de tu objetivo: corre algún tramo a ${pace(ev.t,ev.km)} /km en tus rodajes.`):'';
+ const g=`<div class="evg"><div><span>Objetivo</span><b>${ev.t?hms(ev.t):'—'}</b><span>${ev.t?pace(ev.t,ev.km)+' /km':'ponlo en Editar'}</span></div><div><span>Estimado</span><b>${E?evHM(E.t):'—'}</b><span>${E?`con tus ${nf(E.s.km,1)} km del ${fdate(E.s.date)}`:'corre 3 km o más para calcularlo'}</span></div><div><span>Esta semana</span><b>${nf(wk,1)} km</b><span>${w0?(w0.k==='race'?'semana de carrera':`tirada larga: ${nf(w0.long,0)} km`):''}</span></div></div>`;
+ const rows=P?P.W.map((w,i)=>({w,i})).filter(({i})=>P.W.length<=9||i<4||i>=P.W.length-4).map(({w,i},j,a)=>(j>0&&i-a[j-1].i>1?'<tr><td colspan="3">…</td></tr>':'')+`<tr class="${w.k==='race'?'race':''}${w.now?' now':''}"><td>${w.now?'Esta semana':`Del ${w.from.getDate()} ${MES[w.from.getMonth()]}`}</td><td>${w.k==='race'?`Carrera: ${nf(ev.km,1)} km`:`${nf(w.long,0)} km`}</td><td>≈ ${nf(w.tot,0)} km</td></tr>`).join(''):'';
+ const plan=P?`<details class="evp"><summary>Semanas hasta la carrera</summary><table><thead><tr><th>Semana</th><th>Tirada larga</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table>${P.warn?`<p>${esc(P.warn)}</p>`:''}<p class="mut">Cálculos de la app con reglas fijas, sin IA: la tirada larga sube 2 km por semana como mucho, la semana antes de la carrera baja el volumen y el tiempo estimado usa la fórmula de Riegel con tu mejor carrera reciente${svOn()?' (también las de Strava)':''}.</p></details>`:'';
+ el.innerHTML=head+`<div class="evt"><div><h3>${esc(ev.n)}</h3><p class="mut">${esc(when)}</p></div>${dbox}</div>`+g+(cmp?`<p class="evn">${esc(cmp)}</p>`:'')+plan;
+}
+$('ev-home').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-ev]');if(!b)return;const ev=evGet();if(!ev)return;
+ if(b.dataset.ev==='del'){await evDel();return}
+ if(b.dataset.ev==='log'){S.editId=null;S.type='running';S.draft=blank();S.draft.date=ev.d;S.draft.rk=str(Math.round(ev.km*100)/100);S.draft.rkind='carrera';S.draft.notes=ev.n;go('registrar');renderForm();toast('Pon tu tiempo y guarda tu carrera')}
+});
+async function evDel(){
+ const ev=evGet();if(!ev||!confirm(`¿Quitar «${ev.n}» de la app?\n\nTus sesiones no se tocan.`))return;
+ const o={...settings};delete o.ev;settings=o;store.settings=o;save();delete $('evf').dataset.dirty;evFill();render();toast('Evento quitado');
+}
+function evFill(){
+ const f=$('evf');if(!f||f.dataset.dirty)return;const ev=evGet();
+ $('ev-n').value=ev?ev.n:'';$('ev-d').value=ev?ev.d:'';$('ev-h').value=ev?ev.h:'';
+ $('ev-km').value=ev?nf(ev.km,ev.km===21.0975||ev.km===42.195?1:2):'';$('ev-t').value=ev&&ev.t?hms(ev.t):'';
+ $('ev-del').hidden=!ev;$('ev-err').textContent='';evPrev();
+}
+function evPrev(){
+ const km=evKm($('ev-km').value),tt=evT($('ev-t').value);
+ $('ev-pv').textContent=tt&&km?`Objetivo: ${Math.floor(tt/3600)?Math.floor(tt/3600)+' h ':''}${pad(Math.floor(tt%3600/60))} min${tt%60?` ${pad(tt%60)} s`:''} · ritmo ${pace(tt,km)} /km`:'';
+}
+$('evf').addEventListener('input',()=>{$('evf').dataset.dirty='1';$('ev-err').textContent='';evPrev()});
+$('ev-del').addEventListener('click',evDel);
+$('evf').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const n=$('ev-n').value.trim().slice(0,60),d=$('ev-d').value,h=$('ev-h').value,km=evKm($('ev-km').value),tt=evT($('ev-t').value);
+ const err=!n?'Ponle un nombre.':!/^\d{4}-\d{2}-\d{2}$/.test(d)?'Elige la fecha.':!(km>=1&&km<=300)?'Pon la distancia en km, por ejemplo 21,1.':tt===null?'No entiendo el tiempo objetivo: escríbelo como 2:08:00.':'';
+ if(err){$('ev-err').textContent=err;return}
+ delete $('evf').dataset.dirty;await saveSettings({ev:{n,d,h:/^\d{2}:\d{2}$/.test(h)?h:'',km,t:tt||0}});evFill();
+ toast(`«${n}» guardado: lo verás en Inicio`,{label:'Ver',fn:()=>go('inicio')});
+});
 
 /* ===== Strava =====
    Va aparte de tus sesiones y tus metas: se guarda en su propia clave y conectar o desconectar no las toca.
