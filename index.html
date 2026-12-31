@@ -744,7 +744,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 /* Protege tus datos al estrenar una versión: antes de que arranque la app guarda una copia exacta
    de lo que hay en este dispositivo. Si la app falla al abrir, deja tus datos como estaban. */
 (()=>{
- const LS='diario-entreno-v1',LSB='diario-entreno-version',LSC='diario-entreno-copia-previa',BUILD='28';
+ const LS='diario-entreno-v1',LSB='diario-entreno-version',LSC='diario-entreno-copia-previa',BUILD='29';
  let raw=null;try{raw=localStorage.getItem(LS)}catch{}
  try{const prev=localStorage.getItem(LSB);if(prev!==BUILD){if(raw!=null)localStorage.setItem(LSC,JSON.stringify({motivo:'al estrenar la versión nueva',de:prev||'anterior',a:BUILD,fecha:Date.now(),datos:raw}));localStorage.setItem(LSB,BUILD)}}catch{}
  const A=window.__arranque={ok:false};
@@ -1445,7 +1445,7 @@ function renderHist(L){
   return `<h3 class="month">${MESL[m-1][0].toUpperCase()+MESL[m-1].slice(1)} ${y}<span>${ss.length} ${ss.length===1?'sesión':'sesiones'} · ${nf(sum(ss,mins)/60,1)} h</span></h3>`+ss.map(s=>s.sv?svHistItem(s):histItem(s)).join('')}).join('')+(F.length>S.hn?`<button type="button" class="btn" id="h-more">Mostrar más (${F.length-S.hn} restantes)</button>`:'');
 }
 function renderRecent(L){
- $('recent').innerHTML=L.length?L.slice(0,3).map(s=>itemHTML(s,true)).join(''):'<p class="mut">Aquí verás tus sesiones más recientes en cuanto guardes la primera.</p>';
+ $('recent').innerHTML=L.length?L.slice(0,3).map(s=>s.sv?svMini(s):itemHTML(s,true)).join(''):'<p class="mut">Aquí verás tus sesiones más recientes en cuanto guardes la primera.</p>';
  $('recent-all').hidden=L.length<=4;
 }
 
@@ -1512,7 +1512,7 @@ let rq=0;
 function render(){if(!rq)rq=setTimeout(()=>{rq=0;draw()},30)}
 function draw(){
  const LA=listAll(),L=LA.filter(s=>!MOVT.has(s.type));
- renderHero(L,LA);renderRecent(L);if(S.view==='inicio')renderToday();
+ renderHero(L,LA);renderRecent(histAll(L));if(S.view==='inicio')renderToday();   // en «Últimas sesiones» también lo de Strava
  if(S.view==='historial')renderHist(histAll(LA));
  if(S.view==='progreso')renderProg(L);
  svRender();
@@ -2697,6 +2697,10 @@ function svHistActs(L){
  return out;
 }
 function histAll(L){L=L||listAll();const A=svHistActs(L.filter(s=>!MOVT.has(s.type)));return A.length?[...L,...A].sort((a,b)=>b.date.localeCompare(a.date)||(b.created||0)-(a.created||0)):L}
+function svMini(s){
+ const x=s.sv,c=hC(s),km=x.m/1000,sp=km>0&&x.mt>0?(SV_FOOT.has(x.ty)?` · ${pace(x.mt,km)} /km`:` · ${nf(km/(x.mt/3600))} km/h`):'';
+ return `<article class="item" data-id="${esc(s.id)}"><span class="ic ${c}">${ICON[c]}</span><div><div class="it"><b>${esc(svLabel(x))}</b><span class="mut">${fdate(s.date)} · de Strava</span></div><div class="im">${km>0?`${nf(km,2)} km · `:''}${svT(x.mt)}${sp}</div></div></article>`;
+}
 function svHistItem(s){
  const x=s.sv,c=hC(s),km=x.m/1000;
  const sp=km>0&&x.mt>0?(SV_FOOT.has(x.ty)?` · ${pace(x.mt,km)} /km`:` · ${nf(km/(x.mt/3600))} km/h`):'';
