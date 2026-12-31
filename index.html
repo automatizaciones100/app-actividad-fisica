@@ -210,7 +210,7 @@ textarea{resize:vertical}
 .hcd{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-height:42px;padding:5px 0 4px;border-radius:10px;border:0;background:none;color:inherit;font:600 15px/1 var(--f)}
 button.hcd{background:var(--bg);cursor:pointer}.hcd.tod{box-shadow:inset 0 0 0 2px var(--ink)}.hcd.fut{opacity:.45}
 .hcd .hdt{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:34px}.hcd .hdt i{width:8px;height:8px;border-radius:50%}
-.hsv .hxd .lnk{font:inherit;color:inherit;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}
+.lnk{font:inherit;color:inherit;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}
 .hcd .hdt i.oth,.hcl i.oth{background:none;box-shadow:inset 0 0 0 2px var(--oth)}   /* otros deportes de Strava: anillo, no se confunde con Fuerza */
 .hcl{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--mut)}.hcl span{display:inline-flex;align-items:center;gap:5px}.hcl i{width:9px;height:9px;border-radius:50%}
 details.hx{display:block;padding:0}
@@ -391,6 +391,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .vos{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .svmsg{background:var(--acc);color:#1a1404;border-radius:12px;padding:10px 14px;font-weight:600;margin:8px 0}
 .svok{background:var(--bg);border:2px solid var(--str);border-radius:12px;padding:12px 14px;margin:8px 0 14px}
+.svw{margin-top:22px}.svw h3{margin:0 0 10px}.svwf{display:flex;justify-content:center}.svwf iframe{display:block;border:0;border-radius:12px;max-width:100%;background:#fff}.svw>.mut{margin-top:8px;font-size:14px}
+.svwd summary{cursor:pointer;font-weight:600;text-decoration:underline;width:max-content;max-width:100%}.svwd textarea{width:100%;margin-top:6px;font:14px/1.4 ui-monospace,Menlo,monospace}.svwd .actions{margin-top:6px}
 .svfoot{margin-top:18px;font-size:14px;color:var(--mut)}.svfoot a{color:inherit}
 .figs.rings{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px;text-align:center}
 .rings .fig{display:grid;justify-items:center;gap:2px}
@@ -612,6 +614,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
       <section id="sv" class="sv" aria-labelledby="sv-h">
         <div class="svh"><h2 id="sv-h">Tus actividades de Strava</h2><picture><source srcset="strava/compatible-white.svg" media="(prefers-color-scheme: dark)"><img class="cpt" src="strava/compatible-black.svg" alt="Compatible with Strava" width="175" height="15"></picture></div>
         <div id="sv-body" aria-live="polite"></div>
+        <div id="sv-wid" class="svw"></div>
       </section>
       </div>
       <div data-pp="res">
@@ -741,7 +744,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 /* Protege tus datos al estrenar una versión: antes de que arranque la app guarda una copia exacta
    de lo que hay en este dispositivo. Si la app falla al abrir, deja tus datos como estaban. */
 (()=>{
- const LS='diario-entreno-v1',LSB='diario-entreno-version',LSC='diario-entreno-copia-previa',BUILD='27';
+ const LS='diario-entreno-v1',LSB='diario-entreno-version',LSC='diario-entreno-copia-previa',BUILD='28';
  let raw=null;try{raw=localStorage.getItem(LS)}catch{}
  try{const prev=localStorage.getItem(LSB);if(prev!==BUILD){if(raw!=null)localStorage.setItem(LSC,JSON.stringify({motivo:'al estrenar la versión nueva',de:prev||'anterior',a:BUILD,fecha:Date.now(),datos:raw}));localStorage.setItem(LSB,BUILD)}}catch{}
  const A=window.__arranque={ok:false};
@@ -2650,7 +2653,34 @@ function svItem(x){
  const det=[x.el?`+${nf(x.el,0)} m de desnivel`:'',x.hr?`FC media ${x.hr}${x.hx?` · máx. ${x.hx}`:''} ppm`:'',x.kc>0?`${nf(x.kc,0)} kcal`:x.kc==null&&svRec(x)?'calorías pendientes':''].filter(Boolean).join(' · ');
  return `<div class="item"><span class="ic ${c}">${ICON[ic]}</span><div><div class="it"><b>${esc(x.n||svLabel(x))}</b><span class="mut">${fdate(svDay(x))} · ${esc(x.d.slice(11,16))}</span></div><p class="im">${esc(svLabel(x))}${km>0?` · ${nf(km,2)} km`:''} · ${svT(x.mt)}${sp}</p>${det?`<p class="mut">${esc(det)}</p>`:''}${hzHTML(x)}<p class="mut">${x.dev?`${esc(x.dev)} · `:''}<a class="vos" href="https://www.strava.com/activities/${x.id}" target="_blank" rel="noopener">View on Strava</a></p></div></div>`;
 }
-function svRender(){svMain();svHome()}
+function svRender(){svMain();svHome();svWidget()}
+/* widget de Strava: lo muestra Strava en un marco, la app no lee sus datos. Solo se guarda su enlace, en este teléfono. */
+const SVW='diario-entreno-strava-widget';
+const svWUrl=s=>{const m=String(s||'').match(/https:\/\/www\.strava\.com\/athletes\/\d{1,15}\/(latest-rides|latest-runs|activity-summary)\/[0-9a-f]{20,64}/);return m?m[0]:''};
+let svWEdit=false;
+function svWidget(){
+ const el=$('sv-wid');if(!el)return;
+ let u='';try{u=svWUrl(localStorage.getItem(SVW))}catch{}
+ if(u&&!svWEdit){
+  const cur=el.querySelector('iframe');if(cur&&cur.getAttribute('src')===u)return;   // sin recargar el marco en cada actualización
+  el.innerHTML=`<h3>Tu widget de Strava</h3><div class="svwf"><iframe src="${esc(u)}" width="300" height="${/activity-summary/.test(u)?160:454}" title="Tus últimas actividades en Strava" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></div><p class="mut">Lo muestra Strava directamente: la app no lee ni guarda esas actividades, solo el enlace del widget en este teléfono. <button type="button" class="lnk" data-svw="edit">Cambiar</button> · <button type="button" class="lnk" data-svw="del">Quitar</button></p>`;
+  return;
+ }
+ if(el.querySelector('#svw-in'))return;   // no borrar lo que estás pegando
+ el.innerHTML=`<details class="svwd"${svWEdit?' open':''}><summary>${u?'Cambiar el widget de Strava':'Añadir tu widget de Strava'}</summary><p class="mut">Pega aquí el código del widget que te da Strava (empieza por &lt;iframe). Se guarda solo en este teléfono.</p><textarea id="svw-in" rows="3" aria-label="Código del widget de Strava" placeholder="&lt;iframe … src='https://www.strava.com/athletes/…'&gt;&lt;/iframe&gt;"></textarea><p id="svw-err" class="err" aria-live="polite"></p><div class="actions"><button type="button" class="btn sm primary" data-svw="save">Guardar widget</button>${u?'<button type="button" class="btn sm ghost" data-svw="cancel">Cancelar</button>':''}</div></details>`;
+}
+$('sv-wid').addEventListener('click',e=>{
+ const b=e.target.closest('[data-svw]');if(!b)return;const a=b.dataset.svw,el=$('sv-wid'),redo=()=>{el.innerHTML='';svWidget()};
+ if(a==='edit'){svWEdit=true;redo();return}
+ if(a==='cancel'){svWEdit=false;redo();return}
+ if(a==='del'){if(!confirm('¿Quitar el widget de Strava de la app?\n\nTus actividades en Strava no se tocan.'))return;try{localStorage.removeItem(SVW)}catch{}svWEdit=false;redo();toast('Widget de Strava quitado');return}
+ if(a==='save'){
+  const u=svWUrl($('svw-in').value);
+  if(!u){$('svw-err').textContent='No reconozco ese código. Copia el código completo del widget de Strava: empieza por <iframe y lleva www.strava.com/athletes/….';return}
+  try{localStorage.setItem(SVW,u)}catch{$('svw-err').textContent='No se pudo guardar: el almacenamiento está lleno.';return}
+  svWEdit=false;redo();toast('Widget de Strava guardado');
+ }
+});
 /* Strava en tu historial y el calendario: se muestran mientras estén al día, no se copian a tus sesiones
    (Strava no permite guardarlas más de 7 días). Lo que ya registraste a mano o importaste no sale dos veces. */
 const SV_FZ=new Set(['WeightTraining','Workout','HighIntensityIntervalTraining','Crossfit']);
